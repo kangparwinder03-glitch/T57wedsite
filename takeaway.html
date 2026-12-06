@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="icon-192.png">
 <title>Order takeaway · Trattoria 57, Barnoldswick</title>
@@ -21,12 +22,6 @@
   --f-caps:Cinzel,"Trajan Pro",Georgia,serif;
   --f-body:"EB Garamond",Georgia,"Times New Roman",serif;   /* all serif, like the Instagram menu */
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#1E2213; --paper2:#262B19; --ink:#EDE5D0; --ink-soft:#B5AD93;
-  --olive:#2A3216; --olive-deep:#171B0C; --on-olive:#F3EBD8; --on-olive-soft:#BDB597;
-  --wine:#D4694A; --wine-hi:#E07D5E; --on-wine:#1B1208; --price:#E08A6B;
-  --head1:#2A2F1C; --head2:#1E2213; --head-ink:#EDE5D0; --head-soft:#B5AD93; --gold:#C9A55A; --card:#2A2F1C; --shadow:0 2px 10px rgba(0,0,0,.3);
-  --rule:#4A4E33; --sel:#5B6B2F; --field:#2A2F1C; --ok:#9DBB63; --warn-bg:#4A3A14; --warn-fg:#F2D898; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#1E2213; --paper2:#262B19; --ink:#EDE5D0; --ink-soft:#B5AD93;
   --olive:#2A3216; --olive-deep:#171B0C; --on-olive:#F3EBD8; --on-olive-soft:#BDB597;
@@ -84,7 +79,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dish .side{display:grid;justify-items:end;align-content:start;gap:6px}
 .dish .p{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;color:var(--price);white-space:nowrap}
 .add{border:1.5px solid var(--olive);background:transparent;color:var(--olive);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .add{border-color:var(--ink-soft);color:var(--ink)}}
 :root[data-theme="dark"] .add{border-color:var(--ink-soft);color:var(--ink)}
 @media (hover:hover){.add:hover{background:var(--sel);color:var(--on-olive);border-color:var(--sel)}}
 .add:active{background:var(--sel);color:var(--on-olive);border-color:var(--sel)}
