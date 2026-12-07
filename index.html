@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&text=57&display=swap">
 <style>
 /* Layout: a cream hero styled like the printed menu (arched TRATTORIA, red 57, olive branches), then a printed trattoria menu on paper, then booking and "find us" side by side. */
 :root{
@@ -20,6 +21,7 @@
   --leaf:#7C8A3A; --leaf-dk:#4E5B22; --fruit:#3C4418; --logo-green:#2E2B1F;
   --rule:#DCCCA9; --sel:#5B6B2F; --field:#FFFAF0; --ok:#4F6B2A; --warn-bg:#F7E3B8; --warn-fg:#6A4A0E;
   --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-57:"Libre Baskerville","Baskerville Old Face",Baskerville,Georgia,serif;
   --f-caps:Cinzel,"Trajan Pro",Georgia,serif;
   --f-body:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -43,7 +45,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--olive-deep);color:var(--on-olive)}
 .bar .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
 .bar .mark{font-family:var(--f-caps);font-size:13px;letter-spacing:.25em;text-decoration:none;margin-right:auto;white-space:nowrap}
-.bar .mark b{font-family:var(--f-display);font-size:22px;letter-spacing:0;font-weight:700;margin-left:4px}
+.bar .mark b{font-family:var(--f-57);font-size:22px;letter-spacing:0;font-weight:400;margin-left:4px}
 .bar nav{display:flex;gap:18px;font-size:14px}
 .bar nav a{text-decoration:none;color:var(--on-olive-soft)}
 .bar nav a:hover{color:var(--on-olive)}
@@ -61,7 +63,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .branch.br{bottom:-6px;right:-10px;transform:rotate(180deg)}
 .logo{width:min(100%,440px);height:auto;display:block}
 .logo .arch{font-family:var(--f-caps);font-weight:600;font-size:46px;letter-spacing:6px;fill:var(--logo-green)}
-.logo .n{font-family:var(--f-display);font-weight:500;font-size:124px;fill:var(--wine);font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+.logo .n{font-family:var(--f-57);font-weight:400;font-size:104px;fill:var(--wine);font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
 .logo .sub{font-family:var(--f-caps);font-weight:600;font-size:25px;letter-spacing:3px;fill:var(--logo-green)}
 .logo line{stroke:var(--logo-green);stroke-width:2.5}
 .hero .rule{width:min(80%,420px);height:1px;background:var(--rule);margin-top:18px}
@@ -140,7 +142,7 @@ body::before{background:var(--head1)}
 .bar{background:linear-gradient(180deg,var(--head1),var(--head2));color:var(--head-ink);
   border-bottom:2px solid var(--wine);box-shadow:0 3px 0 -1px var(--paper),0 5px 0 -1px var(--olive-deep),0 8px 18px rgba(60,45,20,.12)}
 .bar .mark{color:var(--head-ink);font-weight:600}
-.bar .mark b{color:var(--wine);font-size:28px;line-height:.8}
+.bar .mark b{color:var(--wine);font-size:23px;line-height:.8}
 .bar nav a{color:var(--head-soft);font-weight:500}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--wine)}
 .tabs{background:var(--paper)}
