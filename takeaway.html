@@ -109,6 +109,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .line .nm{font-weight:600}
 .line .ch{font-size:13px;color:var(--ink-soft)}
 .line .am{font-variant-numeric:tabular-nums;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.line .nt{grid-column:1/-1;font-size:13px;font-style:italic;color:var(--ink-soft)}
+.line .lnote{grid-column:1/-1}
+.line .lnote input{width:100%;font-size:16px;padding:8px 10px}
+.line .addnote{grid-column:1/-1;justify-self:start;font-size:13px}
+.opt .onote{display:grid;gap:4px;font-size:14px;margin-top:6px}
+.opt .onote input{width:100%;font-size:16px}
 .qty{display:flex;align-items:center;gap:6px;grid-column:1/-1}
 .qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-weight:700}
 .qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
@@ -220,6 +227,7 @@ const shownAt=Date.now();
 let M=null;                    // menu from the server
 let byN={};                    // dish name → dish
 let basket=(store.get("basket")||[]).filter(x=>x&&x.q>0&&(x.n||x.half||x.deal));   // dishes {n,ch,xl,ex}, half & half {half,cat,ex}, deals {deal,picks,ad}
+let noteOpen=new Set();      // basket lines with their note box open
 let step="basket";             // basket | details | code
 let pending=null;              // cash order waiting for its text code
 let me=store.get("me")||{};    // name + phone remembered on this device
@@ -280,9 +288,11 @@ function optHtml(){const o=opt,btn=(on,attr,label)=>`<button ${attr} aria-presse
     D.slots.forEach((sl,i)=>{const pk=o.picks[i]||{},it=byN[pk.n];h+=`<div class="row"><b>${esc(sl.l)}</b><select data-slot="${i}"><option value="">Choose…</option>${sl.ch.filter(n=>byN[n]&&!byN[n].out).map(n=>`<option value="${esc(n)}"${n===pk.n?" selected":""}>${esc(n)}${byN[n].en?" ("+esc(byN[n].en)+")":""}</option>`).join("")}</select></div>`;
       if(it&&it.ch&&it.ch.length)h+=`<div class="row"><b>${esc(it.n)}: choose one</b>${it.ch.map(c=>btn(pk.ch===c,`data-sch="${i}" data-v="${esc(c)}"`,esc(c))).join("")}</div>`});
     if(D.ad.length)h+=`<div class="row"><b>Add-ons?</b>${D.ad.map(a=>btn(o.ad.includes(a.n),`data-dad="${esc(a.n)}"`,`${esc(a.l)} <small>+${money(a.p)}</small>`)).join("")}</div>`}
+  h+=`<label class="onote">Note for this ${o.kind==="deal"?"deal":"dish"} <small>(optional, e.g. extra spicy, no onions)</small><input data-optnote maxlength="80" value="${esc(o.note||"")}" placeholder="Anything we should know?"></label>`;
   const L=optLine(),miss=missing(L);
   return `<div class="opt">${h}<p class="err" role="alert">${esc(o.err||"")}</p><button class="btn go" data-addopt>${miss?"Add to order":"Add to order · "+money(unitOf(L))}</button></div>`}
-function optLine(){const o=opt;if(o.kind==="d")return {n:o.n,ch:o.ch||"",xl:!!o.xl,ex:{...o.ex},q:1};if(o.kind==="h")return {half:[o.a,o.b],cat:o.cat,ex:{...o.ex},q:1};return {deal:o.deal,picks:o.picks.map(p=>({...p})),ad:o.ad.slice(),q:1}}
+function optLine(){const o=opt,nt=(o.note||"").trim(),N=nt?{note:nt}:{};
+  if(o.kind==="d")return {n:o.n,ch:o.ch||"",xl:!!o.xl,ex:{...o.ex},q:1,...N};if(o.kind==="h")return {half:[o.a,o.b],cat:o.cat,ex:{...o.ex},q:1,...N};return {deal:o.deal,picks:o.picks.map(p=>({...p})),ad:o.ad.slice(),q:1,...N}}
 function missing(L){
   if(L.n){const x=byN[L.n];return x.ch&&x.ch.length&&!L.ch?"Please choose one.":""}
   if(L.half)return L.half[0]&&L.half[1]?"":"Please choose both halves.";
@@ -310,7 +320,7 @@ $("menu").addEventListener("click",e=>{
 $("menu").addEventListener("change",e=>{if(!opt)return;const t=e.target;
   if(t.id==="hA"||t.id==="hB"){opt[t.id==="hA"?"a":"b"]=t.value;const pz=[opt.a,opt.b].map(n=>byN[n]).find(x=>x&&x.ex&&x.ex.length);if(!pz)opt.ex={};redraw(opt.key);return}
   if(t.dataset.slot!=null){opt.picks[+t.dataset.slot]={n:t.value,ch:""};opt.err="";redraw(opt.key)}});
-$("menu").addEventListener("input",e=>{if(opt&&e.target.dataset.exw!=null)opt.ex[e.target.dataset.exw]=e.target.value});
+$("menu").addEventListener("input",e=>{if(!opt)return;if(e.target.dataset.exw!=null)opt.ex[e.target.dataset.exw]=e.target.value;else if(e.target.dataset.optnote!=null)opt.note=e.target.value.slice(0,80)});
 const sameLine=(a,b)=>JSON.stringify({...a,q:0})===JSON.stringify({...b,q:0});
 function addLine(L){const l=basket.find(b=>sameLine(b,L));if(l)l.q=Math.min(20,l.q+1);else basket.push(L);save();
   if(L.n)redraw("d:"+L.n);renderBasket();bump()}
@@ -355,8 +365,11 @@ function renderBasket(){
     const c=$("code");if(c&&!busy)setTimeout(()=>c.focus(),50);return;
   }
   if(!T.n){v.innerHTML=`<p class="empty">Your order is empty. Tap <b>Add</b> next to a dish.</p>`;step="basket";return}
-  const lines=basket.map((b,i)=>{const inf=lineInfo(b);return `<div class="line"><span class="nm">${esc(lineName(b))}${inf?`<span class="ch"><br>${esc(inf)}</span>`:""}</span><span class="am">${money(unitOf(b)*b.q)}</span>
-    <div class="qty"><button data-q="${i}:-1" aria-label="One less">−</button><span>${b.q}</span><button data-q="${i}:1" aria-label="One more">+</button></div></div>`}).join("");
+  const edit=step==="basket";
+  const lines=basket.map((b,i)=>{const inf=lineInfo(b),nt=b.note||"",open=edit&&(nt||noteOpen.has(i));
+    return `<div class="line"><span class="nm">${esc(lineName(b))}${inf?`<span class="ch"><br>${esc(inf)}</span>`:""}</span><span class="am">${money(unitOf(b)*b.q)}</span>
+    <div class="qty"><button data-q="${i}:-1" aria-label="One less">−</button><span>${b.q}</span><button data-q="${i}:1" aria-label="One more">+</button></div>
+    ${open?`<label class="lnote"><span class="sr">Note for ${esc(lineName(b))}</span><input data-ln="${i}" maxlength="80" value="${esc(nt)}" placeholder="Note, e.g. extra spicy"></label>`:edit?`<button class="linkbtn addnote" data-addnote="${i}">+ Add a note</button>`:nt?`<span class="nt">Note: ${esc(nt)}</span>`:""}</div>`}).join("");
   const sum=`<div class="sum">${T.disc?`<div><span>Subtotal</span><span>${money(T.sub)}</span></div><div class="ds"><span>Takeaway discount (${M.tko}% off food)</span><span>−${money(T.disc)}</span></div>`:""}<div class="tot"><span>Total</span><span>${money(T.total)}</span></div></div>`;
   if(step==="basket"){
     v.innerHTML=`<div class="lines">${lines}</div>${sum}<p class="err" role="alert">${esc(errMsg)}</p>
@@ -372,7 +385,7 @@ function renderBasket(){
     <div class="f"><label for="dName">Your name</label><input id="dName" autocomplete="name" maxlength="40" value="${esc(me.name||"")}"></div>
     <div class="f"><label for="dPhone">Mobile number</label><input id="dPhone" type="tel" autocomplete="tel" maxlength="30" value="${esc(me.phone||"")}"></div>
     <div class="f"><label for="dTime">Collection time today</label><select id="dTime">${M.slots.map(s=>`<option value="${s.t}"${s.full?" disabled":""}${s.t===pick?" selected":""}>${s.t}${s.full?" (full)":""}</option>`).join("")}</select></div>
-    <div class="f"><label for="dNote">Allergies or requests <span style="font-weight:400">(optional)</span></label><textarea id="dNote" maxlength="160">${esc(me.note||"")}</textarea></div>
+    <div class="f"><label for="dNote">Note for the whole order <span style="font-weight:400">(optional: allergies, requests)</span></label><textarea id="dNote" maxlength="160">${esc(me.note||"")}</textarea></div>
     <div class="hp" aria-hidden="true"><label>Website<input id="dWeb" tabindex="-1" autocomplete="off"></label></div>
     <div class="pay" role="radiogroup" aria-label="How to pay">
       ${card?`<label><input type="radio" name="pay" value="card"${payPick==="card"?" checked":""}${overCap?" disabled":""}><span>Pay now by card<small>${overCap?`Card orders online can be up to £${M.cap}. Please call us for bigger orders.`:"Card, Apple Pay or Google Pay, on a secure Stripe page"}</small></span></label>`:""}
@@ -384,8 +397,10 @@ function renderBasket(){
     <button class="linkbtn" id="dBack">‹ Back to my order</button>`;
   if(M.bot)drawBot();
 }
+$("bView").addEventListener("input",e=>{const i=e.target.dataset.ln;if(i==null||!basket[+i])return;const v=e.target.value.slice(0,80);if(v)basket[+i].note=v;else delete basket[+i].note;save()});
 $("bView").addEventListener("click",e=>{
-  const q=e.target.closest("[data-q]");if(q){const [i,d]=q.dataset.q.split(":").map(Number);const b=basket[i];if(!b)return;b.q=Math.max(0,Math.min(20,b.q+d));save();errMsg="";renderBasket();redraw(b.n?"d:"+b.n:b.half?"h:"+b.cat:"deal:"+b.deal);return}
+  const q=e.target.closest("[data-q]");if(q){const [i,d]=q.dataset.q.split(":").map(Number);const b=basket[i];if(!b)return;b.q=Math.max(0,Math.min(20,b.q+d));if(!b.q)noteOpen.clear();save();errMsg="";renderBasket();redraw(b.n?"d:"+b.n:b.half?"h:"+b.cat:"deal:"+b.deal);return}
+  const an=e.target.closest("[data-addnote]");if(an){const i=+an.dataset.addnote;noteOpen.add(i);renderBasket();const x=document.querySelector(`[data-ln="${i}"]`);if(x)x.focus();return}
   const t=e.target.closest("button");if(!t)return;
   if(t.id==="toDetails"){step="details";errMsg="";renderBasket();return}
   if(t.id==="dBack"){keepMe();step="basket";errMsg="";renderBasket();return}
