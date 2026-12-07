@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&text=57&display=swap">
 <style>
 /* Takeaway ordering: same paper-and-olive look as the main page. Menu on the left, basket on the right (a bar at the bottom on phones). */
 :root{
@@ -20,7 +19,6 @@
   --head1:#F8F1E2; --head2:#ECE1C8; --head-ink:#2E2B1F; --head-soft:#5D5640; --gold:#B0893F; --card:#FFFAF0; --shadow:0 2px 10px rgba(70,50,20,.10);
   --rule:#DCCCA9; --sel:#5B6B2F; --field:#FFFAF0; --ok:#4F6B2A; --warn-bg:#F7E3B8; --warn-fg:#6A4A0E;
   --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --f-57:"Libre Baskerville","Baskerville Old Face",Baskerville,Georgia,serif;
   --f-caps:Cinzel,"Trajan Pro",Georgia,serif;
   --f-body:"EB Garamond",Georgia,"Times New Roman",serif;   /* all serif, like the Instagram menu */
 }
@@ -41,8 +39,9 @@ button{font:inherit;color:inherit}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--olive-deep)}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--olive-deep);color:var(--on-olive)}
 .bar .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
+.bar .mark .n57{height:19px;width:auto;margin-left:7px;vertical-align:-2px}
 .bar .mark{font-family:var(--f-caps);font-size:13px;letter-spacing:.25em;text-decoration:none;margin-right:auto;white-space:nowrap}
-.bar .mark b{font-family:var(--f-57);font-size:24px;letter-spacing:0;font-weight:400;margin-left:4px}
+.bar .mark b{font-family:var(--f-display);font-size:24px;letter-spacing:0;font-weight:700;margin-left:4px}
 .bar nav{display:flex;gap:18px;font-size:14px}
 .bar nav a{text-decoration:none;color:var(--on-olive-soft)}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--on-olive)}
@@ -167,7 +166,7 @@ body::before{background:var(--head1)}
 .bar{background:linear-gradient(180deg,var(--head1),var(--head2));color:var(--head-ink);
   border-bottom:2px solid var(--wine);box-shadow:0 3px 0 -1px var(--paper),0 5px 0 -1px var(--olive-deep),0 8px 18px rgba(60,45,20,.12)}
 .bar .mark{color:var(--head-ink);font-weight:600}
-.bar .mark b{color:var(--wine);font-size:23px;line-height:.8}
+.bar .mark b{color:var(--wine);font-size:28px;line-height:.8}
 .bar nav a{color:var(--head-soft);font-weight:500}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--wine)}
 .tabs{background:var(--paper)}
@@ -185,7 +184,7 @@ footer b{color:var(--head-ink)}
 </head>
 <body>
 <div class="bar"><div class="wrap">
-  <a class="mark" href="./">Trattoria<b>57</b></a>
+  <a class="mark" href="./">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
   <nav aria-label="Sections"><a href="./#menu">Menu</a><a href="./#book">Book</a><a href="takeaway.html" aria-current="page">Takeaway</a><a href="./#find">Find us</a></nav>
 </div></div>
 
