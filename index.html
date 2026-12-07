@@ -42,6 +42,7 @@ a{color:inherit}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--olive-deep)}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--olive-deep);color:var(--on-olive)}
 .bar .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
+.bar .mark .n57{height:19px;width:auto;margin-left:7px;vertical-align:-2px}
 .bar .mark{font-family:var(--f-caps);font-size:13px;letter-spacing:.25em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .bar .mark b{font-family:var(--f-display);font-size:22px;letter-spacing:0;font-weight:700;margin-left:4px}
 .bar nav{display:flex;gap:18px;font-size:14px}
@@ -59,7 +60,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .branch{position:absolute;width:clamp(110px,24vw,280px);height:auto;pointer-events:none}
 .hero .branch.tl{top:-6px;left:-10px}
 .hero .branch.br{bottom:-6px;right:-10px;transform:rotate(180deg)}
-.logo{width:min(100%,440px);height:auto;display:block}
+.logo{width:min(100%,460px);height:auto;display:block}
 .logo .arch{font-family:var(--f-caps);font-weight:600;font-size:46px;letter-spacing:6px;fill:var(--logo-green)}
 .logo .n{font-family:var(--f-display);font-weight:500;font-size:124px;fill:var(--wine);font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
 .logo .sub{font-family:var(--f-caps);font-weight:600;font-size:25px;letter-spacing:3px;fill:var(--logo-green)}
@@ -164,7 +165,7 @@ footer b{color:var(--head-ink)}
 </head>
 <body>
 <div class="bar"><div class="wrap">
-  <a class="mark" href="#top">Trattoria<b>57</b></a>
+  <a class="mark" href="#top">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
   <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#find">Find us</a></nav>
   <a class="btn" href="#book">Book a table</a>
 </div></div>
@@ -187,13 +188,7 @@ footer b{color:var(--head-ink)}
   <svg class="branch tl" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <svg class="branch br" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <div class="wrap">
-  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><svg class="logo" viewBox="0 0 440 262" role="img" aria-label="Trattoria 57, Italian Kitchen and Bar">
-    <defs><path id="arc" d="M60 118 Q220 18 380 118"/></defs>
-    <text class="arch" text-anchor="middle"><textPath href="#arc" startOffset="50%">TRATTORIA</textPath></text>
-    <line x1="92" y1="170" x2="160" y2="170"/><line x1="280" y1="170" x2="348" y2="170"/>
-    <text class="n" x="220" y="212" text-anchor="middle">57</text>
-    <text class="sub" x="220" y="254" text-anchor="middle">ITALIAN KITCHEN &amp; BAR</text>
-  </svg></h1>
+  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo.svg" width="690" height="505" alt="Trattoria 57, Italian Kitchen and Bar"></h1>
   <div class="rule"></div>
   <div class="tag">Authentic Italian Cuisine</div>
   <p class="lead">Family-run, with pizza, fresh pasta and Italian classics in the heart of Barnoldswick. Come in for dinner, or book your table online in a minute.</p>

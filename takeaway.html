@@ -39,6 +39,7 @@ button{font:inherit;color:inherit}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--olive-deep)}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--olive-deep);color:var(--on-olive)}
 .bar .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
+.bar .mark .n57{height:19px;width:auto;margin-left:7px;vertical-align:-2px}
 .bar .mark{font-family:var(--f-caps);font-size:13px;letter-spacing:.25em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .bar .mark b{font-family:var(--f-display);font-size:24px;letter-spacing:0;font-weight:700;margin-left:4px}
 .bar nav{display:flex;gap:18px;font-size:14px}
@@ -183,7 +184,7 @@ footer b{color:var(--head-ink)}
 </head>
 <body>
 <div class="bar"><div class="wrap">
-  <a class="mark" href="./">Trattoria<b>57</b></a>
+  <a class="mark" href="./">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
   <nav aria-label="Sections"><a href="./#menu">Menu</a><a href="./#book">Book</a><a href="takeaway.html" aria-current="page">Takeaway</a><a href="./#find">Find us</a></nav>
 </div></div>
 
