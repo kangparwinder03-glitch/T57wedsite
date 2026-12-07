@@ -244,7 +244,9 @@ async function api(body,get){
 // ---------- the menu ----------
 const halfShort=n=>String(n).replace(/^Pizza all'/i,"").replace(/^(?:Pizza |PZ\. ?)/i,"").replace(/ Pizza$/i,"");
 const dealOf=n=>(M.deals||[]).find(d=>d.n===n);
-const needsOpt=x=>!!((x.ch&&x.ch.length)||x.xl||(x.ex&&x.ex.length));
+const needsOpt=x=>!!((x.ch&&x.ch.length)||x.xl||(x.ex&&x.ex.length)||(x.op&&x.op.length)||x.ck||x.al);
+// the till's own quick options for a dish (No onion, Extra cheese, Well done…), how it's cooked, and allergies: all free, written on the kitchen ticket
+const chipsOf=x=>x?{op:x.op||[],ck:x.ck?(M.done||[]):[],al:x.al?(M.alg||[]):[]}:{op:[],ck:[],al:[]};
 const exOut=k=>M.addons[k]&&M.addons[k].out;
 // Notes from the printed takeaway menu (1 Dec)
 const CAT_NOTE={"Garlic Pizzas":"All garlic pizzas are 12 inch.","Pizza":"All pizzas are 12 inch. Gluten free base +£2.00, under the pizza's options.","Pasta":"Any pasta can also be had as a smaller starter for £8.90 (under Starters).","Fish":"Ask about our fish of the week.","Children":"Any small children's meal plus ice cream, £8.90.","Sides":"Sides aren't included in the collection discount.","Sauces & Extras":"Sauces aren't included in the collection discount."};
@@ -271,6 +273,10 @@ function halfHtml(c){const key="h:"+c,inB=inBasket(b=>b.half&&b.cat===c);
 function dealHtml(D){const key="deal:"+D.n,inB=inBasket(b=>b.deal===D.n);
   return `<div class="special" data-key="${esc(key)}"><div><div class="it">${esc(D.n)}</div>${D.d?`<div class="d">${esc(D.d)}</div>`:""}<div class="when">${esc(D.when||"")}${D.dropped?" · drinks not included for takeaway":""}</div></div>
     <div class="side"><span class="p">${money(D.p)}</span><button class="add" data-open="${esc(key)}"${M.open?"":" disabled"}>${opt&&opt.key===key?"Close":"Choose"}</button>${inB?`<span class="has">${inB} in order</span>`:""}</div>${opt&&opt.key===key?optHtml():""}</div>`}
+function chipRows(C){const pc=opt.pc||[],b=(t,one)=>`<button data-pc="${esc(t)}"${one?' data-one="1"':""} aria-pressed="${pc.includes(t)?"true":"false"}">${esc(t)}</button>`;
+  return (C.ck.length?`<div class="row"><b>How would you like it cooked?</b>${C.ck.map(t=>b(t,1)).join("")}</div>`:"")+
+    (C.op.length?`<div class="row"><b>Any changes? <small>(free)</small></b>${C.op.map(t=>b(t)).join("")}</div>`:"")+
+    (C.al.length?`<div class="row"><b>Allergies or diet?</b>${C.al.map(t=>b(t)).join("")}</div>`:"")}
 // the options panel under a dish, the half & half card or a deal
 function optHtml(){const o=opt,btn=(on,attr,label)=>`<button ${attr} aria-pressed="${on?"true":"false"}">${label}</button>`;
   const exRows=list=>{list=(list||[]).filter(k=>M.addons[k]&&!exOut(k));if(!list.length)return "";const sa=list.filter(k=>M.addons[k].sauce),ex=list.filter(k=>!M.addons[k].sauce);
@@ -280,10 +286,11 @@ function optHtml(){const o=opt,btn=(on,attr,label)=>`<button ${attr} aria-presse
   if(o.kind==="d"){const x=byN[o.n];
     if(x.ch&&x.ch.length)h+=`<div class="row"><b>Choose one</b>${x.ch.map(c=>btn(o.ch===c,`data-ch="${esc(c)}"`,esc(c))).join("")}</div>`;
     if(x.xl)h+=`<div class="row"><b>Size</b>${btn(!o.xl,'data-xl="0"',`Regular <small>${money(x.p)}</small>`)}${btn(o.xl,'data-xl="1"',`Extra large <small>${money(x.xl)}</small>`)}</div>`;
-    h+=exRows(x.ex)}
+    h+=exRows(x.ex)+chipRows(chipsOf(x))}
   else if(o.kind==="h"){const list=M.halves[o.cat].filter(n=>byN[n]&&!byN[n].out),sel=(id,v,other)=>`<select id="${id}"><option value="">Choose…</option>${list.filter(n=>n!==other).map(n=>`<option${n===v?" selected":""}>${esc(n)}</option>`).join("")}</select>`;
     h+=`<div class="row"><b>First half</b>${sel("hA",o.a,o.b)}</div><div class="row"><b>Second half</b>${sel("hB",o.b,o.a)}</div>`;
-    const pz=[o.a,o.b].map(n=>byN[n]).find(x=>x&&x.ex&&x.ex.length);if(pz)h+=exRows(pz.ex)}
+    const pz=[o.a,o.b].map(n=>byN[n]).find(x=>x&&x.ex&&x.ex.length);if(pz)h+=exRows(pz.ex);
+    const fz=[o.a,o.b].map(n=>byN[n]).find(Boolean);if(fz)h+=chipRows({...chipsOf(fz),ck:[]})}
   else{const D=dealOf(o.deal);
     D.slots.forEach((sl,i)=>{const pk=o.picks[i]||{},it=byN[pk.n];h+=`<div class="row"><b>${esc(sl.l)}</b><select data-slot="${i}"><option value="">Choose…</option>${sl.ch.filter(n=>byN[n]&&!byN[n].out).map(n=>`<option value="${esc(n)}"${n===pk.n?" selected":""}>${esc(n)}${byN[n].en?" ("+esc(byN[n].en)+")":""}</option>`).join("")}</select></div>`;
       if(it&&it.ch&&it.ch.length)h+=`<div class="row"><b>${esc(it.n)}: choose one</b>${it.ch.map(c=>btn(pk.ch===c,`data-sch="${i}" data-v="${esc(c)}"`,esc(c))).join("")}</div>`});
@@ -291,7 +298,7 @@ function optHtml(){const o=opt,btn=(on,attr,label)=>`<button ${attr} aria-presse
   h+=`<label class="onote">Note for this ${o.kind==="deal"?"deal":"dish"} <small>(optional, e.g. extra spicy, no onions)</small><input data-optnote maxlength="80" value="${esc(o.note||"")}" placeholder="Anything we should know?"></label>`;
   const L=optLine(),miss=missing(L);
   return `<div class="opt">${h}<p class="err" role="alert">${esc(o.err||"")}</p><button class="btn go" data-addopt>${miss?"Add to order":"Add to order · "+money(unitOf(L))}</button></div>`}
-function optLine(){const o=opt,nt=(o.note||"").trim(),N=nt?{note:nt}:{};
+function optLine(){const o=opt,nt=(o.note||"").trim(),N={...(nt?{note:nt}:{}),...(o.pc&&o.pc.length&&o.kind!=="deal"?{pc:o.pc.slice()}:{})};
   if(o.kind==="d")return {n:o.n,ch:o.ch||"",xl:!!o.xl,ex:{...o.ex},q:1,...N};if(o.kind==="h")return {half:[o.a,o.b],cat:o.cat,ex:{...o.ex},q:1,...N};return {deal:o.deal,picks:o.picks.map(p=>({...p})),ad:o.ad.slice(),q:1,...N}}
 function missing(L){
   if(L.n){const x=byN[L.n];return x.ch&&x.ch.length&&!L.ch?"Please choose one.":""}
@@ -310,6 +317,9 @@ $("menu").addEventListener("click",e=>{
   if(!opt)return;const o=opt;let b;
   if((b=e.target.closest("[data-ch]")))o.ch=b.dataset.ch;
   else if((b=e.target.closest("[data-xl]")))o.xl=b.dataset.xl==="1";
+  else if((b=e.target.closest("[data-pc]"))){const t=b.dataset.pc,pc=o.pc||[];
+    if(pc.includes(t))o.pc=pc.filter(x=>x!==t);
+    else{const one=b.dataset.one?(M.done||[]):[];o.pc=[...pc.filter(x=>!one.includes(x)),t]}}
   else if((b=e.target.closest("[data-ex]"))){const k=b.dataset.ex;if(k in o.ex)delete o.ex[k];else o.ex[k]=""}
   else if((b=e.target.closest("[data-sch]"))){const i=+b.dataset.sch;o.picks[i]={...(o.picks[i]||{}),ch:b.dataset.v}}
   else if((b=e.target.closest("[data-dad]"))){const n=b.dataset.dad;o.ad=o.ad.includes(n)?o.ad.filter(x=>x!==n):[...o.ad,n]}
@@ -318,7 +328,7 @@ $("menu").addEventListener("click",e=>{
   o.err="";redraw(o.key);
 });
 $("menu").addEventListener("change",e=>{if(!opt)return;const t=e.target;
-  if(t.id==="hA"||t.id==="hB"){opt[t.id==="hA"?"a":"b"]=t.value;const pz=[opt.a,opt.b].map(n=>byN[n]).find(x=>x&&x.ex&&x.ex.length);if(!pz)opt.ex={};redraw(opt.key);return}
+  if(t.id==="hA"||t.id==="hB"){opt[t.id==="hA"?"a":"b"]=t.value;opt.pc=[];const pz=[opt.a,opt.b].map(n=>byN[n]).find(x=>x&&x.ex&&x.ex.length);if(!pz)opt.ex={};redraw(opt.key);return}
   if(t.dataset.slot!=null){opt.picks[+t.dataset.slot]={n:t.value,ch:""};opt.err="";redraw(opt.key)}});
 $("menu").addEventListener("input",e=>{if(!opt)return;if(e.target.dataset.exw!=null)opt.ex[e.target.dataset.exw]=e.target.value;else if(e.target.dataset.optnote!=null)opt.note=e.target.value.slice(0,80)});
 const sameLine=(a,b)=>JSON.stringify({...a,q:0})===JSON.stringify({...b,q:0});
@@ -339,7 +349,7 @@ const unitOf=L=>{const b=billLines(L);return b?Math.round(b.reduce((s,x)=>s+x[1]
 function lineName(L){if(L.n)return L.n+(L.xl?" (extra large)":"");if(L.half)return "Half & half: "+halfShort(L.half[0])+" / "+halfShort(L.half[1]);return L.deal}
 function lineInfo(L){const ex=Object.entries(L.ex||{}).filter(([k])=>M.addons[k]).map(([k,v])=>"+ "+M.addons[k].l.toLowerCase()+(M.addons[k].sauce?" sauce":"")+(v?": "+v:""));
   if(L.deal){const D=dealOf(L.deal);return [...L.picks.map(p=>p.n+(p.ch?" ("+p.ch+")":"")),...L.ad.map(n=>{const a=D&&D.ad.find(x=>x.n===n);return "+ "+(a?a.l:n)})].join(" · ")}
-  return [L.ch,...ex].filter(Boolean).join(" · ")}
+  return [L.ch,...ex,...(L.pc||[])].filter(Boolean).join(" · ")}
 function totals(){
   let sub=0,disc=0,n=0;const merged={};
   basket.forEach(L=>{const b=billLines(L);if(!b)return;n+=L.q;b.forEach(([nm,p,tk])=>{sub+=p*L.q;const k=nm+"|"+p;(merged[k]=merged[k]||{p,q:0,tk}).q+=L.q})});
