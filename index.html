@@ -185,6 +185,13 @@ footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);fon
 .xmas .snow{display:block}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.15);opacity:.9;animation:fall linear infinite}
 @keyframes fall{0%{transform:translate(0,-12px)}25%{transform:translate(10px,25vh)}50%{transform:translate(0,50vh)}75%{transform:translate(-10px,75vh)}100%{transform:translate(0,105vh)}}
+/* Valentine's look, 7 to 14 Feb (or picked on the till): falling hearts, Buon San Valentino */
+.vday-only{display:none}
+.vday .vday-only{display:block}
+.vday .not-xmas{display:none}
+.vday .hero .tag.vday-only{color:#F4A7B9;font-size:clamp(26px,4vw,34px)}
+.vday .snow{display:block}
+.vday .snow i{background:none;box-shadow:none;border-radius:0;width:auto!important;height:auto!important;color:#E8738F;line-height:1}
 @media (prefers-reduced-motion:reduce){.snow{display:none!important}}
 
 /* vegetarian mark */
@@ -289,6 +296,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo-light.svg" width="690" height="505" alt="Trattoria 57, Italian Kitchen and Bar"></h1>
   <div class="tag not-xmas">Authentic Italian Cuisine</div>
   <div class="tag xmas-only">Buon Natale</div>
+  <div class="tag vday-only">Buon San Valentino</div>
   <div class="where">Gisburn Road · Barnoldswick</div>
   <div class="open" id="qOpen">Open today</div>
   <p class="lead">Family-run, with pizza, fresh pasta and Italian classics in the heart of Barnoldswick. Come in for dinner, or book your table online in a minute.</p>
@@ -377,10 +385,13 @@ $("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){FOOD_PICKED=true;showCourse(+b.dataset.i)}});
 showCourse(0);
 
-// festive look, 1 Dec to 6 Jan (UK date): Buon Natale, Santa on the offer, gentle snow over the hero
+// seasonal look. Christmas (snow, Santa, Buon Natale) 1 Dec to 3 Jan, Valentine's (falling hearts) 7 to 14 Feb, by the UK date.
+// The till can pick another (⭐ Manager → 📣 App & website): its choice arrives with the menu and replaces this.
+function setTheme(t){const r=document.documentElement;r.classList.toggle("xmas",t==="christmas");r.classList.toggle("vday",t==="valentine");
+  $("snow").innerHTML=t==="christmas"?Array.from({length:32},(_,i)=>{const z=3+(i*7)%5;return `<i style="left:${(i*37)%100}%;width:${z}px;height:${z}px;animation-duration:${8+(i*911)%7}s;animation-delay:-${(i*530)%9}s"></i>`}).join("")
+    :t==="valentine"?Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${11+(i*7)%9}px;animation-duration:${9+(i*911)%7}s;animation-delay:-${(i*530)%9}s">❤</i>`).join(""):""}
 {const md=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}).slice(5);
- if(md>="12-01"||md<="01-06"){document.documentElement.classList.add("xmas");
-  $("snow").innerHTML=Array.from({length:32},(_,i)=>{const z=3+(i*7)%5;return `<i style="left:${(i*37)%100}%;width:${z}px;height:${z}px;animation-duration:${8+(i*911)%7}s;animation-delay:-${(i*530)%9}s"></i>`}).join("")}}
+ setTheme(md>="12-01"||md<="01-03"?"christmas":md>="02-07"&&md<="02-14"?"valentine":"")}
 
 // The till is the hub: dishes, prices, specials, the takeaway discount and Deals & offers all come live from it.
 // A dish or price changed on the till shows here on the next page load. If the till can't be reached, the copy above stays.
@@ -400,13 +411,14 @@ function liveMenu(m){
   if(starter.length)$("pastaStarter").textContent=money(Math.min(...starter));
 }
 function liveOffers(m){
-  const L=Array.isArray(m.offers)?m.offers.filter(o=>o&&o.n):[];const el=$("offers");
-  el.innerHTML=L.map(o=>`<div class="ofr"><div class="top"><b>${esc(o.n)}</b>${+o.p>0?`<span class="p">${money(+o.p)}</span>`:""}</div>${o.d?`<div class="d">${esc(o.d)}</div>`:""}<div class="w">${esc(o.when||"Every day")} · in the restaurant</div></div>`).join("");
-  el.hidden=!L.length;
+  const L=Array.isArray(m.offers)?m.offers.filter(o=>o&&o.n):[],N=Array.isArray(m.news)?m.news.filter(o=>o&&o.t):[],el=$("offers");
+  const until=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  el.innerHTML=N.map(o=>`<div class="ofr"><div class="top"><b>${esc(o.t)}</b></div>${o.d?`<div class="d">${esc(o.d)}</div>`:""}${o.until?`<div class="w">Until ${esc(until(o.until))}</div>`:""}</div>`).join("")+L.map(o=>`<div class="ofr"><div class="top"><b>${esc(o.n)}</b>${+o.p>0?`<span class="p">${money(+o.p)}</span>`:""}</div>${o.d?`<div class="d">${esc(o.d)}</div>`:""}<div class="w">${esc(o.when||"Every day")} · in the restaurant</div></div>`).join("");
+  el.hidden=!L.length&&!N.length;
 }
 fetch("https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=menu").then(r=>r.json()).then(m=>{if(!m||!m.ok)return;
   if(m.tko>0)$("tkoPct").textContent=m.tko;   // the offer card says 15% until this answers
-  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}}).catch(()=>{});
+  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}if(typeof m.theme==="string")try{setTheme(m.theme)}catch(e){}}).catch(()=>{});
 
 // hours
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
