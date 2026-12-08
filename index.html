@@ -231,11 +231,22 @@ footer b{color:var(--head-ink)}
 .ocard{background:#B0432B}
 .ocard .call{color:#B0432B}
 /* phones: every course button in view (wrapping onto rows, like the app's course tiles), and links land below the sticky header */
-section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
 @media (max-width:640px){
   .tabs{position:static;flex-wrap:wrap;justify-content:center;overflow:visible;gap:8px;padding-block:4px 16px}
   .tabs button{padding:9px 15px;font-size:15px}
 }
+/* every screen size */
+/* iPhone/iPad: the date box keeps to the column and reads from the left like the other boxes */
+input[type=date]{min-width:0;max-width:100%;display:block;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+@supports (-webkit-touch-callout:none){input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;line-height:22px}}
+/* small phones (iPhone SE): the offer buttons stay on one line */
+@media (max-width:380px){.ocard{padding:22px 18px 20px}.ocard a,.ocard .online{font-size:15px;padding:0 16px;gap:8px}.hero .open{font-size:13.5px}}
+/* big computer screens: everything a little larger instead of a narrow strip in the middle */
+@media (min-width:1700px){html{zoom:1.2}}
+@media (min-width:2200px){html{zoom:1.45}}
+@media (min-width:3000px){html{zoom:1.9}}
 @media (max-width:640px){.hero .lead,.hero .acts{display:none}.hero .wrap{padding-block:28px 120px}}
 </style>
 
