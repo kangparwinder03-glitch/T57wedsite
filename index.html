@@ -229,6 +229,26 @@ footer b{color:var(--head-ink)}
 .course h3{color:var(--olive)}
 .sizes button{background:var(--card)}
 .paper2{background:var(--paper2)}
+
+/* Hero like the app's Home screen: deep green with the logo in cream, Buon Natale / tagline,
+   the street, and an "open now" pill; the takeaway offer card sits under it. */
+.hero{background:#1A3327;color:#F3EAD8;border-bottom:0}
+.hero .wrap{padding-block:40px 76px}
+.hero .branch{opacity:.28}
+.hero .logo{width:min(100%,420px)}
+.hero .rule{background:rgba(243,234,216,.25)}
+.hero .tag{color:#D9E2CC}
+.xmas .hero .tag.xmas-only{color:#F2B9A6}
+.hero .where{font-family:var(--f-caps);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#F3EAD8;margin-top:4px}
+.hero .open{margin-top:12px;border:1px solid rgba(243,234,216,.35);border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:600;color:#F3EAD8}
+.hero .lead{color:#D9E2CC;opacity:.9;margin-top:14px}
+.hero .btn.ghost{background:transparent;color:#F3EAD8;box-shadow:inset 0 0 0 1.5px rgba(243,234,216,.55)}
+.hero .btn.ghost:hover{background:rgba(243,234,216,.08);color:#fff;box-shadow:inset 0 0 0 1.5px #F3EAD8}
+.hero .btn{background:#B0432B}
+.hero .btn:hover{background:#C2502F}
+.ocard{background:#B0432B}
+.ocard .call{color:#B0432B}
+@media (max-width:640px){.hero .lead,.hero .acts{display:none}.hero .wrap{padding-block:28px 120px}}
 </style>
 
 </head>
@@ -258,18 +278,14 @@ footer b{color:var(--head-ink)}
   <svg class="branch tl" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <svg class="branch br" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <div class="wrap">
-  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo.svg" width="690" height="505" alt="Trattoria 57, Italian Kitchen and Bar"></h1>
-  <div class="rule"></div>
+  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo-light.svg" width="690" height="505" alt="Trattoria 57, Italian Kitchen and Bar"></h1>
   <div class="tag not-xmas">Authentic Italian Cuisine</div>
   <div class="tag xmas-only">Buon Natale</div>
+  <div class="where">Gisburn Road · Barnoldswick</div>
+  <div class="open" id="qOpen">Open today</div>
   <p class="lead">Family-run, with pizza, fresh pasta and Italian classics in the heart of Barnoldswick. Come in for dinner, or book your table online in a minute.</p>
   <div class="acts"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
 </div></header>
-<div class="quick"><div class="wrap">
-  <span id="qOpen">Open today </span>
-  <span><b>01282 816554</b></span>
-  <span>Gisburn Road, Barnoldswick</span>
-</div></div>
 
 <section class="offer" aria-label="Takeaway offer"><div class="wrap">
   <div class="ocard">
@@ -381,7 +397,12 @@ const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturda
 const t12=t=>{let[h,m]=t.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+ap};
 const today=new Date().getDay();
 $("hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=HOURS[d];return `<tr class="${d===today?"today":""}"><td>${DAYS[d]}</td><td>${h?t12(h[0])+" – "+t12(h[1]):"Closed"}</td></tr>`}).join("");
-{const h=HOURS[today];$("qOpen").innerHTML=(h?`Open today <b>${t12(h[0])} – ${t12(h[1])}</b>`:"<b>Closed today</b>")+($("qOpen").querySelector(".flag")?' ':"")}
+// the same words as the app: "Open now until 9pm", "Open today from 4:30pm", "Closed today · open Thursday from 4:30pm"
+{const uk=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/London"})),dow=uk.getDay(),mins=uk.getHours()*60+uk.getMinutes();
+ const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b},h=HOURS[dow];let line="";
+ if(h&&mins<toMin(h[1]))line=mins>=toMin(h[0])?`Open now until ${t12(h[1])}`:`Open today from ${t12(h[0])}`;
+ else for(let i=1;i<=7;i++){const d=(dow+i)%7;if(HOURS[d]){line=`${h?"Closed now":"Closed today"} · open ${i===1?"tomorrow":DAYS[d]} from ${t12(HOURS[d][0])}`;break}}
+ $("qOpen").textContent=line}
 
 // booking form
 const pad=n=>String(n).padStart(2,"0");
