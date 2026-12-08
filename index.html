@@ -229,12 +229,14 @@ footer b{color:var(--head-ink)}
 <section id="book" class="paper2"><div class="wrap split">
   <div>
     <div class="h"><span class="caps">Prenota</span><h2>Book a table</h2>
-      <p>Send us your booking and it goes straight to the restaurant. We'll confirm by phone or email. For parties over <span id="maxTxt">6</span>, please call us.</p></div>
+      <p>Send us your booking and it goes straight to the restaurant. We'll confirm by phone or email. For <span id="maxTxt">7</span> or more, send an enquiry and we'll call you to arrange it.</p></div>
     <div id="bookArea">
     <form id="bk" novalidate>
       <div class="f"><label for="bDate">Date</label><input type="date" id="bDate" required></div>
       <div class="f"><label for="bTime">Time</label><select id="bTime" required></select></div>
-      <div class="f w"><label id="sizeLbl">Number of guests</label><div class="sizes" id="bSize" role="group" aria-labelledby="sizeLbl"></div></div>
+      <div class="f w"><label id="sizeLbl">Number of guests</label><div class="sizes" id="bSize" role="group" aria-labelledby="sizeLbl"></div>
+        <div id="bigBox" hidden style="margin-top:10px"><label for="bBig">How many guests?</label> <select id="bBig" style="width:auto"></select>
+        <p class="small" id="bigNote" style="margin:8px 0 0"></p></div></div>
       <div class="f"><label for="bName">Your name</label><input id="bName" autocomplete="name" maxlength="60" required></div>
       <div class="f"><label for="bPhone">Phone</label><input id="bPhone" type="tel" autocomplete="tel" maxlength="30" required></div>
       <div class="f w"><label for="bEmail">Email <span class="small">(optional, for your confirmation)</span></label><input id="bEmail" type="email" autocomplete="email" maxlength="80"></div>
@@ -262,12 +264,14 @@ footer b{color:var(--head-ink)}
 const FOOD=[["Starters",[["Starters",[["Antipasto Misto","Mixed Antipasti","Mixed hors d'oeuvres, parmesan & olives",11.9],["Polpette della Casa","House Meatballs","Homemade meatballs, tomato, garlic, white sauce & mozzarella",9],["Cocktail di Gamberetti","Prawn Cocktail","Prawn cocktail",9],["Melone Fresco","Fresh Melon","Fresh melon with seasonal fruit",6.5],["Melone & Prosciutto","Melon & Parma Ham","Melon & Parma ham",9.5],["Pasticcio de Fegato","Chicken Liver Pâté","Chicken liver pâté, cranberry sauce, toast",9.5],["Brie Fritto","Deep Fried Brie","Deep fried brie, cranberry sauce",9.5],["Salmone Affumicato","Smoked Salmon","Smoked salmon with prawns in Marie Rose",10.9],["Costolette di Maiale in Salsa","BBQ Spare Ribs","Barbecue spare ribs",9.9],["Alette di Pollo in Salsa","BBQ Chicken Wings","Chicken wings in barbecue sauce",8.5],["Funghi all'Aglio","Garlic Mushrooms","Mushrooms in creamy white garlic sauce",8.5],["Funghi Andreas","Deep Fried Mushrooms","Deep fried mushrooms, garlic mayo",8.5],["Calamari Fritti","Fried Calamari","Deep fried calamari, tartar sauce",9.5],["Gamberetti alla Diavola (Hot)","Devilled Prawns (Hot)","Prawns, tomato, onion, peppers, chilli, garlic",9.9],["Gamberoni in Tempura","Tempura King Prawns","King prawns in tempura, sweet chilli",10.9],["Sardine Fritte","Fried Sardines","Deep fried sardines, tartar sauce",9.9],["Bruschetta Classica","Classic Bruschetta","Tomato, basil & mozzarella",6.5],["Bruschetta Ezios","Tomato, Garlic & Parmesan Bruschetta","Fresh tomato, olive oil, garlic, basil, parmesan",7.5],["Bruschetta Diavola","Spicy Salami Bruschetta","Tomato, basil, mozzarella & hot salami",7.5]]]]],["Pizza",[["Garlic Pizzas",[["Pizza all'Aglio","Garlic Pizza","Garlic · 12\"",7.5],["Pizza all'Aglio e Pomodoro","Garlic & Tomato Pizza","Garlic & tomato",7.9],["Pizza all'Aglio e Mozzarella","Garlic & Mozzarella Pizza","Garlic & mozzarella",8.5],["Pizza Messicana","Mexican Garlic Pizza","Garlic, tomato, onion & chilli",8.5]]],["Pizza",[["Calzone","Folded Pizza","Tomato, cheese, ham & mushrooms",13.9],["Calzone Kiev","Folded Chicken Kiev Pizza","Cheese, chicken, garlic butter, cottage cheese, mushrooms",14.9],["Pizza Funghi","Mushroom Pizza","Mozzarella, tomato & mushrooms",11.5],["Pizza Prosciutto","Ham Pizza","Mozzarella, tomato & ham",12.5],["Pizza Marinara","Seafood Pizza","Mozzarella, tomato & seafood",14.9],["Pizza Diavola","Hot Salami Pizza","Mozzarella, tomato & hot salami",12.9],["Pizza Garibaldi","Hot Salami, Onion & Pepper Pizza","Hot salami, onion & peppers",13.9],["Pizza Margherita","Margherita Pizza","Mozzarella & tomato",11.5],["Pizza Capricciosa","Ham & Mushroom Pizza","Mushrooms & ham",12.9],["Pizza Hawaiana","Hawaiian Pizza","Ham & pineapple",12.9],["Pizza House Special","House Special Pizza","Peppers, onions, ham, salami, mushrooms, seafood",15.9],["Pizza 4 Formaggi","Four Cheese Pizza","Mozzarella, parmesan, dolce latte, stilton",13.9],["Pizza Vegetariana","Vegetarian Pizza","Courgettes, onion, peppers, olives, sweetcorn, mushrooms",12.9],["Pizza Trastevere","Stilton & Parma Ham Pizza","Stilton & Parma ham",14.9],["Pizza 4 Stagioni","Four Seasons Pizza","Ham, mushrooms, olives & artichokes",14.5],["Pizza Vulcano","Volcano Pizza","Wurstel, bacon & chilli",13.9]]]]],["Pasta & Risotto",[["Pasta",[["Spaghetti Mario's","","Onions, courgettes, prawns, garlic, white wine, tomato",13.9],["Spaghetti Carbonara","Spaghetti with Bacon, Egg & Cream","Bacon, egg, cream & black pepper",12.9],["Spaghetti Bolognese","Spaghetti with Meat Sauce","Bolognese sauce",11.9],["Spaghetti Amatriciana","Spaghetti with Bacon, Onion & Tomato","Bacon, onion & tomato",12.9],["Linguine Marinara","Seafood Linguine","Seafood, white wine, tomato & garlic",14.9],["Tortellini House Special","House Special Tortellini","Ragu, salami, ham, mushrooms, chilli",13.9],["Penne Napoli","Penne Tomato & Basil","Tomato & basil",10.9],["Penne Mascarpone","Penne with Mascarpone & Parma Ham","Mascarpone, Parma ham & chilli",13.5],["Tagliatelle Stilton","Stilton Tagliatelle","Creamy stilton sauce",13.9],["Tagliatelle Mare e Monti","Prawn & Mushroom Tagliatelle","Tomato, prawns, mushrooms, cream",13.9],["Linguine al Salmone","Smoked Salmon Linguine","Smoked salmon, onion, cream",13.9],["Lasagna Vegetariana","Vegetable Lasagne","Vegetarian lasagne",12.9],["Lasagna","","",13.5],["Cannelloni","Baked Filled Pasta Tubes","",13.5],["Cannelloni Contadina","Spinach & Ricotta Cannelloni","Ricotta & spinach",13.5],["Tortellini alla Panna","Creamy Tortellini","Cream, ham & mushrooms",13.9]]],["Risotto",[["Risotto al Salmone","Salmon Risotto","Smoked salmon, prawns, courgettes, cream",14.5],["Risotto Formaggio & Prosciutto","Cheese & Parma Ham Risotto","Parmesan, stilton, crispy Parma ham",14.9],["Risotto alla Panna","Creamy Risotto","Cream, ham & mushrooms",13.9],["Risotto Marinara","Seafood Risotto","Seafood, white wine, tomato & garlic",15.9]]]]],["Mains",[["Poultry",[["Pollo alla Panna","Chicken in Cream Sauce","Onions, mushrooms, wine & cream",18.9],["Pollo alla Cacciatora","Hunter's Chicken","Mushrooms, onions, tomato, wine, herbs",18.9],["Pollo Principessa","Chicken with Asparagus Cream","White wine, cream, asparagus tips",18.9],["Pollo Diavola (Hot)","Devilled Chicken (Hot)","Tomato, onion, pepper, chilli",18.9],["Pollo al Pepe","Peppered Chicken","Black pepper, cream & brandy",18.9],["Pollo Corso","Chicken with Olives & Mushrooms","White wine, tomato, olive, mushroom",18.9],["Pollo alla Strogonoff","Chicken Stroganoff","Paprika, mushrooms, cream, brandy · rice",19.9]]],["Meat",[["Lamb Shank","","Red wine, rosemary & gravy · mash",25.9],["Filetto alla Strogonoff","Beef Fillet Stroganoff","Fillet, paprika, mushrooms, cream · rice",29.9],["Fracosta di Bue","Sirloin Steak","12oz sirloin steak",27.9],["Filetto di Bue Extra Mature","Fillet Steak","10oz fillet steak",29.9]]],["Fish",[["Scampi alla Panna","Scampi in Cream Sauce","Butter, cream, mushrooms, brandy · rice",19.9],["Scampi alla Provinciale","Scampi in Tomato & Garlic","Tomato, garlic, white wine · rice",19.9],["Scampi Pernod","","Cream, mustard & Pernod · rice",19.9],["Scampi Fritti","Breaded Scampi","Breaded scampi, tartar, fries",14.9],["Salmone Aurora","Salmon with Prawns in Pink Sauce","Salmon, prawns, cream, tomato",20.9],["Salmone Navona","Salmon in Asparagus Cream","Salmon, white wine, asparagus cream",20.9]]]]],["Sides & Sauces",[["Sides",[["Italian style courgettes","","",4.5],["2 Veg of the Day & Potatoes","","",3],["Salad","","Mixed, green or tomato",3.9],["Fries","","",3.5],["Bowl of Olives","","",4.5]]],["Sauces & Extras",[["Sauce: Pepe","Sauce: Peppercorn","",3],["Sauce: Pizzaiola","Sauce: Tomato & Oregano","",3],["Sauce: Diana","Sauce: Mushroom & Brandy Cream","",3],["Sauce: Rossini","Sauce: Pâté & Red Wine","",3],["Sauce: All'Aglio","Sauce: Garlic","",3],["Sauce: Stilton","","",3],["Sauce: Panna","Sauce: Cream","",3],["Maionese all'Aglio","Garlic Mayo","Garlic mayo dip",1.5],["Pomodoro dip","Tomato Dip","Tomato dip",1.5]]]]],["Children",[["Children",[["Kids Pizza or Pasta","","Includes ice cream",8.9],["Kids Chicken Nuggets & Fries","","Includes ice cream",8.9],["Kids Fish Fingers & Fries","","Includes ice cream",8.9],["Kids Mozzarella Sticks & Fries","","Includes ice cream",8.9],["Kids Chicken Strips & Fries","","Includes ice cream",8.9]]]]],["Desserts",[["Desserts",[["Tiramisù","Coffee & Mascarpone Dessert","",7.5],["Sticky Toffee Pudding","","",7.5],["Lemon Sorbet","","",6.9],["Coppa","Ice Cream Sundae","",6.9],["Chocolate Cake","","",6.9],["Cheesecake","","",6.9],["Profiteroles","","",6.9],["Ice Cream · 2 scoops","","Add the flavours in a note",3],["Ice Cream · 3 scoops","","Add the flavours in a note",4.5],["Sorbet · 3 scoops","","",5.5],["Affogato","Ice Cream with Espresso","Vanilla ice cream served with a shot of espresso",4.5],["Affogato with a spirit","Ice Cream with Espresso & a Spirit","Add the spirit in a note",6.9]]]]]];
 // Opening hours: [day, open, close] in 24h, or null when closed. Booking slots are every 30 min from open until LAST_BOOK minutes before close.
 const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:00"], ["16:00", "21:30"], ["16:00", "21:30"]];
-const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90;
+const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
+// Shown before a large party sends an enquiry. Put the restaurant's deposit terms here when they're decided.
+const DEPOSIT_POLICY="";
 const BOOKING={"url": "https://uzrkewizkqdnqpovwune.supabase.co", "key": "sb_publishable_Hix2EgA_xpjxMYFvmarVIQ_Hj0qx3YM"};   // null in the preview
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=p=>p===0?"Free":"£"+p.toFixed(2);
-$("yr").textContent=new Date().getFullYear();$("maxTxt").textContent=MAX_PARTY;
+$("yr").textContent=new Date().getFullYear();$("maxTxt").textContent=MAX_PARTY+1;
 
 // menu
 function showCourse(i){
@@ -290,8 +294,17 @@ $("hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=HOURS[d];return `<tr class="$
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 let size=2;
-$("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="${i+1===size}">${i+1}</button>`).join("");
-$("bSize").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;size=+b.dataset.n;[...$("bSize").children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="${i+1===size}">${i+1}</button>`).join("")
+  +`<button type="button" data-n="big" aria-pressed="false" style="width:auto;padding:0 12px">${MAX_PARTY+1}+</button>`;
+$("bBig").innerHTML=Array.from({length:MAX_ENQUIRY-MAX_PARTY},(_,i)=>`<option>${i+MAX_PARTY+1}</option>`).join("");
+$("bigNote").textContent="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet: we'll call you to confirm the table"
+  +(DEPOSIT_POLICY?". Deposit: "+DEPOSIT_POLICY:" and talk you through any deposit before anything is agreed.");
+const big=()=>size>MAX_PARTY;
+const setGo=()=>{$("bGo").textContent=big()?"Send enquiry":"Send booking"};
+$("bSize").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  size=b.dataset.n==="big"?+$("bBig").value:+b.dataset.n;$("bigBox").hidden=b.dataset.n!=="big";
+  [...$("bSize").children].forEach(x=>x.setAttribute("aria-pressed",x===b));setGo()});
+$("bBig").addEventListener("change",()=>{size=+$("bBig").value;setGo()});
 function slots(){
   const v=$("bDate").value;if(!v){$("bTime").innerHTML="";return}
   const d=new Date(v+"T12:00"),h=HOURS[d.getDay()];
@@ -319,17 +332,20 @@ $("bk").addEventListener("submit",async e=>{
   $("bGo").disabled=true;$("bGo").textContent="Sending…";
   try{
     if(BOOKING){
-      const res=await fetch(BOOKING.url+"/rest/v1/rpc/t57_web_book",{method:"POST",headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},body:JSON.stringify({r})});
+      const res=await fetch(BOOKING.url+"/rest/v1/rpc/"+(big()?"t57_web_enquiry":"t57_web_book"),{method:"POST",headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},body:JSON.stringify({r})});
       const ans=res.ok?await res.json():false;   // true = on a table, null = no table free then, false = refused
-      if(ans===null){$("bGo").disabled=false;$("bGo").textContent="Send booking";
+      if(ans===null){$("bGo").disabled=false;setGo();
         return err(`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another time, or call us on 01282 816554.`)}
       if(ans!==true)throw new Error("refused");
     }
+    if(big()){$("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
+      <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
+      <p class="small">It isn't a booking yet. We'll call you to confirm, usually within a day. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
       <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;
   }catch(x){
-    $("bGo").disabled=false;$("bGo").textContent="Send booking";
+    $("bGo").disabled=false;setGo();
     err("Sorry, that didn't go through. Please try again, or call us on 01282 816554.");
   }
 });
