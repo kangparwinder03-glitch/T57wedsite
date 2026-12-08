@@ -184,7 +184,7 @@ footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);fon
 /* vegetarian mark */
 .veg{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);font:700 11px/1 var(--f-body);vertical-align:3px}
 
-/* the app and its loyalty card */
+/* the app */
 .appsec .split{align-items:center}
 .feat{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
 .feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
@@ -192,16 +192,6 @@ footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);fon
 .feat b{display:block;font-family:var(--f-display);font-size:21px;font-weight:700;line-height:1.2}
 .feat span{color:var(--ink-soft);font-size:15px}
 .soon{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink-soft)}
-.lcard{max-width:360px;margin-inline:auto;width:100%;background:var(--field);border:1px solid var(--rule);border-radius:20px;padding:22px;display:grid;gap:14px;box-shadow:0 18px 40px rgba(42,42,34,.12);transform:rotate(-2deg)}
-.lcard .t{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.lcard .mk{font-family:var(--f-caps);font-size:12px;letter-spacing:.24em;color:var(--logo-green)}
-.lcard .mk b{display:block;font-family:var(--f-display);font-size:40px;line-height:1;letter-spacing:0;color:var(--wine);font-weight:500}
-.lcard .pct{text-align:right;font-family:var(--f-caps);font-size:11px;letter-spacing:.2em;color:var(--wine)}
-.lcard .pct b{display:block;font-family:var(--f-display);font-size:34px;letter-spacing:0;line-height:1;font-weight:600}
-.lcard .nm{font-family:var(--f-display);font-weight:700;font-size:22px}
-.lcard .bc{background:#fff;border-radius:12px;padding:14px 16px 10px;display:grid;gap:6px;justify-items:center}
-.lcard .bars{width:100%;height:64px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 7px,#fff 7px 8px,#000 8px 9px,#fff 9px 12px,#000 12px 15px,#fff 15px 17px)}
-.lcard .cd{color:#000;font-weight:600;letter-spacing:.25em;font-size:15px}
 .preview{background:var(--warn-bg);color:var(--warn-fg);font-size:13px;text-align:center;padding:8px 16px}
 
 /* App look (from the restaurant till app): a light cream header with a wine line and a thin olive rule under it,
@@ -347,21 +337,15 @@ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   </aside>
 </div></section>
 
-<section id="app" class="appsec"><div class="wrap split">
+<section id="app" class="appsec"><div class="wrap">
   <div>
     <div class="h"><span class="caps">L’app</span><h2>The Trattoria 57 app</h2>
       <p>Our own app for iPhone, coming soon to the App Store.</p></div>
     <ul class="feat">
       <li><div><b>Order takeaway for collection</b><span>Choose from the full menu, pick a time today and pay by card or Apple Pay. Collection orders get our takeaway discount on food.</span></div></li>
       <li><div><b>Book a table</b><span>Send a booking in seconds. It goes straight to the restaurant, and we confirm by phone or email.</span></div></li>
-      <li><div><b>Free loyalty card: 5% off when you eat in</b><span>Get your card in the app and show it when you pay. We scan it at the till and take 5% off your bill, every visit.</span></div></li>
     </ul>
     <span class="soon">Coming soon to the App Store</span>
-  </div>
-  <div class="lcard" role="img" aria-label="Example of the Trattoria 57 loyalty card in the app">
-    <div class="t"><div class="mk">Trattoria<b>57</b></div><div class="pct">Loyalty card<b>5% off</b>when you eat in</div></div>
-    <div class="nm">Your name here</div>
-    <div class="bc"><div class="bars"></div><div class="cd">K7QM 4X2P</div></div>
   </div>
 </div></section>
 
