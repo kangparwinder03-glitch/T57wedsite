@@ -151,6 +151,57 @@ table.hrs tr.today td{font-weight:600;color:var(--wine)}
 footer{background:var(--olive-deep);color:var(--on-olive-soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);font-weight:600}
+/* takeaway offer (same as the app's Home) */
+.offer{padding-block:0;position:relative;z-index:2}
+.offer .wrap{display:grid;justify-items:center}
+.ocard{position:relative;width:min(100%,560px);margin-top:-34px;background:var(--wine);color:var(--on-wine);border-radius:22px;padding:26px 26px 24px;box-shadow:0 18px 44px rgba(42,42,34,.22);display:grid;gap:2px}
+.ocard .caps{font-size:12px;opacity:.9}
+.ocard .big{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,52px);line-height:1}
+.ocard .sm{font-family:var(--f-display);font-size:24px;line-height:1.15}
+.ocard .fine{font-size:14px;opacity:.88;margin-top:4px}
+.ocard .ob{display:grid;gap:10px;margin-top:16px}
+.ocard a,.ocard .online{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-radius:999px;padding:0 22px;font-weight:700;font-size:17px;text-decoration:none}
+.ocard .call{background:var(--on-wine);color:var(--wine)}
+.ocard .call span{font-variant-numeric:tabular-nums;font-weight:600}
+.ocard .online{justify-content:center;box-shadow:inset 0 0 0 1.5px rgba(255,248,236,.5);color:var(--on-wine);font-weight:600;opacity:.9}
+.ocard .santa{position:absolute;right:10px;top:-96px;width:104px;height:auto;pointer-events:none}
+.offer+section{padding-top:56px}
+
+/* festive look, 1 Dec to 6 Jan (switched on by the script) */
+.xmas-only{display:none}
+.xmas .xmas-only{display:block}
+.xmas .not-xmas{display:none}
+.xmas .hero .tag.xmas-only{color:var(--wine);font-size:clamp(26px,4vw,34px)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:none}
+.xmas .snow{display:block}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.15);opacity:.9;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-12px)}25%{transform:translate(10px,25vh)}50%{transform:translate(0,50vh)}75%{transform:translate(-10px,75vh)}100%{transform:translate(0,105vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none!important}}
+
+/* vegetarian mark */
+.veg{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);font:700 11px/1 var(--f-body);vertical-align:3px}
+
+/* vegetarian mark */
+.veg{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);font:700 11px/1 var(--f-body);vertical-align:3px}
+
+/* the app and its loyalty card */
+.appsec .split{align-items:center}
+.feat{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.feat li::before{content:"";width:10px;height:10px;margin:8px 9px;border-radius:50%;background:var(--wine)}
+.feat b{display:block;font-family:var(--f-display);font-size:21px;font-weight:700;line-height:1.2}
+.feat span{color:var(--ink-soft);font-size:15px}
+.soon{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.lcard{max-width:360px;margin-inline:auto;width:100%;background:var(--field);border:1px solid var(--rule);border-radius:20px;padding:22px;display:grid;gap:14px;box-shadow:0 18px 40px rgba(42,42,34,.12);transform:rotate(-2deg)}
+.lcard .t{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lcard .mk{font-family:var(--f-caps);font-size:12px;letter-spacing:.24em;color:var(--logo-green)}
+.lcard .mk b{display:block;font-family:var(--f-display);font-size:40px;line-height:1;letter-spacing:0;color:var(--wine);font-weight:500}
+.lcard .pct{text-align:right;font-family:var(--f-caps);font-size:11px;letter-spacing:.2em;color:var(--wine)}
+.lcard .pct b{display:block;font-family:var(--f-display);font-size:34px;letter-spacing:0;line-height:1;font-weight:600}
+.lcard .nm{font-family:var(--f-display);font-weight:700;font-size:22px}
+.lcard .bc{background:#fff;border-radius:12px;padding:14px 16px 10px;display:grid;gap:6px;justify-items:center}
+.lcard .bars{width:100%;height:64px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 7px,#fff 7px 8px,#000 8px 9px,#fff 9px 12px,#000 12px 15px,#fff 15px 17px)}
+.lcard .cd{color:#000;font-weight:600;letter-spacing:.25em;font-size:15px}
 .preview{background:var(--warn-bg);color:var(--warn-fg);font-size:13px;text-align:center;padding:8px 16px}
 
 /* App look (from the restaurant till app): a light cream header with a wine line and a thin olive rule under it,
@@ -184,7 +235,7 @@ footer b{color:var(--head-ink)}
 <body>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
-  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#find">Find us</a></nav>
+  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#app">App</a><a href="#find">Find us</a></nav>
   <a class="btn" href="#book">Book a table</a>
 </div></div>
 
@@ -203,12 +254,14 @@ footer b{color:var(--head-ink)}
   <g fill="#fff" opacity=".35"><circle cx="101" cy="54" r="2"/><circle cx="145" cy="76" r="2"/><circle cx="188" cy="62" r="1.8"/></g>
 </symbol></defs></svg>
 <header class="hero" id="top">
+  <div class="snow" aria-hidden="true" id="snow"></div>
   <svg class="branch tl" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <svg class="branch br" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <div class="wrap">
   <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo.svg" width="690" height="505" alt="Trattoria 57, Italian Kitchen and Bar"></h1>
   <div class="rule"></div>
-  <div class="tag">Authentic Italian Cuisine</div>
+  <div class="tag not-xmas">Authentic Italian Cuisine</div>
+  <div class="tag xmas-only">Buon Natale</div>
   <p class="lead">Family-run, with pizza, fresh pasta and Italian classics in the heart of Barnoldswick. Come in for dinner, or book your table online in a minute.</p>
   <div class="acts"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
 </div></header>
@@ -217,6 +270,20 @@ footer b{color:var(--head-ink)}
   <span><b>01282 816554</b></span>
   <span>Gisburn Road, Barnoldswick</span>
 </div></div>
+
+<section class="offer" aria-label="Takeaway offer"><div class="wrap">
+  <div class="ocard">
+    <img class="santa xmas-only" src="festive-santa.svg" alt="" width="104" height="114">
+    <span class="caps">Takeaway offer</span>
+    <span class="big"><span id="tkoPct">15</span>% off</span>
+    <span class="sm">every collection order</span>
+    <span class="fine">Excludes sides and sauces.</span>
+    <div class="ob">
+      <a class="call" href="tel:+441282816554">Call to order <span>01282 816554</span></a>
+      <span class="online">Online ordering coming soon</span>
+    </div>
+  </div>
+</div></section>
 
 <section id="menu"><div class="wrap">
   <div class="h"><span class="caps">Il menù</span><h2>The menu</h2>
@@ -256,7 +323,25 @@ footer b{color:var(--head-ink)}
   </aside>
 </div></section>
 
-<footer><div class="wrap"><b>Trattoria 57</b><span>Italian Kitchen &amp; Bar · Barnoldswick, Lancashire</span><span>© <span id="yr"></span> Trattoria 57</span></div></footer>
+<section id="app" class="appsec"><div class="wrap split">
+  <div>
+    <div class="h"><span class="caps">L’app</span><h2>The Trattoria 57 app</h2>
+      <p>Our own app for iPhone, coming soon to the App Store.</p></div>
+    <ul class="feat">
+      <li><div><b>Order takeaway for collection</b><span>Choose from the full menu, pick a time today and pay by card or Apple Pay. Collection orders get our takeaway discount on food.</span></div></li>
+      <li><div><b>Book a table</b><span>Send a booking in seconds. It goes straight to the restaurant, and we confirm by phone or email.</span></div></li>
+      <li><div><b>Free loyalty card: 5% off when you eat in</b><span>Get your card in the app and show it when you pay. We scan it at the till and take 5% off your bill, every visit.</span></div></li>
+    </ul>
+    <span class="soon">Coming soon to the App Store</span>
+  </div>
+  <div class="lcard" role="img" aria-label="Example of the Trattoria 57 loyalty card in the app">
+    <div class="t"><div class="mk">Trattoria<b>57</b></div><div class="pct">Loyalty card<b>5% off</b>when you eat in</div></div>
+    <div class="nm">Your name here</div>
+    <div class="bc"><div class="bars"></div><div class="cd">K7QM 4X2P</div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><b>Trattoria 57</b><span>Italian Kitchen &amp; Bar · Barnoldswick, Lancashire</span><span><a href="privacy.html" style="color:inherit">Privacy</a> · © <span id="yr"></span> Trattoria 57</span></div></footer>
 
 <script>
 const FOOD=[["Starters",[["Starters",[["Antipasto Misto","Mixed Antipasti","Mixed hors d'oeuvres, parmesan & olives",11.9],["Polpette della Casa","House Meatballs","Homemade meatballs, tomato, garlic, white sauce & mozzarella",9],["Cocktail di Gamberetti","Prawn Cocktail","Prawn cocktail",9],["Melone Fresco","Fresh Melon","Fresh melon with seasonal fruit",6.5],["Melone & Prosciutto","Melon & Parma Ham","Melon & Parma ham",9.5],["Pasticcio de Fegato","Chicken Liver Pâté","Chicken liver pâté, cranberry sauce, toast",9.5],["Brie Fritto","Deep Fried Brie","Deep fried brie, cranberry sauce",9.5],["Salmone Affumicato","Smoked Salmon","Smoked salmon with prawns in Marie Rose",10.9],["Costolette di Maiale in Salsa","BBQ Spare Ribs","Barbecue spare ribs",9.9],["Alette di Pollo in Salsa","BBQ Chicken Wings","Chicken wings in barbecue sauce",8.5],["Funghi all'Aglio","Garlic Mushrooms","Mushrooms in creamy white garlic sauce",8.5],["Funghi Andreas","Deep Fried Mushrooms","Deep fried mushrooms, garlic mayo",8.5],["Calamari Fritti","Fried Calamari","Deep fried calamari, tartar sauce",9.5],["Gamberetti alla Diavola (Hot)","Devilled Prawns (Hot)","Prawns, tomato, onion, peppers, chilli, garlic",9.9],["Gamberoni in Tempura","Tempura King Prawns","King prawns in tempura, sweet chilli",10.9],["Sardine Fritte","Fried Sardines","Deep fried sardines, tartar sauce",9.9],["Bruschetta Classica","Classic Bruschetta","Tomato, basil & mozzarella",6.5],["Bruschetta Ezios","Tomato, Garlic & Parmesan Bruschetta","Fresh tomato, olive oil, garlic, basil, parmesan",7.5],["Bruschetta Diavola","Spicy Salami Bruschetta","Tomato, basil, mozzarella & hot salami",7.5]]]]],["Pizza",[["Garlic Pizzas",[["Pizza all'Aglio","Garlic Pizza","Garlic · 12\"",7.5],["Pizza all'Aglio e Pomodoro","Garlic & Tomato Pizza","Garlic & tomato",7.9],["Pizza all'Aglio e Mozzarella","Garlic & Mozzarella Pizza","Garlic & mozzarella",8.5],["Pizza Messicana","Mexican Garlic Pizza","Garlic, tomato, onion & chilli",8.5]]],["Pizza",[["Calzone","Folded Pizza","Tomato, cheese, ham & mushrooms",13.9],["Calzone Kiev","Folded Chicken Kiev Pizza","Cheese, chicken, garlic butter, cottage cheese, mushrooms",14.9],["Pizza Funghi","Mushroom Pizza","Mozzarella, tomato & mushrooms",11.5],["Pizza Prosciutto","Ham Pizza","Mozzarella, tomato & ham",12.5],["Pizza Marinara","Seafood Pizza","Mozzarella, tomato & seafood",14.9],["Pizza Diavola","Hot Salami Pizza","Mozzarella, tomato & hot salami",12.9],["Pizza Garibaldi","Hot Salami, Onion & Pepper Pizza","Hot salami, onion & peppers",13.9],["Pizza Margherita","Margherita Pizza","Mozzarella & tomato",11.5],["Pizza Capricciosa","Ham & Mushroom Pizza","Mushrooms & ham",12.9],["Pizza Hawaiana","Hawaiian Pizza","Ham & pineapple",12.9],["Pizza House Special","House Special Pizza","Peppers, onions, ham, salami, mushrooms, seafood",15.9],["Pizza 4 Formaggi","Four Cheese Pizza","Mozzarella, parmesan, dolce latte, stilton",13.9],["Pizza Vegetariana","Vegetarian Pizza","Courgettes, onion, peppers, olives, sweetcorn, mushrooms",12.9],["Pizza Trastevere","Stilton & Parma Ham Pizza","Stilton & Parma ham",14.9],["Pizza 4 Stagioni","Four Seasons Pizza","Ham, mushrooms, olives & artichokes",14.5],["Pizza Vulcano","Volcano Pizza","Wurstel, bacon & chilli",13.9]]]]],["Pasta & Risotto",[["Pasta",[["Spaghetti Mario's","","Onions, courgettes, prawns, garlic, white wine, tomato",13.9],["Spaghetti Carbonara","Spaghetti with Bacon, Egg & Cream","Bacon, egg, cream & black pepper",12.9],["Spaghetti Bolognese","Spaghetti with Meat Sauce","Bolognese sauce",11.9],["Spaghetti Amatriciana","Spaghetti with Bacon, Onion & Tomato","Bacon, onion & tomato",12.9],["Linguine Marinara","Seafood Linguine","Seafood, white wine, tomato & garlic",14.9],["Tortellini House Special","House Special Tortellini","Ragu, salami, ham, mushrooms, chilli",13.9],["Penne Napoli","Penne Tomato & Basil","Tomato & basil",10.9],["Penne Mascarpone","Penne with Mascarpone & Parma Ham","Mascarpone, Parma ham & chilli",13.5],["Tagliatelle Stilton","Stilton Tagliatelle","Creamy stilton sauce",13.9],["Tagliatelle Mare e Monti","Prawn & Mushroom Tagliatelle","Tomato, prawns, mushrooms, cream",13.9],["Linguine al Salmone","Smoked Salmon Linguine","Smoked salmon, onion, cream",13.9],["Lasagna Vegetariana","Vegetable Lasagne","Vegetarian lasagne",12.9],["Lasagna","","",13.5],["Cannelloni","Baked Filled Pasta Tubes","",13.5],["Cannelloni Contadina","Spinach & Ricotta Cannelloni","Ricotta & spinach",13.5],["Tortellini alla Panna","Creamy Tortellini","Cream, ham & mushrooms",13.9]]],["Risotto",[["Risotto al Salmone","Salmon Risotto","Smoked salmon, prawns, courgettes, cream",14.5],["Risotto Formaggio & Prosciutto","Cheese & Parma Ham Risotto","Parmesan, stilton, crispy Parma ham",14.9],["Risotto alla Panna","Creamy Risotto","Cream, ham & mushrooms",13.9],["Risotto Marinara","Seafood Risotto","Seafood, white wine, tomato & garlic",15.9]]]]],["Mains",[["Poultry",[["Pollo alla Panna","Chicken in Cream Sauce","Onions, mushrooms, wine & cream",18.9],["Pollo alla Cacciatora","Hunter's Chicken","Mushrooms, onions, tomato, wine, herbs",18.9],["Pollo Principessa","Chicken with Asparagus Cream","White wine, cream, asparagus tips",18.9],["Pollo Diavola (Hot)","Devilled Chicken (Hot)","Tomato, onion, pepper, chilli",18.9],["Pollo al Pepe","Peppered Chicken","Black pepper, cream & brandy",18.9],["Pollo Corso","Chicken with Olives & Mushrooms","White wine, tomato, olive, mushroom",18.9],["Pollo alla Strogonoff","Chicken Stroganoff","Paprika, mushrooms, cream, brandy · rice",19.9]]],["Meat",[["Lamb Shank","","Red wine, rosemary & gravy · mash",25.9],["Filetto alla Strogonoff","Beef Fillet Stroganoff","Fillet, paprika, mushrooms, cream · rice",29.9],["Fracosta di Bue","Sirloin Steak","12oz sirloin steak",27.9],["Filetto di Bue Extra Mature","Fillet Steak","10oz fillet steak",29.9]]],["Fish",[["Scampi alla Panna","Scampi in Cream Sauce","Butter, cream, mushrooms, brandy · rice",19.9],["Scampi alla Provinciale","Scampi in Tomato & Garlic","Tomato, garlic, white wine · rice",19.9],["Scampi Pernod","","Cream, mustard & Pernod · rice",19.9],["Scampi Fritti","Breaded Scampi","Breaded scampi, tartar, fries",14.9],["Salmone Aurora","Salmon with Prawns in Pink Sauce","Salmon, prawns, cream, tomato",20.9],["Salmone Navona","Salmon in Asparagus Cream","Salmon, white wine, asparagus cream",20.9]]]]],["Sides & Sauces",[["Sides",[["Italian style courgettes","","",4.5],["2 Veg of the Day & Potatoes","","",3],["Salad","","Mixed, green or tomato",3.9],["Fries","","",3.5],["Bowl of Olives","","",4.5]]],["Sauces & Extras",[["Sauce: Pepe","Sauce: Peppercorn","",3],["Sauce: Pizzaiola","Sauce: Tomato & Oregano","",3],["Sauce: Diana","Sauce: Mushroom & Brandy Cream","",3],["Sauce: Rossini","Sauce: Pâté & Red Wine","",3],["Sauce: All'Aglio","Sauce: Garlic","",3],["Sauce: Stilton","","",3],["Sauce: Panna","Sauce: Cream","",3],["Maionese all'Aglio","Garlic Mayo","Garlic mayo dip",1.5],["Pomodoro dip","Tomato Dip","Tomato dip",1.5]]]]],["Children",[["Children",[["Kids Pizza or Pasta","","Includes ice cream",8.9],["Kids Chicken Nuggets & Fries","","Includes ice cream",8.9],["Kids Fish Fingers & Fries","","Includes ice cream",8.9],["Kids Mozzarella Sticks & Fries","","Includes ice cream",8.9],["Kids Chicken Strips & Fries","","Includes ice cream",8.9]]]]],["Desserts",[["Desserts",[["Tiramisù","Coffee & Mascarpone Dessert","",7.5],["Sticky Toffee Pudding","","",7.5],["Lemon Sorbet","","",6.9],["Coppa","Ice Cream Sundae","",6.9],["Chocolate Cake","","",6.9],["Cheesecake","","",6.9],["Profiteroles","","",6.9],["Ice Cream · 2 scoops","","Add the flavours in a note",3],["Ice Cream · 3 scoops","","Add the flavours in a note",4.5],["Sorbet · 3 scoops","","",5.5],["Affogato","Ice Cream with Espresso","Vanilla ice cream served with a shot of espresso",4.5],["Affogato with a spirit","Ice Cream with Espresso & a Spirit","Add the spirit in a note",6.9]]]]]];
@@ -273,11 +358,19 @@ $("yr").textContent=new Date().getFullYear();$("maxTxt").textContent=MAX_PARTY;
 function showCourse(i){
   [...$("tabs").children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
   $("course").innerHTML=FOOD[i][1].map(([sec,items])=>(FOOD[i][1].length>1?`<h3>${esc(sec)}</h3>`:"")+
-    items.map(([it,en,d,p])=>`<div class="dish"><div class="top"><span class="it">${esc(it)}</span><span class="p">${money(p)}</span></div>${en?`<div class="en">${esc(en)}</div>`:""}${d&&d.toLowerCase()!==en.toLowerCase()?`<div class="d">${esc(d)}</div>`:""}</div>`).join("")).join("");
+    items.map(([it,en,d,p])=>{const v=/\(v\)/i.test(it+" "+d);it=it.replace(/\s*\(v\)/ig,"");d=d.replace(/\s*\(v\)/ig,"");return `<div class="dish"><div class="top"><span class="it">${esc(it)}${v?'<span class="veg" title="Vegetarian" aria-label="vegetarian">V</span>':""}</span><span class="p">${money(p)}</span></div>${en?`<div class="en">${esc(en)}</div>`:""}${d&&d.toLowerCase()!==en.toLowerCase()?`<div class="d">${esc(d)}</div>`:""}</div>`}).join("")).join("");
 }
 $("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${i}">${esc(c[0])}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showCourse(+b.dataset.i)});
 showCourse(0);
+
+// festive look, 1 Dec to 6 Jan (UK date): Buon Natale, Santa on the offer, gentle snow over the hero
+{const md=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}).slice(5);
+ if(md>="12-01"||md<="01-06"){document.documentElement.classList.add("xmas");
+  $("snow").innerHTML=Array.from({length:32},(_,i)=>{const z=3+(i*7)%5;return `<i style="left:${(i*37)%100}%;width:${z}px;height:${z}px;animation-duration:${8+(i*911)%7}s;animation-delay:-${(i*530)%9}s"></i>`}).join("")}}
+
+// the takeaway discount as set on the till (the offer card says 15% until this answers)
+fetch("https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=menu").then(r=>r.json()).then(m=>{if(m&&m.ok&&m.tko>0)$("tkoPct").textContent=m.tko}).catch(()=>{});
 
 // hours
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
