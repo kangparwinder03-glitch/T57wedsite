@@ -248,6 +248,12 @@ footer b{color:var(--head-ink)}
 .hero .btn:hover{background:#C2502F}
 .ocard{background:#B0432B}
 .ocard .call{color:#B0432B}
+/* phones: every course button in view (wrapping onto rows, like the app's course tiles), and links land below the sticky header */
+section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
+@media (max-width:640px){
+  .tabs{position:static;flex-wrap:wrap;justify-content:center;overflow:visible;gap:8px;padding-block:4px 16px}
+  .tabs button{padding:9px 15px;font-size:15px}
+}
 @media (max-width:640px){.hero .lead,.hero .acts{display:none}.hero .wrap{padding-block:28px 120px}}
 </style>
 
