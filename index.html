@@ -184,14 +184,6 @@ footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);fon
 /* vegetarian mark */
 .veg{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);font:700 11px/1 var(--f-body);vertical-align:3px}
 
-/* the app */
-.appsec .split{align-items:center}
-.feat{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
-.feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
-.feat li::before{content:"";width:10px;height:10px;margin:8px 9px;border-radius:50%;background:var(--wine)}
-.feat b{display:block;font-family:var(--f-display);font-size:21px;font-weight:700;line-height:1.2}
-.feat span{color:var(--ink-soft);font-size:15px}
-.soon{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink-soft)}
 .preview{background:var(--warn-bg);color:var(--warn-fg);font-size:13px;text-align:center;padding:8px 16px}
 
 /* App look (from the restaurant till app): a light cream header with a wine line and a thin olive rule under it,
@@ -251,7 +243,7 @@ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
 <body>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
-  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#app">App</a><a href="#find">Find us</a></nav>
+  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#find">Find us</a></nav>
   <a class="btn" href="#book">Book a table</a>
 </div></div>
 
@@ -337,17 +329,6 @@ section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
   </aside>
 </div></section>
 
-<section id="app" class="appsec"><div class="wrap">
-  <div>
-    <div class="h"><span class="caps">L’app</span><h2>The Trattoria 57 app</h2>
-      <p>Our own app for iPhone, coming soon to the App Store.</p></div>
-    <ul class="feat">
-      <li><div><b>Order takeaway for collection</b><span>Choose from the full menu, pick a time today and pay by card or Apple Pay. Collection orders get our takeaway discount on food.</span></div></li>
-      <li><div><b>Book a table</b><span>Send a booking in seconds. It goes straight to the restaurant, and we confirm by phone or email.</span></div></li>
-    </ul>
-    <span class="soon">Coming soon to the App Store</span>
-  </div>
-</div></section>
 
 <footer><div class="wrap"><b>Trattoria 57</b><span>Italian Kitchen &amp; Bar · Barnoldswick, Lancashire</span><span><a href="privacy.html" style="color:inherit">Privacy</a> · © <span id="yr"></span> Trattoria 57</span></div></footer>
 
