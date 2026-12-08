@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trattoria57.co.uk/sitemap.xml
