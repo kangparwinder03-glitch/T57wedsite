@@ -1,0 +1,309 @@
+/* Trattoria 57 website: shared look for every page */
+/* Layout: a cream hero styled like the printed menu (arched TRATTORIA, red 57, olive branches), then a printed trattoria menu on paper, then booking and "find us" side by side. */
+:root{
+  --paper:#F6EFE1; --paper2:#EFE6D2; --ink:#2E2B1F; --ink-soft:#5D5640;
+  --olive:#5B6B2F; --olive-deep:#3E4A22; --on-olive:#FFFAF0; --on-olive-soft:#5D5640;
+  --wine:#A6452B; --wine-hi:#BF5634; --on-wine:#FFF8EC; --price:#A6452B;
+  --head1:#F8F1E2; --head2:#ECE1C8; --head-ink:#2E2B1F; --head-soft:#5D5640; --gold:#B0893F; --card:#FFFAF0; --shadow:0 2px 10px rgba(70,50,20,.10);
+  --leaf:#7C8A3A; --leaf-dk:#4E5B22; --fruit:#3C4418; --logo-green:#2E2B1F;
+  --rule:#DCCCA9; --sel:#5B6B2F; --field:#FFFAF0; --ok:#4F6B2A; --warn-bg:#F7E3B8; --warn-fg:#6A4A0E;
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-caps:Cinzel,"Trajan Pro",Georgia,serif;
+  --f-body:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme="dark"]{
+  --paper:#1E2213; --paper2:#262B19; --ink:#EDE5D0; --ink-soft:#B5AD93;
+  --olive:#2A3216; --olive-deep:#171B0C; --on-olive:#F3EBD8; --on-olive-soft:#BDB597;
+  --wine:#D4694A; --wine-hi:#E07D5E; --on-wine:#1B1208; --price:#E08A6B; --leaf:#8E9C4A; --leaf-dk:#6B7A33; --fruit:#C7D08F; --logo-green:#D9E2CC;
+  --head1:#2A2F1C; --head2:#1E2213; --head-ink:#EDE5D0; --head-soft:#B5AD93; --gold:#C9A55A; --card:#2A2F1C; --shadow:0 2px 10px rgba(0,0,0,.3);
+  --rule:#4A4E33; --sel:#5B6B2F; --field:#2A2F1C; --ok:#9DBB63; --warn-bg:#4A3A14; --warn-fg:#F2D898; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.caps{font-family:var(--f-caps);letter-spacing:.22em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--olive-deep)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--olive-deep);color:var(--on-olive)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
+.bar .mark .n57{height:19px;width:auto;margin-left:7px;vertical-align:-2px}
+.bar .mark{font-family:var(--f-caps);font-size:13px;letter-spacing:.25em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.bar .mark b{font-family:var(--f-display);font-size:22px;letter-spacing:0;font-weight:700;margin-left:4px}
+.bar nav{display:flex;gap:18px;font-size:14px}
+.bar nav a{text-decoration:none;color:var(--on-olive-soft)}
+.bar nav a:hover{color:var(--on-olive)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--wine);color:var(--on-wine);
+  font:600 15px/1 var(--f-body);padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--wine-hi)}
+.bar .btn{padding:9px 16px;font-size:14px}
+@media (max-width:640px){.bar nav{display:none}}
+
+/* hero: like the printed menu cover */
+.hero{background:var(--paper);color:var(--logo-green);text-align:center;overflow:hidden;position:relative;border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-block:48px 60px;display:grid;justify-items:center;gap:4px;position:relative;z-index:1}
+.hero .branch{position:absolute;width:clamp(110px,24vw,280px);height:auto;pointer-events:none}
+.hero .branch.tl{top:-6px;left:-10px}
+.hero .branch.br{bottom:-6px;right:-10px;transform:rotate(180deg)}
+.logo{width:min(100%,460px);height:auto;display:block}
+.logo .arch{font-family:var(--f-caps);font-weight:600;font-size:46px;letter-spacing:6px;fill:var(--logo-green)}
+.logo .n{font-family:var(--f-display);font-weight:500;font-size:124px;fill:var(--wine);font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+.logo .sub{font-family:var(--f-caps);font-weight:600;font-size:25px;letter-spacing:3px;fill:var(--logo-green)}
+.logo line{stroke:var(--logo-green);stroke-width:2.5}
+.hero .rule{width:min(80%,420px);height:1px;background:var(--rule);margin-top:18px}
+.hero .tag{font-family:var(--f-display);font-style:italic;font-size:clamp(22px,3.4vw,28px);color:var(--logo-green);margin-top:10px}
+.hero .lead{max-width:34em;margin:10px auto 0;color:var(--ink-soft);font-size:17px;text-wrap:balance}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn.ghost{background:transparent;color:var(--logo-green);box-shadow:inset 0 0 0 1.5px var(--logo-green)}
+.btn.ghost:hover{background:rgba(31,61,47,.07)}
+.quick{background:var(--olive-deep);color:var(--on-olive-soft);font-size:14px}
+.quick .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding-block:12px}
+.quick b{color:var(--on-olive);font-weight:600}
+
+/* sections */
+section{padding-block:72px}
+.h{display:grid;gap:4px;margin-bottom:32px}
+.h .caps{font-size:12px;color:var(--wine)}
+.h h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(34px,5vw,48px);line-height:1.05;text-wrap:balance}
+.h p{margin:6px 0 0;color:var(--ink-soft);max-width:60ch}
+.about .sub{font-family:var(--f-display);font-style:italic;font-size:clamp(20px,2.6vw,24px);color:var(--wine);margin-top:8px}
+.about #wAbout p{margin:12px 0 0;max-width:68ch}
+.about .motto{font-family:var(--f-caps);letter-spacing:.12em;font-size:14px;color:var(--olive);margin-top:18px}
+
+/* menu */
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding-block:10px;margin-bottom:24px;border-bottom:1px solid var(--rule);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px var(--f-body);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--sel);border-color:var(--sel);color:var(--on-olive)}
+.course{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+@media (max-width:760px){.course{grid-template-columns:minmax(0,1fr)}}
+.course h3{grid-column:1/-1;margin:24px 0 4px;font-family:var(--f-caps);font-size:14px;letter-spacing:.24em;font-weight:600;color:var(--olive);display:flex;align-items:center;gap:14px}
+:root:not([data-theme="light"]) .course h3{color:var(--ink-soft)}
+.course h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+.course h3:first-child{margin-top:0}
+.dish{padding-block:12px;border-bottom:1px dotted var(--rule);min-width:0}
+.dish .top{display:flex;align-items:baseline;gap:12px}
+.dish .it{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.2;margin-right:auto}
+.dish .p{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;white-space:nowrap;color:var(--price)}
+.dish .en{font-family:var(--f-display);font-style:italic;font-size:17px;color:var(--ink-soft);line-height:1.3}
+.dish .d{font-size:14px;color:var(--ink-soft);margin-top:2px}
+.note{font-size:14px;color:var(--ink-soft);margin-top:20px}
+/* the till's Deals & offers (filled in by the script; hidden when there are none) */
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0 0 32px}
+.offers[hidden]{display:none}
+.ofr{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--olive);border-radius:14px;padding:16px 18px;min-width:0}
+.ofr .top{display:flex;align-items:baseline;gap:12px}
+.ofr b{font-family:var(--f-display);font-size:21px;line-height:1.2;margin-right:auto}
+.ofr .p{font-weight:600;font-size:15px;white-space:nowrap;color:var(--price)}
+.ofr .d{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.ofr .w{font-size:13px;font-weight:600;color:var(--wine);margin-top:6px}
+
+/* book + find */
+.paper2{background:var(--paper2)}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.f{display:grid;gap:6px;min-width:0}
+.f.w{grid-column:1/-1}
+@media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+label{font-size:13px;font-weight:600;color:var(--ink-soft)}
+input,select,textarea{font:16px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--olive);outline-offset:0;border-color:transparent}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes button{width:44px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--field);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+.sizes button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--on-olive)}
+.small{font-size:13px;color:var(--ink-soft)}
+.err{color:var(--wine);font-size:14px;min-height:1.2em}
+.done{border:1px solid var(--rule);background:var(--field);border-radius:14px;padding:28px}
+.done h3{margin:0 0 6px;font-family:var(--f-display);font-size:30px;font-weight:600}
+.flag{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;vertical-align:2px}
+.card{background:var(--field);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:18px}
+.card h3{margin:0;font-family:var(--f-caps);font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--wine)}
+.card p{margin:0}
+table.hrs{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+table.hrs td{padding:5px 0;border-bottom:1px dotted var(--rule)}
+table.hrs td:last-child{text-align:right}
+table.hrs tr.today td{font-weight:600;color:var(--wine)}
+/* Brand icons (Google Maps pin, Instagram glyph, Tripadvisor owl) drawn unaltered in one solid ink colour, as the brands allow, in round cream buttons with a small caption. */
+.links{display:flex;flex-wrap:wrap;gap:14px 22px}
+.links a[hidden]{display:none}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(20,28,22,.62);animation:popIn .25s ease-out}
+.pop[hidden]{display:none}
+.pop .box{position:relative;width:min(440px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid var(--rule)}
+.pop img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px 18px 0 0;background:var(--paper2)}
+.pop .in{padding:20px 22px 22px}
+.pop .caps{color:var(--wine)}
+.pop h2{margin:4px 0 0;font-family:var(--f-display);font-weight:600;font-size:clamp(28px,6vw,34px);line-height:1.08}
+.pop .pr{margin-top:6px;font-family:var(--f-display);font-size:24px;font-weight:600;color:var(--price)}
+.pop p{margin:10px 0 0;color:var(--ink-soft);font-size:16px;white-space:pre-line}
+.pop .go{margin-top:18px;width:100%;justify-content:center}
+.pop .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,240,.92);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+@keyframes popIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.links a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink-soft);font-size:12px;font-weight:500;letter-spacing:.02em;min-width:64px;padding-top:12px}
+.links .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 3px rgba(70,50,20,.10);transition:border-color .15s,box-shadow .15s,transform .15s}
+.links svg{width:26px;height:26px;fill:var(--ink)}
+.links a:hover .ic,.links a:focus-visible .ic{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine) inset,0 2px 8px rgba(70,50,20,.15);transform:translateY(-1px)}
+.links a:hover .cap,.links a:focus-visible .cap{color:var(--wine)}
+.links a:focus-visible{outline:none}
+footer{background:var(--olive-deep);color:var(--on-olive-soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);font-weight:600}
+/* takeaway offer (same as the app's Home) */
+.offer{padding-block:0;position:relative;z-index:2}
+.offer .wrap{display:grid;justify-items:center}
+.ocard{position:relative;width:min(100%,560px);margin-top:-34px;background:var(--wine);color:var(--on-wine);border-radius:22px;padding:26px 26px 24px;box-shadow:0 18px 44px rgba(42,42,34,.22);display:grid;gap:2px}
+.ocard .caps{font-size:12px;opacity:.9}
+.ocard .big{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,52px);line-height:1}
+.ocard .sm{font-family:var(--f-display);font-size:24px;line-height:1.15}
+.ocard .fine{font-size:14px;opacity:.88;margin-top:4px}
+.ocard .ob{display:grid;gap:10px;margin-top:16px}
+.ocard a,.ocard .online{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-radius:999px;padding:0 22px;font-weight:700;font-size:17px;text-decoration:none}
+.ocard .call{background:var(--on-wine);color:var(--wine)}
+.ocard .call span{font-variant-numeric:tabular-nums;font-weight:600}
+.ocard .online{justify-content:center;box-shadow:inset 0 0 0 1.5px rgba(255,248,236,.5);color:var(--on-wine);font-weight:600;opacity:.9}
+.ocard .santa{position:absolute;right:10px;top:-96px;width:104px;height:auto;pointer-events:none}
+.offer+section{padding-top:56px}
+
+/* Christmas look, 1 Dec to 3 Jan or as picked on the till (switched on by the script) */
+.xmas-only{display:none}
+.xmas .xmas-only{display:block}
+.xmas .not-xmas{display:none}
+.xmas .hero .tag.xmas-only{color:var(--wine);font-size:clamp(26px,4vw,34px)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:none}
+.xmas .snow{display:block}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.15);opacity:.9;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-12px)}25%{transform:translate(10px,25vh)}50%{transform:translate(0,50vh)}75%{transform:translate(-10px,75vh)}100%{transform:translate(0,105vh)}}
+/* Valentine's look, 7 to 14 Feb or as picked on the till: falling hearts, Buon San Valentino */
+.vday-only{display:none}
+.vday .vday-only{display:block}
+.vday .not-xmas{display:none}
+.vday .hero .tag.vday-only{color:#F4A7B9;font-size:clamp(26px,4vw,34px)}
+.vday .snow{display:block}
+.vday .snow i{background:none;box-shadow:none;border-radius:0;width:auto!important;height:auto!important;color:#E8738F;line-height:1}
+@media (prefers-reduced-motion:reduce){.snow{display:none!important}}
+
+/* vegetarian mark */
+.veg{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);font:700 11px/1 var(--f-body);vertical-align:3px}
+
+/* vegetarian mark */
+.veg{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);font:700 11px/1 var(--f-body);vertical-align:3px}
+
+.preview{background:var(--warn-bg);color:var(--warn-fg);font-size:13px;text-align:center;padding:8px 16px}
+
+/* App look (from the restaurant till app): a light cream header with a wine line and a thin olive rule under it,
+   cream panels with soft shadows, and a lighter olive for selected buttons. No more dark green bands. */
+body::before{background:var(--head1)}
+.bar{background:linear-gradient(180deg,var(--head1),var(--head2));color:var(--head-ink);
+  border-bottom:2px solid var(--wine);box-shadow:0 3px 0 -1px var(--paper),0 5px 0 -1px var(--olive-deep),0 8px 18px rgba(60,45,20,.12)}
+.bar .mark{color:var(--head-ink);font-weight:600}
+.bar .mark b{color:var(--wine);font-size:28px;line-height:.8}
+.bar nav a{color:var(--head-soft);font-weight:500}
+.bar nav a:hover,.bar nav a[aria-current]{color:var(--wine)}
+.tabs{background:var(--paper)}
+.tabs button,.tabs a{background:var(--card);border-color:var(--parch-line,var(--rule));font-weight:600;color:var(--ink)}
+.tabs button[aria-selected="true"],.tabs a.on{background:var(--sel);border-color:var(--sel);color:var(--on-olive);box-shadow:0 2px 6px rgba(70,80,30,.25)}
+.card,.done,.basket{background:var(--card);border-color:var(--rule);box-shadow:var(--shadow)}
+.card h3{color:var(--wine)}
+footer{background:linear-gradient(180deg,var(--head2),var(--head1));color:var(--head-soft);border-top:2px solid var(--wine);box-shadow:0 -3px 0 -1px var(--paper),0 -5px 0 -1px var(--olive-deep)}
+footer b{color:var(--head-ink)}
+.quick{background:var(--card);color:var(--head-soft);border-bottom:1px solid var(--rule);box-shadow:var(--shadow)}
+.quick b{color:var(--wine)}
+.quick span{display:inline-flex;align-items:center;gap:8px}
+@media (min-width:641px){.quick span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:6px}}
+.btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule);background:var(--card)}
+.btn.ghost:hover{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--wine);color:var(--wine)}
+.course h3{color:var(--olive)}
+.sizes button{background:var(--card)}
+.paper2{background:var(--paper2)}
+
+/* Hero like the app's Home screen: deep green with the logo in cream, Buon Natale / tagline,
+   the street, and an "open now" pill; the takeaway offer card sits under it. */
+.hero{background:#1A3327;color:#F3EAD8;border-bottom:0}
+.hero .wrap{padding-block:40px 76px}
+.hero .branch{opacity:.28}
+.hero .logo{width:min(100%,420px)}
+.hero .rule{background:rgba(243,234,216,.25)}
+.hero .tag{color:#D9E2CC}
+.xmas .hero .tag.xmas-only{color:#F2B9A6}
+.hero .where{font-family:var(--f-caps);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#F3EAD8;margin-top:4px}
+.hero .open{margin-top:12px;border:1px solid rgba(243,234,216,.35);border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:600;color:#F3EAD8}
+.hero .lead{color:#D9E2CC;opacity:.9;margin-top:14px}
+.hero .btn.ghost{background:transparent;color:#F3EAD8;box-shadow:inset 0 0 0 1.5px rgba(243,234,216,.55)}
+.hero .btn.ghost:hover{background:rgba(243,234,216,.08);color:#fff;box-shadow:inset 0 0 0 1.5px #F3EAD8}
+.hero .btn{background:#B0432B}
+.hero .btn:hover{background:#C2502F}
+.ocard{background:#B0432B}
+.ocard .call{color:#B0432B}
+/* phones: every course button in view (wrapping onto rows, like the app's course tiles), and links land below the sticky header */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
+@media (max-width:640px){
+  .tabs{position:static;flex-wrap:wrap;justify-content:center;overflow:visible;gap:8px;padding-block:4px 16px}
+  .tabs button{padding:9px 15px;font-size:15px}
+}
+/* every screen size */
+/* iPhone/iPad: the date box keeps to the column and reads from the left like the other boxes */
+input[type=date]{min-width:0;max-width:100%;display:block;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+@supports (-webkit-touch-callout:none){input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;line-height:22px}}
+/* small phones (iPhone SE): the offer buttons stay on one line */
+@media (max-width:380px){.ocard{padding:22px 18px 20px}.ocard a,.ocard .online{font-size:15px;padding:0 16px;gap:8px}.hero .open{font-size:13.5px}}
+/* big computer screens: everything a little larger instead of a narrow strip in the middle */
+@media (min-width:1700px){html{zoom:1.2}}
+@media (min-width:2200px){html{zoom:1.45}}
+@media (min-width:3000px){html{zoom:1.9}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.tiles li{background:var(--card,var(--field));border:1px solid var(--rule);border-radius:14px;padding:20px}
+.tiles h3{margin:0 0 6px;font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.1}
+.tiles p{margin:0;color:var(--ink-soft);font-size:15px}
+.notice{display:block;background:var(--wine);color:var(--on-wine);text-align:center;font-size:15px;font-weight:600;line-height:1.35;padding:10px 18px;text-decoration:none}
+a.notice:hover{background:var(--wine-hi)}
+.notice .go{white-space:nowrap;text-decoration:underline;margin-left:6px}
+.pnote{background:var(--card,var(--field));border:1px solid var(--rule);border-left:4px solid var(--wine);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 0}
+#wBookNote{margin:0 0 16px}
+@media (max-width:640px){.hero .lead,.hero .acts{display:none}.hero .wrap{padding-block:28px 120px}}
+
+/* ---- separate pages (Menu, Book a table, Find us, About us) ---- */
+.bar nav a[aria-current="page"]{color:var(--wine);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:640px){.bar .wrap{flex-wrap:wrap;row-gap:6px}.bar nav{display:flex;order:3;width:100%;justify-content:space-around;gap:8px;font-size:15px;padding:2px 0 4px}.bar nav a{padding:6px 4px}}
+.phead{position:relative;overflow:hidden;background:#1A3327;color:#F3EAD8;text-align:center}
+.phead .wrap{display:grid;justify-items:center;gap:6px;padding-block:34px 30px}
+.phead .caps{color:#D9E2CC;letter-spacing:.3em}
+.phead .open{color:#F3EAD8}
+.phead h1{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(38px,6vw,56px);line-height:1.05}
+.phead .open{margin-top:6px}
+.phead .branch{position:absolute;width:220px;opacity:.5;top:-20px;left:-30px;pointer-events:none}
+.go4{padding-block:8px 48px}
+.gocards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.gocards a{display:grid;gap:6px;height:100%;box-sizing:border-box;padding:20px;border-radius:14px;background:var(--card,var(--field));border:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.gocards a:hover,.gocards a:focus-visible{border-color:var(--wine);transform:translateY(-2px);box-shadow:0 6px 18px rgba(70,50,20,.12)}
+.gocards .caps{color:var(--wine)}
+.gocards b{font-family:var(--f-display);font-size:28px;font-weight:600;line-height:1.1}
+.gocards span:not(.caps){color:var(--ink-soft);font-size:15px}
+.gocards em{font-style:normal;font-weight:600;color:var(--wine);margin-top:auto;padding-top:6px}
+.mapbox{display:grid;gap:12px;align-content:start}
+.mapbox iframe{width:100%;aspect-ratio:4/3;border:1px solid var(--rule);border-radius:14px;background:var(--paper2)}
+.mapbox .btn{justify-self:start}
+footer.sfoot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 28px;align-items:start}
+footer.sfoot .wrap>div{display:grid;gap:4px}
+footer.sfoot a{color:inherit}
+footer.sfoot .wrap>div.fl{display:flex;flex-direction:row;gap:12px;align-items:center}footer .fl a{padding:0;min-width:0}footer .fl .cap{display:none}footer .fl .ic{width:40px;height:40px}footer .fl svg{width:20px;height:20px}
+footer .fnav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;opacity:.85;font-size:14px}
+.go3{padding-block:8px 48px}
+.tiles3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tiles3 a{display:grid;height:100%;border-radius:16px;overflow:hidden;background:var(--card,var(--field));border:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.tiles3 a:hover,.tiles3 a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(70,50,20,.14);border-color:var(--wine)}
+.tiles3 .pic{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:var(--olive-deep);overflow:hidden;background-size:cover;background-position:center}
+.tiles3 .pic svg{position:absolute;width:85%;opacity:.55;left:-10%;top:-12%}
+.tiles3 .pic i{position:relative;font-style:normal;font-size:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+@media (max-width:640px){.tiles3 .pic{aspect-ratio:21/9}.tiles3 .pic i{font-size:48px}}
+.tiles3 .p-about{background:#5b2a1f}.tiles3 .p-find{background:#2f4a3a}
+.tiles3 .tx{display:grid;gap:4px;padding:16px 18px 18px}
+.tiles3 .caps{color:var(--wine)}
+.tiles3 b{font-family:var(--f-display);font-size:30px;font-weight:600;line-height:1.05}
+.tiles3 em{font-style:normal;font-weight:600;color:var(--wine);font-size:15px}
+footer .fnav a{color:inherit}
