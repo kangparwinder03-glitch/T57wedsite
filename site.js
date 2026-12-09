@@ -160,3 +160,33 @@ $("bk").addEventListener("submit",async e=>{
   }
 });
 }
+
+// ⬇ Download PDF menu (Menu page): made on the phone or computer from the menu on screen, which comes live from the till,
+// so the PDF always has today's dishes, specials and prices. The PDF maker (vendor/jspdf) only loads when the button is pressed.
+if($("pdfBtn"))$("pdfBtn").addEventListener("click",async()=>{const b=$("pdfBtn"),was=b.textContent;b.disabled=true;b.textContent="Making the PDF…";
+  try{if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="vendor/jspdf.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+    const {jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=18,R=W-M,BOT=280;let y=0;
+    const clean=t=>String(t||"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,"-").replace(/\u00B7/g,"·").replace(/[^\x20-\x7E\u00A0-\u00FF£·]/g,"");
+    const wine=[166,69,43],ink=[46,43,31],soft=[93,86,64],rule=[210,195,163];
+    const today=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+    const foot=()=>{d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(...soft);
+      d.text("Trattoria 57 · 55/57 Gisburn Road, Barnoldswick BB18 5HB · 01282 816554 · trattoria57.co.uk",W/2,290,{align:"center"})};
+    const page=()=>{if(y){foot();d.addPage()}y=M};
+    const need=h=>{if(y+h>BOT)page()};
+    page();
+    d.setFont("times","bold");d.setFontSize(30);d.setTextColor(...ink);d.text("TRATTORIA 57",W/2,y+10,{align:"center"});
+    d.setFont("times","italic");d.setFontSize(13);d.setTextColor(...wine);d.text("Italian Kitchen & Bar · Barnoldswick",W/2,y+17,{align:"center"});
+    d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);d.text(clean("Menu and prices as of "+today+". Prices include VAT. Please tell us about any allergies."),W/2,y+23,{align:"center"});
+    d.setDrawColor(...rule);d.line(M,y+27,R,y+27);y+=34;
+    FOOD.forEach(([course,secs])=>{need(22);d.setFont("times","bold");d.setFontSize(18);d.setTextColor(...wine);d.text(clean(course).toUpperCase(),M,y);y+=3;d.setDrawColor(...wine);d.line(M,y,M+30,y);y+=6;
+      secs.forEach(([sec,items])=>{if(secs.length>1){need(14);d.setFont("times","italic");d.setFontSize(13);d.setTextColor(...ink);d.text(clean(sec),M,y);y+=6}
+        items.forEach(([it,en,ds,p])=>{const sub=[en,ds&&ds.toLowerCase()!==String(en).toLowerCase()?ds:""].filter(Boolean).map(clean).join(" - ");
+          d.setFont("helvetica","normal");d.setFontSize(8.5);const lines=sub?d.splitTextToSize(sub,R-M-24):[];need(6+lines.length*3.8);
+          d.setFont("times","bold");d.setFontSize(11.5);d.setTextColor(...ink);d.text(d.splitTextToSize(clean(it),R-M-24)[0],M,y);
+          d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(...wine);d.text(money(+p),R,y,{align:"right"});y+=4.2;
+          if(lines.length){d.setFont("helvetica","normal");d.setFontSize(8.5);d.setTextColor(...soft);d.text(lines,M,y);y+=lines.length*3.8}y+=2.4});y+=2});y+=4});
+    need(16);d.setDrawColor(...rule);d.line(M,y,R,y);y+=6;d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);
+    d.text(d.splitTextToSize(clean(($("wMenuNote")||{}).textContent||"")+" Any pasta can be a smaller starter. Book a table at trattoria57.co.uk or call 01282 816554.",R-M),M,y);
+    foot();d.save("Trattoria-57-menu.pdf")}
+  catch(e){alert("Sorry, the PDF couldn't be made just now. Please try again, or call us on 01282 816554.")}
+  b.disabled=false;b.textContent=was});

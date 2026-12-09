@@ -307,3 +307,5 @@ footer .fnav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;opacity:.
 .tiles3 b{font-family:var(--f-display);font-size:30px;font-weight:600;line-height:1.05}
 .tiles3 em{font-style:normal;font-weight:600;color:var(--wine);font-size:15px}
 footer .fnav a{color:inherit}
+.pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 22px}
+.pdfrow .small{color:var(--ink-soft);font-size:14px}
