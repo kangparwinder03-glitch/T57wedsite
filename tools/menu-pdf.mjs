@@ -8,7 +8,10 @@ const COURSE = {"Specials":"Specials","Starters":"Starters","Garlic Pizzas":"Piz
   "Poultry":"Mains","Meat":"Mains","Fish":"Mains","Sides":"Sides & Sauces","Sauces & Extras":"Sides & Sauces","Children":"Children","Desserts":"Desserts"};
 const ORDER = ["Specials","Starters","Pizza","Pasta & Risotto","Mains","Sides & Sauces","Children","Desserts"];
 const money = (p) => (p === 0 ? "Free" : "£" + p.toFixed(2));
-const m = await (await fetch(process.env.MENU_URL || API)).json();
+const m = process.env.MENU_FILE ? JSON.parse(readFileSync(process.env.MENU_FILE, "utf8")) : await (await fetch(process.env.MENU_URL || API)).json();
+// The restaurant logo (the same one as the website, logo.svg), as a picture for the top of the PDF.
+const LOGO = new URL("./menu-logo.png", import.meta.url);
+const logo = new Uint8Array(readFileSync(LOGO));
 if (!m || !m.ok || !Array.isArray(m.cats) || !m.cats.length) { console.log("No menu from the till; keeping the old PDF"); process.exit(0); }
 const out = [];
 m.cats.forEach(([cat, list]) => { if (!Array.isArray(list)) return;
@@ -16,7 +19,7 @@ m.cats.forEach(([cat, list]) => { if (!Array.isArray(list)) return;
   if (!l.length) return; const c = COURSE[cat] || cat; let x = out.find((o) => o[0] === c); if (!x) out.push((x = [c, []])); x[1].push([cat, l]); });
 const rank = (c) => { const i = ORDER.indexOf(c); return i < 0 ? ORDER.length : i; }; out.sort((a, b) => rank(a[0]) - rank(b[0]));
 const note = (m.web && m.web.menuNote) || "Gluten-free pizza bases are available. Prices include VAT.";
-const hash = createHash("sha256").update(JSON.stringify([out, note])).digest("hex").slice(0, 12);
+const hash = createHash("sha256").update(JSON.stringify([out, note, "logo1"])).digest("hex").slice(0, 12);
 const info = existsSync("menu-pdf.json") ? JSON.parse(readFileSync("menu-pdf.json", "utf8")) : {};
 if (info.hash === hash && existsSync("menu.pdf") && !process.env.FORCE) { console.log("Menu unchanged (" + hash + ")"); process.exit(0); }
 function menuPdf(FOOD,NOTE){const d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=18,R=W-M,BOT=280;let y=0;
@@ -28,10 +31,10 @@ function menuPdf(FOOD,NOTE){const d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=1
     const page=()=>{if(y){foot();d.addPage()}y=M};
     const need=h=>{if(y+h>BOT)page()};
     page();
-    d.setFont("times","bold");d.setFontSize(30);d.setTextColor(...ink);d.text("TRATTORIA 57",W/2,y+10,{align:"center"});
-    d.setFont("times","italic");d.setFontSize(13);d.setTextColor(...wine);d.text("Italian Kitchen & Bar · Barnoldswick",W/2,y+17,{align:"center"});
-    d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);d.text(clean("Menu and prices as of "+today+". Prices include VAT. Please tell us about any allergies."),W/2,y+23,{align:"center"});
-    d.setDrawColor(...rule);d.line(M,y+27,R,y+27);y+=34;
+    const LW=62,LH=LW*758/1035;d.addImage(logo,"PNG",(W-LW)/2,y-4,LW,LH);y+=LH-4;
+    d.setFont("times","italic");d.setFontSize(12);d.setTextColor(...wine);d.text("Barnoldswick",W/2,y+5,{align:"center"});
+    d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);d.text(clean("Menu and prices as of "+today+". Prices include VAT. Please tell us about any allergies."),W/2,y+11,{align:"center"});
+    d.setDrawColor(...rule);d.line(M,y+15,R,y+15);y+=22;
     FOOD.forEach(([course,secs])=>{need(22);d.setFont("times","bold");d.setFontSize(18);d.setTextColor(...wine);d.text(clean(course).toUpperCase(),M,y);y+=3;d.setDrawColor(...wine);d.line(M,y,M+30,y);y+=6;
       secs.forEach(([sec,items])=>{if(secs.length>1){need(14);d.setFont("times","italic");d.setFontSize(13);d.setTextColor(...ink);d.text(clean(sec),M,y);y+=6}
         items.forEach(([it,en,ds,p])=>{const sub=[en,ds&&ds.toLowerCase()!==String(en).toLowerCase()?ds:""].filter(Boolean).map(clean).join(" - ");
