@@ -162,10 +162,11 @@ $("bk").addEventListener("submit",async e=>{
 }
 
 // ⬇ Download PDF menu (Menu page): made on the phone or computer from the menu on screen, which comes live from the till,
-// so the PDF always has today's dishes, specials and prices. The PDF maker (vendor/jspdf) only loads when the button is pressed.
-if($("pdfBtn"))$("pdfBtn").addEventListener("click",async()=>{const b=$("pdfBtn"),was=b.textContent;b.disabled=true;b.textContent="Making the PDF…";
-  try{if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="vendor/jspdf.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
-    const {jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=18,R=W-M,BOT=280;let y=0;
+// so the PDF always has today's dishes, specials and prices.
+// The PDF maker (lib-jspdf.min.js) loads quietly after the page, so pressing the link makes the PDF straight away.
+// iPhones and iPads open the PDF in the browser (Share → Save to Files / Print); other devices download it.
+let pdfLib=null;const loadPdfLib=()=>pdfLib||(pdfLib=new Promise((ok,no)=>{if(window.jspdf)return ok();const s=document.createElement("script");s.src="lib-jspdf.min.js?v=1";s.onload=ok;s.onerror=()=>{pdfLib=null;no()};document.head.append(s)}));
+function menuPdf(){const {jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=18,R=W-M,BOT=280;let y=0;
     const clean=t=>String(t||"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,"-").replace(/\u00B7/g,"·").replace(/[^\x20-\x7E\u00A0-\u00FF£·]/g,"");
     const wine=[166,69,43],ink=[46,43,31],soft=[93,86,64],rule=[210,195,163];
     const today=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -187,6 +188,13 @@ if($("pdfBtn"))$("pdfBtn").addEventListener("click",async()=>{const b=$("pdfBtn"
           if(lines.length){d.setFont("helvetica","normal");d.setFontSize(8.5);d.setTextColor(...soft);d.text(lines,M,y);y+=lines.length*3.8}y+=2.4});y+=2});y+=4});
     need(16);d.setDrawColor(...rule);d.line(M,y,R,y);y+=6;d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);
     d.text(d.splitTextToSize(clean(($("wMenuNote")||{}).textContent||"")+" Any pasta can be a smaller starter. Book a table at trattoria57.co.uk or call 01282 816554.",R-M),M,y);
-    foot();d.save("Trattoria-57-menu.pdf")}
-  catch(e){alert("Sorry, the PDF couldn't be made just now. Please try again, or call us on 01282 816554.")}
-  b.disabled=false;b.textContent=was});
+    foot();return d}
+function givePdf(){const d=menuPdf(),name="Trattoria-57-menu.pdf",url=URL.createObjectURL(d.output("blob"));
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios){location.href=url;return}
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+if($("pdfBtn")){addEventListener("load",()=>setTimeout(()=>loadPdfLib().catch(()=>{}),800));
+  $("pdfBtn").addEventListener("click",e=>{e.preventDefault();const b=$("pdfBtn"),was=b.textContent;
+    const fail=()=>{b.textContent="Sorry, the PDF didn't work. Please try again";setTimeout(()=>{b.textContent=was},4000)};
+    if(window.jspdf){try{givePdf()}catch(x){fail()}return}
+    b.textContent="Making the PDF…";loadPdfLib().then(()=>{b.textContent=was;givePdf()}).catch(fail)})}
