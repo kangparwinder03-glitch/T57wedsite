@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/menu-pdf.mjs", ".github/workflows/menu-pdf.yml"]
+    paths: ["tools/**", ".github/workflows/menu-pdf.yml"]
 permissions:
   contents: write
 concurrency:
