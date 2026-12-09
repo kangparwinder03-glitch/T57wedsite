@@ -334,11 +334,17 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .tiles li{background:var(--card,var(--field));border:1px solid var(--rule);border-radius:14px;padding:20px}
 .tiles h3{margin:0 0 6px;font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.1}
 .tiles p{margin:0;color:var(--ink-soft);font-size:15px}
+.notice{display:block;background:var(--wine);color:var(--on-wine);text-align:center;font-size:15px;font-weight:600;line-height:1.35;padding:10px 18px;text-decoration:none}
+a.notice:hover{background:var(--wine-hi)}
+.notice .go{white-space:nowrap;text-decoration:underline;margin-left:6px}
+.pnote{background:var(--card,var(--field));border:1px solid var(--rule);border-left:4px solid var(--wine);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 0}
+#wBookNote{margin:0 0 16px}
 @media (max-width:640px){.hero .lead,.hero .acts{display:none}.hero .wrap{padding-block:28px 120px}}
 </style>
 
 </head>
 <body>
+<div id="notice" hidden></div>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
   <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#find">Find us</a></nav>
@@ -365,12 +371,12 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <svg class="branch br" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <div class="wrap">
   <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo-light.svg" width="690" height="505" fetchpriority="high" alt="Trattoria 57, Italian restaurant, kitchen and bar in Barnoldswick"></h1>
-  <div class="tag not-xmas">Authentic Italian Cuisine</div>
+  <div class="tag not-xmas" id="wTag">Authentic Italian Cuisine</div>
   <div class="tag xmas-only">Buon Natale</div>
   <div class="tag vday-only">Buon San Valentino</div>
   <div class="where">Gisburn Road · Barnoldswick</div>
   <div class="open" id="qOpen">Open today</div>
-  <p class="lead">Family-run, with pizza, fresh pasta and Italian classics in the heart of Barnoldswick. Come in for dinner, or book your table online in a minute.</p>
+  <p class="lead" id="wIntro">Family-run, with pizza, fresh pasta and Italian classics in the heart of Barnoldswick. Come in for dinner, or book your table online in a minute.</p>
   <div class="acts"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
 </div></header>
 
@@ -379,8 +385,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     <img class="santa xmas-only" src="festive-santa.svg" alt="" width="104" height="114" loading="lazy">
     <span class="caps">Takeaway offer</span>
     <span class="big"><span id="tkoPct">15</span>% off</span>
-    <span class="sm">every collection order</span>
-    <span class="fine">Excludes sides and sauces.</span>
+    <span class="sm" id="wOffLine">every collection order</span>
+    <span class="fine" id="wOffFine">Excludes sides and sauces.</span>
     <div class="ob">
       <a class="call" href="tel:+441282816554">Call to order <span>01282 816554</span></a>
       <span class="online">Online ordering coming soon</span>
@@ -394,13 +400,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <div class="offers" id="offers" hidden aria-label="Special offers in the restaurant"></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="course" id="course" role="tabpanel"></div>
-  <p class="note">Gluten-free pizza bases are available. Prices include VAT.</p>
+  <p class="note" id="wMenuNote">Gluten-free pizza bases are available. Prices include VAT.</p>
 </div></section>
 
 <section id="book" class="paper2"><div class="wrap split">
   <div>
     <div class="h"><span class="caps">Prenota</span><h2>Book a table</h2>
       <p>Send us your booking and it goes straight to the restaurant. We'll confirm by phone or email. For <span id="maxTxt">7</span> or more, send an enquiry and we'll call you to arrange it.</p></div>
+    <p class="pnote" id="wBookNote" hidden></p>
     <div id="bookArea">
     <form id="bk" novalidate>
       <div class="f"><label for="bDate">Date</label><input type="date" id="bDate" required></div>
@@ -420,7 +427,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <aside class="card" id="find" aria-label="Find us">
     <div><h3>Find us</h3><p style="margin-top:8px">55/57 Gisburn Road, Barnoldswick BB18 5HB</p></div>
     <div><h3>Call</h3><p style="margin-top:8px"><a href="tel:+441282816554">01282 816554</a></p></div>
-    <div><h3>Opening hours</h3><table class="hrs" id="hrs" style="margin-top:6px"></table></div>
+    <div><h3>Opening hours</h3><p class="pnote" id="wHoursNote" hidden></p><table class="hrs" id="hrs" style="margin-top:6px"></table></div>
     <div class="links">
       <a href="https://maps.app.goo.gl/sYsLiAabsE6TCct89" target="_blank" rel="noopener" aria-label="Directions on Google Maps (opens in a new tab)" title="Directions on Google Maps"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg></span><span class="cap">Google Maps</span></a>
       <a href="https://www.instagram.com/trattoria_57/" target="_blank" rel="noopener" aria-label="Follow us on Instagram (opens in a new tab)" title="Follow us on Instagram"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="cap">Instagram</span></a>
@@ -431,9 +438,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
 
 <section id="about"><div class="wrap">
-  <div class="h"><span class="caps">Benvenuti</span><h2>Italian restaurant &amp; bar in Barnoldswick</h2>
-    <p>Trattoria 57 is a family-run Italian restaurant on Gisburn Road, in the middle of Barnoldswick. We cook pizza, fresh pasta, risotto, steaks and seafood, with a full bar for a drink before or with dinner. Easy to reach from Earby, Salterforth, Kelbrook, Foulridge, Colne and Skipton.</p></div>
-  <ul class="tiles">
+  <div class="h"><span class="caps">Benvenuti</span><h2 id="wAboutT">Italian restaurant &amp; bar in Barnoldswick</h2>
+    <p id="wAbout">Trattoria 57 is a family-run Italian restaurant on Gisburn Road, in the middle of Barnoldswick. We cook pizza, fresh pasta, risotto, steaks and seafood, with a full bar for a drink before or with dinner. Easy to reach from Earby, Salterforth, Kelbrook, Foulridge, Colne and Skipton.</p></div>
+  <ul class="tiles" id="wTiles">
     <li><h3>Pizza</h3><p>Twenty pizzas, from Margherita and Diavola to Calzone and Four Cheese, plus garlic pizzas. Gluten-free bases available.</p></li>
     <li><h3>Pasta &amp; risotto</h3><p>Carbonara, Bolognese, seafood linguine, lasagne, tortellini and creamy risotto. Any pasta can be a smaller starter.</p></li>
     <li><h3>Beer, wine &amp; bar</h3><p>Peroni on draught, Birra Moretti, Italian wine by the glass or carafe, Prosecco, Aperol Spritz and gin.</p></li>
@@ -499,9 +506,21 @@ function liveOffers(m){
   el.innerHTML=(B?`<div class="ofr"><div class="top"><b>${esc(B.title||"")}</b></div>${B.text?`<div class="d">${esc(B.text)}</div>`:""}${B.until?`<div class="w">Until ${esc(until(B.until))}</div>`:""}</div>`:"")+L.map(o=>`<div class="ofr"><div class="top"><b>${esc(o.n)}</b>${+o.p>0?`<span class="p">${money(+o.p)}</span>`:""}</div>${o.d?`<div class="d">${esc(o.d)}</div>`:""}<div class="w">${esc(o.when||"Every day")} · in the restaurant</div></div>`).join("");
   el.hidden=!L.length&&!B;
 }
+// The till's Website manager (⭐ Manager → Website manager): the notice bar and the words on this page.
+// A blank box keeps the wording written above; text only (never HTML), so nothing typed on the till can break the page.
+function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(typeof v==="string"&&v.trim())$(id).textContent=v.trim()};
+  const note=(id,v)=>{const el=$(id),t=typeof v==="string"?v.trim():"";el.textContent=t;el.hidden=!t};
+  txt("wTag",w.tagline);txt("wIntro",w.intro);txt("wOffLine",w.offerLine);txt("wOffFine",w.offerFine);txt("wMenuNote",w.menuNote);
+  txt("wAboutT",w.aboutTitle);txt("wAbout",w.about);note("wHoursNote",w.hoursNote);note("wBookNote",w.bookNote);
+  if(Array.isArray(w.tiles))[...$("wTiles").children].forEach((li,i)=>{const t=w.tiles[i]||{};
+    if(typeof t.t==="string"&&t.t.trim())li.querySelector("h3").textContent=t.t.trim();if(typeof t.p==="string"&&t.p.trim())li.querySelector("p").textContent=t.p.trim()});
+  const N=w.notice;if(N&&N.on&&N.text){const go={book:["#book","Book a table"],menu:["#menu","See the menu"],find:["#find","Find us"],tel:["tel:+441282816554","Call 01282 816554"]}[N.link];
+    const el=document.createElement(go?"a":"div");el.className="notice";el.id="notice";el.setAttribute("role","status");el.textContent=N.text;
+    if(go){el.href=go[0];const s=document.createElement("span");s.className="go";s.textContent=go[1]+" ›";el.append(" ",s)}
+    $("notice").replaceWith(el)}}
 fetch("https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=menu").then(r=>r.json()).then(m=>{if(!m||!m.ok)return;
   if(m.tko>0)$("tkoPct").textContent=m.tko;   // the offer card says 15% until this answers
-  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}).catch(()=>{});
+  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}try{liveWeb(m.web)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}).catch(()=>{});
 
 // hours
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
