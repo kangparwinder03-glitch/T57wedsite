@@ -160,6 +160,9 @@ section{padding-block:72px}
 .h .caps{font-size:12px;color:var(--wine)}
 .h h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(34px,5vw,48px);line-height:1.05;text-wrap:balance}
 .h p{margin:6px 0 0;color:var(--ink-soft);max-width:60ch}
+.about .sub{font-family:var(--f-display);font-style:italic;font-size:clamp(20px,2.6vw,24px);color:var(--wine);margin-top:8px}
+.about #wAbout p{margin:12px 0 0;max-width:68ch}
+.about .motto{font-family:var(--f-caps);letter-spacing:.12em;font-size:14px;color:var(--olive);margin-top:18px}
 
 /* menu */
 .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding-block:10px;margin-bottom:24px;border-bottom:1px solid var(--rule);scrollbar-width:none}
@@ -347,7 +350,7 @@ a.notice:hover{background:var(--wine-hi)}
 <div id="notice" hidden></div>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
-  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#find">Find us</a></nav>
+  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#find">Find us</a><a href="#about">About us</a></nav>
   <a class="btn" href="#book">Book a table</a>
 </div></div>
 
@@ -438,8 +441,17 @@ a.notice:hover{background:var(--wine-hi)}
 
 
 <section id="about"><div class="wrap">
-  <div class="h"><span class="caps">Benvenuti</span><h2 id="wAboutT">Italian restaurant &amp; bar in Barnoldswick</h2>
-    <p id="wAbout">Trattoria 57 is a family-run Italian restaurant on Gisburn Road, in the middle of Barnoldswick. We cook pizza, fresh pasta, risotto, steaks and seafood, with a full bar for a drink before or with dinner. Easy to reach from Earby, Salterforth, Kelbrook, Foulridge, Colne and Skipton.</p></div>
+  <div class="h about"><span class="caps">Benvenuti</span><h2 id="wAboutT">Welcome to Trattoria 57</h2>
+    <p class="sub">Authentic Italian Food. Family Values. A Warm Welcome.</p>
+    <div id="wAbout">
+    <p>Located in the heart of Barnoldswick, Trattoria 57 is a family-run Italian restaurant bringing together delicious food, warm hospitality and great company.</p>
+    <p>Formerly known as Mario’s, our restaurant has been a familiar part of the local community for many years. In September 2026, we proudly took over and began an exciting new chapter as Trattoria 57, combining the charm and character that customers have always loved with fresh ideas and a renewed passion for Italian dining.</p>
+    <p>As a family, we believe that a great restaurant is about more than just good food. It’s about making people feel welcome, creating memories and bringing friends and families together around the table.</p>
+    <p>From freshly prepared pizzas and traditional pasta dishes to our chef’s specials, we take pride in offering something for everyone, whether you’re joining us for a family meal, a romantic evening or a special celebration.</p>
+    <p>We’re incredibly grateful for the support we’ve received from the Barnoldswick community and look forward to welcoming both familiar faces and new customers for many years to come.</p>
+    <p>From our family to yours, welcome to Trattoria 57.</p>
+    </div>
+    <p class="motto">Cucina Italiana • Vino • Buona Compagnia 🇮🇹</p></div>
   <ul class="tiles" id="wTiles">
     <li><h3>Pizza</h3><p>Twenty pizzas, from Margherita and Diavola to Calzone and Four Cheese, plus garlic pizzas. Gluten-free bases available.</p></li>
     <li><h3>Pasta &amp; risotto</h3><p>Carbonara, Bolognese, seafood linguine, lasagne, tortellini and creamy risotto. Any pasta can be a smaller starter.</p></li>
@@ -511,7 +523,8 @@ function liveOffers(m){
 function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(typeof v==="string"&&v.trim())$(id).textContent=v.trim()};
   const note=(id,v)=>{const el=$(id),t=typeof v==="string"?v.trim():"";el.textContent=t;el.hidden=!t};
   txt("wTag",w.tagline);txt("wIntro",w.intro);txt("wOffLine",w.offerLine);txt("wOffFine",w.offerFine);txt("wMenuNote",w.menuNote);
-  txt("wAboutT",w.aboutTitle);txt("wAbout",w.about);note("wHoursNote",w.hoursNote);note("wBookNote",w.bookNote);
+  txt("wAboutT",w.aboutTitle);
+  if(typeof w.about==="string"&&w.about.trim()){const el=$("wAbout");el.textContent="";w.about.trim().split(/\n\s*\n|\n/).forEach(t=>{if(!t.trim())return;const p=document.createElement("p");p.textContent=t.trim();el.append(p)})}note("wHoursNote",w.hoursNote);note("wBookNote",w.bookNote);
   if(Array.isArray(w.tiles))[...$("wTiles").children].forEach((li,i)=>{const t=w.tiles[i]||{};
     if(typeof t.t==="string"&&t.t.trim())li.querySelector("h3").textContent=t.t.trim();if(typeof t.p==="string"&&t.p.trim())li.querySelector("p").textContent=t.p.trim()});
   const N=w.notice;if(N&&N.on&&N.text){const go={book:["#book","Book a table"],menu:["#menu","See the menu"],find:["#find","Find us"],tel:["tel:+441282816554","Call 01282 816554"]}[N.link];
