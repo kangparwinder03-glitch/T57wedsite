@@ -68,7 +68,7 @@ function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(type
   const L=w.links||{},ok=u=>typeof u==="string"&&/^https:\/\//i.test(u);
   [["maps","lkMaps"],["ig","lkIg"],["ta","lkTa"],["fb","lkFb"]].forEach(([k,c])=>{if(ok(L[k]))document.querySelectorAll("."+c).forEach(a=>{a.href=L[k];a.hidden=false})})
   try{showPop(w.pop)}catch(e){}
-  const N=w.notice;if(N&&N.on&&N.text){const go={book:["book.html","Book a table"],menu:["menu.html","See the menu"],find:["find-us.html","Find us"],tel:["tel:+441282816554","Call 01282 816554"]}[N.link];
+  const N=w.notice;if(N&&N.on&&N.text){const go={book:["book.html","Book a table"],menu:["menu.html","See the menu"],find:["find-us.html","Find us"],about:["about.html","About us"],tel:["tel:+441282816554","Call 01282 816554"]}[N.link];
     const el=document.createElement(go?"a":"div");el.className="notice";el.id="notice";el.setAttribute("role","status");el.textContent=N.text;
     if(go){el.href=go[0];const s=document.createElement("span");s.className="go";s.textContent=go[1]+" ›";el.append(" ",s)}
     $("notice").replaceWith(el)}}
@@ -77,7 +77,7 @@ function showPop(P){if(!P||!P.on||!P.title)return;const key="t57pop:"+P.v+":"+P.
   try{if(P.freq==="visit"&&sessionStorage.getItem(key))return;if(P.freq==="day"&&localStorage.getItem(key)===day)return}catch(e){}
   $("popT").textContent=P.title;$("popP").textContent=P.price||"";$("popP").hidden=!P.price;$("popD").textContent=P.text||"";$("popD").hidden=!P.text;
   if(P.v>0){$("popImg").src="https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=pic&v="+encodeURIComponent(P.v);$("popImg").alt=P.title;$("popImg").hidden=false;$("popImg").onerror=()=>{$("popImg").hidden=true}}
-  const go={book:["book.html","Book a table"],menu:["menu.html","See the menu"],find:["find-us.html","Find us"],tel:["tel:+441282816554","Call 01282 816554"]}[P.link];
+  const go={book:["book.html","Book a table"],menu:["menu.html","See the menu"],find:["find-us.html","Find us"],about:["about.html","About us"],tel:["tel:+441282816554","Call 01282 816554"]}[P.link];
   if(go){$("popGo").href=go[0];$("popGo").textContent=P.btn||go[1];$("popGo").hidden=false}
   const last=document.activeElement,close=()=>{$("pop").hidden=true;document.removeEventListener("keydown",esc_);try{last&&last.focus&&last.focus()}catch(e){}};
   const esc_=e=>{if(e.key==="Escape")close()};
