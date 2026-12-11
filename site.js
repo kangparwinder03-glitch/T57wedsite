@@ -140,10 +140,16 @@ $("bk").addEventListener("submit",async e=>{
   if(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))return err("That email doesn't look right."),$("bEmail").focus();
   if($("bHp").value)return;
   $("bGo").disabled=true;$("bGo").textContent="Sending…";
+  let ref="";
   try{
     if(BOOKING){
-      const res=await fetch(BOOKING.url+"/rest/v1/rpc/"+(big()?"t57_web_enquiry":"t57_web_book"),{method:"POST",headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},body:JSON.stringify({r})});
-      const ans=res.ok?await res.json():false;   // true = on a table, null = no table free then, false = refused
+      // bookings answer {r:"ok",ref:"KX4P"} (on a table; ref = the booking reference), {r:"full"} or {r:"no"};
+      // enquiries (and the database before booking references) answer true / null / false
+      const call=fn=>fetch(BOOKING.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},body:JSON.stringify({r})});
+      let res=await call(big()?"t57_web_enquiry":"t57_web_book2");
+      if(!big()&&res.status===404)res=await call("t57_web_book");
+      let ans=res.ok?await res.json():false;
+      if(ans&&typeof ans==="object"){ref=ans.r==="ok"?String(ans.ref||""):"";ans=ans.r==="ok"?true:ans.r==="full"?null:false}
       if(ans===null){$("bGo").disabled=false;setGo();
         return err(`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another time, or call us on 01282 816554.`)}
       if(ans!==true)throw new Error("refused");
@@ -153,7 +159,10 @@ $("bk").addEventListener("submit",async e=>{
       <p class="small">It isn't a booking yet. We'll call you to confirm, usually within a day. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
-      <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;
+      <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
+      ${ref?`<div class="preApp"><p class="small" style="margin:14px 0 2px">Your booking reference</p><div class="preRef">${esc(ref)}</div>
+      <p><b>Pre-order your food in our app</b> and it'll be ready to go when you arrive. Get the Trattoria 57 app, tap <b>Book</b>, then <b>Pre-order food</b>, and type <b>${esc(ref)}</b>.</p>
+      <p><a class="btn" href="preorder.html?ref=${encodeURIComponent(ref)}">Pre-order in the app</a></p></div>`:""}</div>`;
   }catch(x){
     $("bGo").disabled=false;setGo();
     err("Sorry, that didn't go through. Please try again, or call us on 01282 816554.");

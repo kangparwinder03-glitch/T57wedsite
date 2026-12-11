@@ -50,6 +50,7 @@ ul{padding-left:20px}
     <li><b>Takeaway orders:</b> your name, phone number, email (if you give one), what you ordered, your collection time and any notes. We use these to make your order, call you if we need to, and send your receipt.</li>
     <li><b>Card payments</b> are handled by Stripe. We never see or store your card number. Stripe tells us only whether the payment went through.</li>
     <li><b>Cash on collection</b> (when offered): we text a code to your mobile to confirm the order, using Twilio.</li>
+    <li><b>Booking reference:</b> each booking gets a short reference. We may text it to your mobile with a link to our app, using Twilio, so you can pre-order your food. A pre-order is kept with your booking.</li>
     <li><b>App loyalty card:</b> your name, phone number, the card's code and how many times it has been used, so staff can find your card and apply the discount.</li>
     <li><b>Your visits:</b> our till keeps a guest record under your phone number: your name, past bookings and orders, and favourite dishes. It helps us look after regulars, for example by remembering an allergy.</li>
   </ul>
@@ -58,7 +59,7 @@ ul{padding-left:20px}
   <p>The app keeps your basket, your name, phone and email, recent orders and your loyalty card on your phone, so you don't have to type them again. They stay on the phone, and the app sends them to us only when you place an order, make a booking or ask for a card. The app has no tracking or advertising, and it doesn't use your location.</p>
 
   <h2>Who else handles your details</h2>
-  <p>Only the services that run our bookings, orders and emails, and only to do that for us: Supabase (our database), Stripe (card payments), Twilio (text codes) and Resend (emails). We don't share your details with anyone else unless the law requires it.</p>
+  <p>Only the services that run our bookings, orders and emails, and only to do that for us: Supabase (our database), Stripe (card payments), Twilio (text messages) and Resend (emails). We don't share your details with anyone else unless the law requires it.</p>
 
   <h2>How long we keep them</h2>
   <p>Bookings and orders stay in our records for as long as we need them for the restaurant's accounts and to look after returning guests. Ask us and we'll delete your guest record and loyalty card.</p>
