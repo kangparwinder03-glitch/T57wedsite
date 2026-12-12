@@ -175,8 +175,7 @@ $("bk").addEventListener("submit",async e=>{
       <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
       <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
       ${ref?`<div class="preApp"><p class="small" style="margin:14px 0 2px">Your booking reference</p><div class="preRef">${esc(ref)}</div>
-      <p><b>Pre-order your food in our app</b> and it'll be ready to go when you arrive. Get the Trattoria 57 app, tap <b>Book</b>, then <b>Pre-order food</b>, and type <b>${esc(ref)}</b>.</p>
-      <p><a class="btn" href="preorder.html?ref=${encodeURIComponent(ref)}">Pre-order in the app</a></p></div>`:""}</div>`;
+      <p class="small">Quote it if you call us about your booking.</p></div>`:""}</div>`;   // pre-ordering in the app: not offered yet (until the app is on the App Store)
   }catch(x){
     $("bGo").disabled=false;setGo();
     err("Sorry, that didn't go through. Please try again, or call us on 01282 816554.");
