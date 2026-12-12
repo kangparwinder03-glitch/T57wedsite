@@ -120,6 +120,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--olive);outline-o
 .err{color:var(--wine);font-size:14px;min-height:1.2em}
 .done{border:1px solid var(--rule);background:var(--field);border-radius:14px;padding:28px}
 .done h3{margin:0 0 6px;font-family:var(--f-display);font-size:30px;font-weight:600}
+.done .preRef{font-family:var(--f-display);font-weight:600;font-size:44px;letter-spacing:.18em;line-height:1.1}
 .flag{display:inline-block;background:var(--warn-bg);color:var(--warn-fg);font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;vertical-align:2px}
 .card{background:var(--field);border:1px solid var(--rule);border-radius:14px;padding:24px;display:grid;gap:18px}
 .card h3{margin:0;font-family:var(--f-caps);font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--wine)}

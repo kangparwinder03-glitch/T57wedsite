@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icon-192.png">
+<title>Pre-order your food · Trattoria 57, Barnoldswick</title>
+<meta name="description" content="Pre-order your food for your table at Trattoria 57 in our app, with your booking reference.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://trattoria57.co.uk/preorder.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--paper:#F3EAD8;--field:#FBF6EB;--ink:#2A2A22;--ink-soft:#5F5B49;--olive-deep:#1A3327;--on-olive:#F3EAD8;--wine:#B0432B;--rule:#D2C3A3;
+  --f-display:"Cormorant Garamond",Georgia,serif;--f-caps:Cinzel,Georgia,serif;--f-body:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--f-body)}
+a{color:var(--wine)}
+.bar{background:var(--olive-deep);color:var(--on-olive);padding:14px 20px}
+.bar a{color:inherit;text-decoration:none;font-family:var(--f-caps);letter-spacing:.25em;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:40px 20px 72px}
+.caps{font-family:var(--f-caps);letter-spacing:.22em;font-size:12px;color:var(--wine);text-transform:uppercase}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(36px,6vw,48px);line-height:1.05;margin:4px 0 8px}
+h2{font-family:var(--f-display);font-weight:600;font-size:26px;margin:36px 0 6px}
+p,li{color:var(--ink)}
+.soft{color:var(--ink-soft)}
+ul{padding-left:20px}
+.box{background:var(--field);border:1px solid var(--rule);border-radius:14px;padding:16px 20px;margin-top:18px}
+/* big computer screens: everything a little larger */
+@media (min-width:1700px){html{zoom:1.2}}
+@media (min-width:2200px){html{zoom:1.45}}
+@media (min-width:3000px){html{zoom:1.9}}
+.ref{font-family:var(--f-display);font-weight:600;font-size:64px;letter-spacing:.18em;line-height:1;margin:6px 0 4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.btn{display:inline-block;background:var(--wine);color:#FFF8EC;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 22px;border:0;font:600 15px var(--f-body);cursor:pointer}
+.btn.ghost{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+ol{padding-left:22px}ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Trattoria 57</a></div>
+<main>
+  <span class="caps">Ordina prima</span>
+  <h1>Pre-order your food</h1>
+  <p class="soft">Choose your food before you arrive and it'll be ready to go when you sit down. You pay at the table as usual. Pre-ordering is in our app.</p>
+
+  <div class="box" id="refBox" hidden>
+    <span class="caps">Your booking reference</span>
+    <div class="ref" id="ref"></div>
+    <div class="btns">
+      <a class="btn" id="open" href="t57app://preorder">Open in the app</a>
+      <button class="btn ghost" id="copy" type="button">Copy reference</button>
+    </div>
+    <p class="soft" style="margin:6px 0 0">Already got the app? Tap <b>Open in the app</b>. If not, get it below, then type your reference in.</p>
+  </div>
+
+  <h2>How to pre-order</h2>
+  <ol>
+    <li>Get the <b>Trattoria 57</b> app from the App Store.</li>
+    <li>Open it and tap <b>Book</b>, then <b>Pre-order food</b>.</li>
+    <li>Type your booking reference<span id="refInline"></span>. It's in your booking text or email, or we read it out when you book by phone. No reference? Use your name, the day and the last 4 digits of your phone number.</li>
+    <li>Pick your dishes and tap <b>Save pre-order</b>. You can change it until an hour before.</li>
+  </ol>
+  <div class="btns"><a class="btn" id="store" href="https://apps.apple.com/gb/app/id6844276127">Download on the App Store</a></div>
+  <p class="soft">Not booked yet? <a href="book.html">Book a table</a> first. Any questions, call us on <a href="tel:+441282816554">01282 816554</a>.</p>
+</main>
+<script>
+// The link in booking texts and emails comes here (preorder.html?ref=KX4P). The app opens on that booking with
+// t57app://preorder?ref=KX4P; without the app, the App Store button gets it and the customer types the reference.
+(function(){
+  var r=(new URLSearchParams(location.search).get("ref")||"").toUpperCase().replace(/^T57[\s-]*/,"").replace(/[^A-Z0-9]/g,"").slice(0,4);
+  if(r.length!==4)return;
+  document.getElementById("refBox").hidden=false;
+  document.getElementById("ref").textContent=r;
+  document.getElementById("refInline").textContent=" ("+r+")";
+  document.getElementById("open").href="t57app://preorder?ref="+r;
+  document.getElementById("copy").onclick=function(){var b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(r):Promise.reject()).then(function(){b.textContent="Copied ✓"},function(){b.textContent=r})};
+})();
+</script>
+</body>
+</html>
