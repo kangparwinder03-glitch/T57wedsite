@@ -440,7 +440,7 @@ function addLine(L){const l=basket.find(b=>sameLine(b,L));if(l)l.q=Math.min(20,l
   if(L.n)redraw("d:"+L.n);renderBasket();bump()}
 function bump(){const b=$("mOpen");b.animate&&b.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:220})}
 function spy(){const tabs=[...$("tabs").querySelectorAll("a")];const secs=tabs.map(a=>document.querySelector(a.getAttribute("href")));
-  const on=()=>{let k=0;secs.forEach((s,i)=>{if(s&&!s.hidden&&s.getBoundingClientRect().top<170)k=i});tabs.forEach((a,i)=>a.classList.toggle("on",i===k));if(tabs[k])$("jumpCur").textContent=tabs[k].firstChild.textContent};
+  const on=()=>{let k=0;secs.forEach((s,i)=>{if(s&&!s.hidden&&s.getBoundingClientRect().top<170)k=i});tabs.forEach((a,i)=>a.classList.toggle("on",i===k));if(tabs[k]&&$("jumpCur"))$("jumpCur").textContent=tabs[k].firstChild.textContent};
   if(!spy.on){spy.on=1;addEventListener("scroll",()=>spy.f&&spy.f(),{passive:true})}spy.f=on;on()}
 // the Jump to list (no more side-scrolling pills)
 function openSheet(){$("sheet").hidden=false;const a=$("tabs").querySelector("a.on");if(a)a.scrollIntoView({block:"center"})}
@@ -449,7 +449,7 @@ $("jumpBtn").onclick=openSheet;$("sClose").onclick=closeSheet;
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"||e.target.closest("#tabs a"))closeSheet()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
 // search the menu: hides dishes that don't match, and sections left empty
-function filter(){const q=($("q").value||"").trim().toLowerCase(),secs=[...document.querySelectorAll("#menu .cat")];let any=false;
+function filter(){if(!$("q"))return;const q=($("q").value||"").trim().toLowerCase(),secs=[...document.querySelectorAll("#menu .cat")];let any=false;
   secs.forEach(sc=>{let n=0;sc.querySelectorAll(".dish,.special").forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q)||(d.dataset.key&&opt&&opt.key===d.dataset.key);d.hidden=!hit;if(hit)n++});sc.hidden=!n;if(n)any=true});
   let nr=$("nores");if(!any&&q){if(!nr){nr=document.createElement("p");nr.id="nores";nr.className="nores";$("menu").appendChild(nr)}nr.textContent=`Nothing on the menu matches "${$("q").value.trim()}".`;nr.hidden=false}else if(nr)nr.hidden=true;
   if(spy.f)spy.f()}
@@ -515,7 +515,7 @@ function renderBasket(){
     <div class="hp" aria-hidden="true"><label>Website<input id="dWeb" tabindex="-1" autocomplete="off"></label></div>
     <div class="pay" role="radiogroup" aria-label="How to pay">
       ${card?`<label><input type="radio" name="pay" value="card"${payPick==="card"?" checked":""}${overCap?" disabled":""}><span>Pay now by card<small>${overCap?`Card orders online can be up to £${M.cap}. Please call us for bigger orders.`:"Card, Apple Pay or Google Pay, on a secure Stripe page"}</small></span></label>`:""}
-      ${cash?`<label><input type="radio" name="pay" value="cash"${payPick==="cash"?" checked":""}><span>Pay cash when I collect<small>We'll text you a code to check your number</small></span></label>`:""}
+      ${cash?`<label><input type="radio" name="pay" value="cash"${payPick==="cash"?" checked":""}><span>Pay cash when I collect<small>${M.cashCode===false?"Pay at the counter when you pick it up":"We'll text you a code to check your number"}</small></span></label>`:""}
     </div>
     <div id="botBox"></div>
     <p class="err" role="alert">${esc(errMsg)}</p>
@@ -552,6 +552,7 @@ async function placeOrder(){
     if(!j.ok){errMsg=j.msg||"Something went wrong. Please try again.";if(/menu|refresh|sold out|full/i.test(errMsg))load(true)}
     else if(j.url){store.set("last",j.id);location.href=j.url;return}
     else if(j.code){pending={id:j.id,to:j.to};step="code"}
+    else if(j.order&&j.order.status==="placed"){showDone(j.order);busy=false;return}
   }catch(e){errMsg=e.message}
   busy=false;bot="";renderBasket();
 }
@@ -574,7 +575,7 @@ function showDone(o){
     <p>${o.pay==="card"?`Paid ${money(o.total)} by card. Your receipt is on its way by email if you gave one to Stripe.`:`Please bring <b>${money(o.total)}</b> in cash when you collect.`}</p>
     <p class="small">Need to change something? Call us on <a href="tel:+441282816554">01282 816554</a> and give your number.</p>
     <a class="btn ghost" href="./">Back to the website</a></div></div>`;
-  $("mbar").hidden=true;scrollTo(0,0);
+  $("mbar").hidden=true;const d=document.querySelector(".done");if(d)d.scrollIntoView({block:"center"});else scrollTo(0,0);
 }
 async function waitForPayment(id){
   $("layout").innerHTML=`<div class="done" role="status" style="grid-column:1/-1"><h2>Checking your payment…</h2><p>This only takes a few seconds.</p></div>`;
