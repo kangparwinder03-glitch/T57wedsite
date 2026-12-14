@@ -139,9 +139,10 @@ function slots(){
   if(!h){const x=SP.find(y=>y.d===v);$("bTime").innerHTML=`<option value="">Closed that day${x&&x.why?" ("+esc(x.why)+")":""}</option>`;return}
   const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),e=toM(h[1])-LAST_BOOK;if(e<s)e=s;
   const now=new Date(),isToday=v===ymd(now),nowM=now.getHours()*60+now.getMinutes()+60;
-  const out=[];for(let m=s;m<=e;m+=30){if(isToday&&m<nowM)continue;out.push(pad(Math.floor(m/60))+":"+pad(m%60))}
+  const shut=(BKD.find(y=>y.d===v)||{}).times,no=Array.isArray(shut)?shut:[];   // times the till closed online that day
+  const out=[];for(let m=s;m<=e;m+=30){if(isToday&&m<nowM)continue;const t=pad(Math.floor(m/60))+":"+pad(m%60);if(!no.includes(t))out.push(t)}
   const keep=$("bTime").value;
-  $("bTime").innerHTML=out.length?out.map(t=>`<option value="${t}">${t12(t)}</option>`).join(""):`<option value="">No times left today</option>`;
+  $("bTime").innerHTML=out.length?out.map(t=>`<option value="${t}">${t12(t)}</option>`).join(""):`<option value="">${no.length?"No online times left that day: please call us":"No times left today"}</option>`;
   if(out.includes(keep))$("bTime").value=keep;else if(out.includes("19:00"))$("bTime").value="19:00";
 }
 let datePicked=false;
@@ -173,7 +174,10 @@ $("bk").addEventListener("submit",async e=>{
       let res=await call(big()?"t57_web_enquiry":"t57_web_book2");
       if(!big()&&res.status===404)res=await call("t57_web_book");
       let ans=res.ok?await res.json():false;
-      if(ans&&typeof ans==="object"){if(ans.r==="full"&&ans.day){const x=BKD.find(y=>y.d===r.date);const g=r.size<=6?[r.size-(r.size+1)%2,r.size+r.size%2]:[r.size];   // that table size: 1-2, 3-4 or 5-6
+      if(ans&&typeof ans==="object"){if(ans.r==="full"&&ans.time&&!ans.day){const x=BKD.find(y=>y.d===r.date);if(x){x.times=(x.times||[]).concat(ans.time)}else BKD.push({d:r.date,sizes:[],times:[ans.time]});
+          slots();$("bGo").disabled=false;setGo();
+          return err(`Sorry, ${t12(r.time)} is full online that day. Please pick another time, or call us on 01282 816554.`)}
+        if(ans.r==="full"&&ans.day){const x=BKD.find(y=>y.d===r.date);const g=r.size<=6?[r.size-(r.size+1)%2,r.size+r.size%2]:[r.size];   // that table size: 1-2, 3-4 or 5-6
           if(ans.day==="off"||!x)BKD.push({d:r.date,full:ans.day==="off",sizes:ans.day==="off"?undefined:g});else if(Array.isArray(x.sizes))x.sizes.push(...g);
           slots();$("bGo").disabled=false;setGo();
           return err(`Sorry, online booking is now full for ${r.size} that day. Please call us on 01282 816554, or pick another day.`)}
