@@ -126,8 +126,13 @@ $("bSize").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   size=b.dataset.n==="big"?+$("bBig").value:+b.dataset.n;$("bigBox").hidden=b.dataset.n!=="big";
   [...$("bSize").children].forEach(x=>x.setAttribute("aria-pressed",x===b));setGo()});
 $("bBig").addEventListener("change",()=>{size=+$("bBig").value;setGo()});
+// 📅 days the till has switched online booking off for, or whose online bookings are used up (⭐ Manager → Website manager):
+// [{d:"2026-12-24",why:"Christmas Eve"}]. They show as "please call us". The booking itself is checked again when it's sent.
+let BKD=[];
 function slots(){
   const v=$("bDate").value;if(!v){$("bTime").innerHTML="";return}
+  const off=BKD.find(y=>y.d===v);
+  if(off){$("bTime").innerHTML=`<option value="">Online booking is full that day: please call us</option>`;return}
   const h=hoursOn(v);
   if(!h){const x=SP.find(y=>y.d===v);$("bTime").innerHTML=`<option value="">Closed that day${x&&x.why?" ("+esc(x.why)+")":""}</option>`;return}
   const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),e=toM(h[1])-LAST_BOOK;if(e<s)e=s;
@@ -138,16 +143,19 @@ function slots(){
   if(out.includes(keep))$("bTime").value=keep;else if(out.includes("19:00"))$("bTime").value="19:00";
 }
 let datePicked=false;
-const firstOpen=()=>{let d=new Date();for(let i=0;i<14&&!hoursOn(ymd(d));i++)d.setDate(d.getDate()+1);$("bDate").value=ymd(d);slots()};
+const firstOpen=()=>{let d=new Date();for(let i=0;i<21&&(!hoursOn(ymd(d))||BKD.some(y=>y.d===ymd(d)));i++)d.setDate(d.getDate()+1);$("bDate").value=ymd(d);slots()};
 {const t=new Date(),mx=new Date();mx.setDate(mx.getDate()+BOOK_DAYS_AHEAD);$("bDate").min=ymd(t);$("bDate").max=ymd(mx);firstOpen()}
 // special days arrived: move the suggested day if nobody has picked one yet, and redo the times
 onSpDays=()=>{if(!datePicked)firstOpen();else slots()};
 $("bDate").addEventListener("change",()=>{datePicked=true;slots()});
+if(BOOKING)fetch(BOOKING.url+"/rest/v1/rpc/t57_book_days",{method:"POST",headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},body:"{}"})
+  .then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a))return;BKD=a.filter(x=>x&&typeof x.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.d));if(BKD.length)onSpDays()}).catch(()=>{});
 const longDate=v=>new Date(v+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 $("bk").addEventListener("submit",async e=>{
   e.preventDefault();const err=m=>{$("bErr").textContent=m};err("");
   const r={date:$("bDate").value,time:$("bTime").value,size,name:$("bName").value.trim(),phone:$("bPhone").value.trim(),email:$("bEmail").value.trim(),notes:$("bNotes").value.trim()};
   if(!r.date||r.date<$("bDate").min)return err("Please pick a date from today onwards.");
+  if(BKD.some(y=>y.d===r.date))return err("Sorry, online booking is full for that day. Please call us on 01282 816554, or pick another day.");
   if(!r.time)return err("We're closed then. Please pick another day.");
   if(!r.name)return err("Please add your name."),$("bName").focus();
   if(r.phone.replace(/\D/g,"").length<10)return err("Please add a phone number we can reach you on."),$("bPhone").focus();
@@ -163,7 +171,9 @@ $("bk").addEventListener("submit",async e=>{
       let res=await call(big()?"t57_web_enquiry":"t57_web_book2");
       if(!big()&&res.status===404)res=await call("t57_web_book");
       let ans=res.ok?await res.json():false;
-      if(ans&&typeof ans==="object"){ref=ans.r==="ok"?String(ans.ref||""):"";ans=ans.r==="ok"?true:ans.r==="full"?null:false}
+      if(ans&&typeof ans==="object"){if(ans.r==="full"&&ans.day){BKD.push({d:r.date});slots();$("bGo").disabled=false;setGo();
+          return err("Sorry, online booking is now full for that day. Please call us on 01282 816554, or pick another day.")}
+        ref=ans.r==="ok"?String(ans.ref||""):"";ans=ans.r==="ok"?true:ans.r==="full"?null:false}
       if(ans===null){$("bGo").disabled=false;setGo();
         return err(`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another time, or call us on 01282 816554.`)}
       if(ans!==true)throw new Error("refused");
