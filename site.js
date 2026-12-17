@@ -28,10 +28,10 @@ if($("tabs")){$("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="butt
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){FOOD_PICKED=true;showCourse(+b.dataset.i)}});
 showCourse(0)}
 
-// seasonal look: Christmas (snow, Santa, Buon Natale) 1 Dec to 3 Jan, Valentine's (falling hearts) 7 to 14 Feb, by the UK date.
+// seasonal look: Christmas (gold frame and candlelight glints, winter sprig, Buon Natale) 1 Dec to 3 Jan, Valentine's (falling hearts) 7 to 14 Feb, by the UK date.
 // The till's App manager can pick another: its choice (app.theme) arrives with the menu and replaces this.
 function setTheme(t){const r=document.documentElement;r.classList.toggle("xmas",t==="christmas");r.classList.toggle("vday",t==="valentine");if(!$("snow"))return;
-  $("snow").innerHTML=t==="christmas"?Array.from({length:32},(_,i)=>{const z=3+(i*7)%5;return `<i style="left:${(i*37)%100}%;width:${z}px;height:${z}px;animation-duration:${8+(i*911)%7}s;animation-delay:-${(i*530)%9}s"></i>`}).join("")
+  $("snow").innerHTML=t==="christmas"?Array.from({length:18},(_,i)=>{const z=2+(i*7)%3;return `<i style="left:${(i*37+11)%96+2}%;top:${(i*53+7)%88+4}%;width:${z}px;height:${z}px;animation-duration:${5+(i*911)%5}s;animation-delay:-${(i*530)%7}s"></i>`}).join("")
     :t==="valentine"?Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${11+(i*7)%9}px;animation-duration:${9+(i*911)%7}s;animation-delay:-${(i*530)%9}s">❤</i>`).join(""):""}
 {const md=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}).slice(5);
  setTheme(md>="12-01"||md<="01-03"?"christmas":md>="02-07"&&md<="02-14"?"valentine":"")}
