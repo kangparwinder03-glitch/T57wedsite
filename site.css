@@ -312,3 +312,23 @@ footer .fnav a{color:inherit}
 .pdfrow a{color:var(--ink-soft);text-underline-offset:3px}
 .pdfrow a:hover{color:var(--wine)}
 .pdfrow a::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 19h14v2H5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 19h14v2H5z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Christmas, the refined version: no Santa and no falling snow. A thin gold frame inside the green hero,
+   a few slow candlelight glints, the olive branches turned evergreen with red berries, "Buon Natale" in gold
+   between two fine rules, and a gold line on the offer card (Santa stays on it, as the owner asked). */
+.xmas .hero{background:radial-gradient(ellipse 70% 60% at 50% 38%,#21402F 0%,#1A3327 55%,#142A1F 100%)}
+.xmas .hero::after{content:"";position:absolute;inset:14px;border:1px solid rgba(214,182,112,.38);border-radius:4px;pointer-events:none;
+  box-shadow:inset 0 0 0 4px rgba(26,51,39,1),inset 0 0 0 5px rgba(214,182,112,.18)}
+.xmas .hero{--leaf:#3F6A48;--leaf-dk:#2E5038;--fruit:#A3322A}
+.xmas .hero .branch{opacity:.55}
+.xmas .hero .tag.xmas-only{display:flex;align-items:center;justify-content:center;gap:16px;color:#D9BE85;font-size:clamp(28px,4.4vw,38px);font-weight:500;letter-spacing:.01em;margin-top:14px}
+.xmas .hero .tag.xmas-only::before,.xmas .hero .tag.xmas-only::after{content:"";width:clamp(36px,8vw,72px);height:1px;background:linear-gradient(90deg,transparent,#D9BE85)}
+.xmas .hero .tag.xmas-only::after{background:linear-gradient(90deg,#D9BE85,transparent)}
+.hero .tag2{font-family:var(--f-caps);font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(217,190,133,.8);margin:2px 0 8px}
+.xmas .hero .rule{background:linear-gradient(90deg,transparent,rgba(217,190,133,.55),transparent)}
+.xmas .hero .open{border-color:rgba(217,190,133,.45)}
+.xmas .snow i{top:auto;border-radius:50%;background:#F1DCA6;box-shadow:0 0 6px 1px rgba(241,220,166,.55);opacity:0;animation:glint ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.75;transform:scale(1)}}
+.xmas .ocard::before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,201,135,.55);border-radius:15px;pointer-events:none}
+.xmas .ocard .caps{color:#F0D9A4;opacity:1}
+@media (max-width:480px){.xmas .hero::after{inset:9px}}
