@@ -325,12 +325,16 @@ body{font-size:16px;line-height:1.5}
 .pgrp .acts2{gap:4px 14px}
 .pgrp .empty{font-size:14px}
 .grand{display:flex;justify-content:space-between;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.bktabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);max-width:460px;margin:18px auto 0}
+.bktabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px 8px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;color:inherit}
+.bktabs a[aria-current]{background:var(--wine);color:var(--on-wine);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bktabs small{display:block;font-weight:400;font-size:12px;opacity:.8}
 </style>
 </head>
 <body>
 <div class="bar"><div class="wrap">
   <a class="mark" href="./">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
-  <nav aria-label="Pages"><a href="menu.html">Menu</a><a href="book.html">Book</a><a href="takeaway.html">Takeaway</a><a href="preorder.html" aria-current="page">Pre-order</a><a href="find-us.html">Find us</a></nav>
+  <nav aria-label="Pages"><a href="menu.html">Menu</a><a href="book.html" aria-current="page">Book</a><a href="takeaway.html">Takeaway</a><a href="find-us.html">Find us</a></nav>
 </div></div>
 
 <main id="main">
@@ -338,6 +342,7 @@ body{font-size:16px;line-height:1.5}
   <img src="logo-light.svg" alt="Trattoria 57, Italian Kitchen and Bar" width="300" height="220">
   <h1>Pre-order food for your table</h1>
   <p class="where">Choose now, and it's ready to go when you arrive. You pay at the table as usual.</p>
+  <nav class="bktabs" aria-label="Bookings"><a href="book.html">Book a table</a><a href="preorder.html" aria-current="page">Pre-order food<small>for a table you've booked</small></a></nav>
 </section>
 <div class="pcard" id="pcard" aria-live="polite"><p class="small">Loading…</p></div>
 
