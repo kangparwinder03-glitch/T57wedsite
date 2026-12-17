@@ -315,7 +315,7 @@ footer .fnav a{color:inherit}
 
 /* Christmas, the refined version: no Santa and no falling snow. A thin gold frame inside the green hero,
    a few slow candlelight glints, the olive branches turned evergreen with red berries, "Buon Natale" in gold
-   between two fine rules, and a gold line on the offer card with a small gold winter sprig. */
+   between two fine rules, and a gold line on the offer card (Santa stays on it, as the owner asked). */
 .xmas .hero{background:radial-gradient(ellipse 70% 60% at 50% 38%,#21402F 0%,#1A3327 55%,#142A1F 100%)}
 .xmas .hero::after{content:"";position:absolute;inset:14px;border:1px solid rgba(214,182,112,.38);border-radius:4px;pointer-events:none;
   box-shadow:inset 0 0 0 4px rgba(26,51,39,1),inset 0 0 0 5px rgba(214,182,112,.18)}
@@ -331,5 +331,4 @@ footer .fnav a{color:inherit}
 @keyframes glint{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.75;transform:scale(1)}}
 .xmas .ocard::before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,201,135,.55);border-radius:15px;pointer-events:none}
 .xmas .ocard .caps{color:#F0D9A4;opacity:1}
-.ocard .sprig{position:absolute;right:20px;top:18px;width:64px;height:auto;pointer-events:none;opacity:.95}
-@media (max-width:480px){.ocard .sprig{width:52px;right:16px;top:16px}.xmas .hero::after{inset:9px}}
+@media (max-width:480px){.xmas .hero::after{inset:9px}}
