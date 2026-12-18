@@ -215,7 +215,7 @@ body{font-size:16px;line-height:1.5}
 .al{max-width:820px;margin:14px auto 0;padding:0 16px;font-size:13px;color:var(--ink-soft);text-align:center}
 .al p{margin:0}
 .layout{padding-top:10px}
-.picker{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:6;background:var(--paper);display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.picker{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barH,50px) - 1px);z-index:6;background:var(--paper);display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .picker #jumpBtn{display:flex;align-items:center;gap:10px;border:0;background:var(--green);color:var(--green-ink);border-radius:14px;padding:12px 16px;font-weight:600;font-size:16px;flex:1 1 60%;min-width:0;cursor:pointer;text-align:left}
 .picker #jumpBtn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .picker #jumpBtn small{margin-left:auto;opacity:.75;font-size:13px;font-weight:500;white-space:nowrap}
@@ -357,6 +357,8 @@ const exOut=k=>M.addons[k]&&M.addons[k].out;
 // Notes from the printed takeaway menu (1 Dec)
 const CAT_NOTE={"Garlic Pizzas":"All garlic pizzas are 12 inch.","Pizza":"All pizzas are 12 inch. Gluten free base +£2.00, under the pizza's options.","Pasta":"Any pasta can also be had as a smaller starter for £8.90 (under Starters).","Fish":"Ask about our fish of the week.","Children":"Any small children's meal plus ice cream, £8.90.","Sides":"Sides aren't included in the collection discount.","Sauces & Extras":"Sauces aren't included in the collection discount."};
 const DISH_NOTE={"Spaghetti Amatriciana":"Ask in the order note if you'd like chilli seasoning.","Fracosta di Bue":"Served with tomato, mushroom and onion rings.","Filetto di Bue Extra Mature":"Served with tomato, mushroom and onion rings."};
+const dishLines=(en,d)=>{en=String(en||"");d=String(d||"");const w=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim(),a=w(en),b=w(d);if(!a||!b)return[en,d];const A=new Set(a.split(" ").concat(["and","with","in","a","the"]));if(b.split(" ").every(x=>A.has(x)))return[en,""];if(b.startsWith(a+" "))return["",d];return[en,d]};   // no line that only repeats the English name: drop the description when it adds nothing, or the English line when the description starts with it
+const fitBar=()=>{const b=document.querySelector(".bar");if(b)document.documentElement.style.setProperty("--barH",b.offsetHeight+"px")};fitBar();addEventListener("resize",fitBar);addEventListener("load",fitBar);   // the Jump to bar sits right under the top bar, so nothing peeks through the gap
 const isVeg=n=>/^(Pizza Vegetariana|Lasagna Vegetariana)( \(Starter\))?$/.test(n);
 function renderMenu(){
   const sec=[];
@@ -369,7 +371,7 @@ function renderMenu(){
 const inBasket=f=>basket.filter(f).reduce((a,b)=>a+b.q,0);
 function dishHtml(x){
   const inB=inBasket(b=>b.n===x.n),can=M.open&&!x.out,key="d:"+x.n;
-  return `<div class="dish${inB?" in":""}" data-key="${esc(key)}"><div><div class="it">${esc(x.n)}${isVeg(x.n)?'<span class="veg" title="Vegetarian">V</span>':""}</div>${x.en?`<div class="en">${esc(x.en)}</div>`:""}${x.d||DISH_NOTE[x.n]?`<div class="d">${esc([x.d,DISH_NOTE[x.n]].filter(Boolean).join(". "))}</div>`:""}</div>
+  return `<div class="dish${inB?" in":""}" data-key="${esc(key)}"><div><div class="it">${esc(x.n)}${isVeg(x.n)?'<span class="veg" title="Vegetarian">V</span>':""}</div>${(([en,d])=>(en?`<div class="en">${esc(en)}</div>`:"")+(d||DISH_NOTE[x.n]?`<div class="d">${esc([d,DISH_NOTE[x.n]].filter(Boolean).join(". "))}</div>`:""))(dishLines(x.en,x.d))}</div>
     <div class="side"><span class="p">${money(x.p)}</span>${x.out?`<span class="small">Sold out</span>`:`<button class="add plus${opt&&opt.key===key?" on":""}" data-open="${esc(key)}" aria-label="${opt&&opt.key===key?"Close":"Add "+esc(x.n)}"${can?"":" disabled"}>${opt&&opt.key===key?"×":"+"}</button>`}${inB?`<span class="has">${inB} in order</span>`:""}</div>
     ${opt&&opt.key===key?optHtml():""}</div>`;
 }
