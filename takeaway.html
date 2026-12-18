@@ -355,7 +355,7 @@ const needsOpt=x=>!!((x.ch&&x.ch.length)||x.xl||(x.ex&&x.ex.length)||(x.op&&x.op
 const chipsOf=x=>x?{op:x.op||[],ck:x.ck?(M.done||[]):[],al:x.al?(M.alg||[]):[]}:{op:[],ck:[],al:[]};
 const exOut=k=>M.addons[k]&&M.addons[k].out;
 // Notes from the printed takeaway menu (1 Dec)
-const CAT_NOTE={"Garlic Pizzas":"All garlic pizzas are 12 inch.","Pizza":"All pizzas are 12 inch. Gluten free base +£2.00, under the pizza's options.","Pasta":"Any pasta can also be had as a smaller starter for £8.90 (under Starters).","Fish":"Ask about our fish of the week.","Children":"Any small children's meal plus ice cream, £8.90.","Sides":"Sides aren't included in the collection discount.","Sauces & Extras":"Sauces aren't included in the collection discount."};
+const CAT_NOTE={"Garlic Pizzas":"All garlic pizzas are 12-inch.","Pizza":"All pizzas are 12-inch. Gluten-free base +£2.00, under the pizza's options.","Pasta":"Any pasta can also be had as a smaller starter for £8.90 (under Starters).","Fish":"Ask about our fish of the week.","Children":"Any small children's meal plus ice cream, £8.90.","Sides":"Sides aren't included in the collection discount.","Sauces & Extras":"Sauces aren't included in the collection discount."};
 const DISH_NOTE={"Spaghetti Amatriciana":"Ask in the order note if you'd like chilli seasoning.","Fracosta di Bue":"Served with tomato, mushroom and onion rings.","Filetto di Bue Extra Mature":"Served with tomato, mushroom and onion rings."};
 const isVeg=n=>/^(Pizza Vegetariana|Lasagna Vegetariana)( \(Starter\))?$/.test(n);
 function renderMenu(){

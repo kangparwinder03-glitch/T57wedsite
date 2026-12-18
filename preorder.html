@@ -521,7 +521,7 @@ const needsOpt=x=>!!((x.ch&&x.ch.length)||x.xl||(x.ex&&x.ex.length)||(x.op&&x.op
 const chipsOf=x=>x?{op:x.op||[],ck:x.ck?(M.done||[]):[],al:x.al?(M.alg||[]):[]}:{op:[],ck:[],al:[]};
 const exOut=k=>M.addons[k]&&M.addons[k].out;
 const soldOut=x=>!!(x&&x.out&&bk&&bk.date===todayUK());   // sold out today doesn't matter for another day
-const CAT_NOTE={"Garlic Pizzas":"All garlic pizzas are 12 inch.","Pizza":"All pizzas are 12 inch. Gluten free base +£2.00, under the pizza's options.","Pasta":"Any pasta can also be had as a smaller starter (under Starters)."};
+const CAT_NOTE={"Garlic Pizzas":"All garlic pizzas are 12-inch.","Pizza":"All pizzas are 12-inch. Gluten-free base +£2.00, under the pizza's options.","Pasta":"Any pasta can also be had as a smaller starter (under Starters)."};
 const isVeg=n=>/^(Pizza Vegetariana|Lasagna Vegetariana)( \(Starter\))?$/.test(n);
 const addFor=()=>guests.includes(who)?"Add for "+who:guests.length?"Add for the table":"Add to pre-order";
 function renderMenu(){
