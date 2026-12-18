@@ -513,7 +513,7 @@ function renderBasket(){
   const payPick=me.pay==="cash"&&cash?"cash":card&&!overCap?"card":cash?"cash":"card";
   v.innerHTML=`<div class="lines">${lines}</div>${sum}
     <div class="f"><label for="dName">Your name</label><input id="dName" autocomplete="name" maxlength="40" value="${esc(me.name||"")}"></div>
-    <div class="f"><label for="dPhone">Mobile number</label><input id="dPhone" type="tel" autocomplete="tel" maxlength="30" value="${esc(me.phone||"")}"></div>
+    <div class="f"><label for="dPhone">Phone number <span style="font-weight:400">(so we can call you about your order)</span></label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="07700 900123" value="${esc(me.phone||"")}"></div>
     <div class="f"><label for="dTime">Collection time today</label><select id="dTime">${M.slots.map(s=>`<option value="${s.t}"${s.full?" disabled":""}${s.t===pick?" selected":""}>${s.t}${s.full?" (full)":""}</option>`).join("")}</select></div>
     <div class="f"><label for="dNote">Note for the whole order <span style="font-weight:400">(optional: allergies, requests)</span></label><textarea id="dNote" maxlength="160">${esc(me.note||"")}</textarea></div>
     <div class="hp" aria-hidden="true"><label>Website<input id="dWeb" tabindex="-1" autocomplete="off"></label></div>
@@ -543,10 +543,20 @@ $("bView").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cod
 function keepMe(){const g=id=>($(id)||{}).value;if(!$("dName"))return;const r=document.querySelector('input[name="pay"]:checked');
   me={name:(g("dName")||"").trim(),phone:(g("dPhone")||"").trim(),pat:g("dTime")||"",note:(g("dNote")||"").trim(),pay:r?r.value:me.pay};store.set("me",{name:me.name,phone:me.phone,pay:me.pay})}
 
+// A UK phone number (mobile or landline, +44 or 0…), tidied to "07700 900123" / "01282 816554"; "" if it isn't one.
+// The order service checks it the same way.
+function ukPhone(p){let d=String(p||"").replace(/[^\d+]/g,"");
+  if(d.startsWith("+44"))d="0"+d.slice(3);else if(d.startsWith("0044"))d="0"+d.slice(4);else if(/^44\d{9,10}$/.test(d))d="0"+d.slice(2);
+  d=d.replace(/\D/g,"").replace(/^00/,"0");
+  if(!/^(07\d{9}|0[123]\d{8,9})$/.test(d))return "";
+  return /^0[23]/.test(d)&&d.length===11?d.slice(0,3)+" "+d.slice(3,7)+" "+d.slice(7):d.slice(0,5)+" "+d.slice(5)}
+function focusPhone(){const x=$("dPhone");if(x){x.focus();x.setAttribute("aria-invalid","true")}}
 async function placeOrder(){
   if(busy)return;keepMe();errMsg="";
   if(me.name.length<2){errMsg="Please add your name.";renderBasket();return}
-  if(me.phone.replace(/\D/g,"").length<10){errMsg="Please add your mobile number.";renderBasket();return}
+  if(!me.phone){errMsg="Please add your phone number, so we can call you if we need to.";renderBasket();focusPhone();return}
+  const ph=ukPhone(me.phone);if(!ph){errMsg="Please check your phone number. It needs to be a UK number, like 07700 900123.";renderBasket();focusPhone();return}
+  me.phone=ph;store.set("me",{name:me.name,phone:me.phone,pay:me.pay});
   if(!me.pat){errMsg="Please pick a collection time.";renderBasket();return}
   if(!me.pay){errMsg="Please choose how to pay.";renderBasket();return}
   if(M.bot&&!bot){errMsg="Please tick the box to show you're not a robot.";renderBasket();return}
