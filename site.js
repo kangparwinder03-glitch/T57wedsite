@@ -58,7 +58,7 @@ function liveOffers(m){
   const L=Array.isArray(m.offers)?m.offers.filter(o=>o&&o.n):[],el=$("offers");if(!el)return;
   const B=m.app&&m.app.banner&&m.app.banner.on?m.app.banner:null;   // the App manager's banner (news, events, an offer)
   const until=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-  el.innerHTML=(B?`<div class="ofr"><div class="top"><b>${esc(B.title||"")}</b></div>${B.text?`<div class="d">${esc(B.text)}</div>`:""}${B.until?`<div class="w">Until ${esc(until(B.until))}</div>`:""}</div>`:"")+L.map(o=>`<div class="ofr"><div class="top"><b>${esc(o.n)}</b>${+o.p>0?`<span class="p">${money(+o.p)}</span>`:""}</div>${o.d?`<div class="d">${esc(o.d)}</div>`:""}<div class="w">${esc(o.when||"Every day")} · in the restaurant</div></div>`).join("");
+  el.innerHTML=(B?`<div class="ofr"><div class="top"><b>${esc(B.title||"")}</b></div>${B.text?`<div class="d">${esc(B.text)}</div>`:""}${B.until?`<div class="w">Until ${esc(until(B.until))}</div>`:""}</div>`:"")+L.map(o=>`<div class="ofr"><div class="top"><b>${esc(o.n)}</b>${+o.p>0?`<span class="p">${money(+o.p)}</span>`:""}</div>${o.d?`<div class="d">${esc(o.d)}</div>`:""}<div class="w">${esc(o.when||"Every day")} · Dine in</div></div>`).join("");
   el.hidden=!L.length&&!B;
 }
 // The till's Website manager (⭐ Manager → Website manager): the notice bar and the words on this page.
