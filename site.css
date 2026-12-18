@@ -344,3 +344,20 @@ footer .fnav a{color:inherit}
 .tiles3 .pic::after{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,98,.55);border-radius:10px;pointer-events:none}
 .tiles3 .pic svg.ill{position:relative;left:auto;top:auto;opacity:1;width:56%;max-width:230px;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
 @media (max-width:640px){.tiles3 .pic svg.ill{width:42%}}
+
+/* phones: the takeaway offer is the first thing you see. The hero is tighter (smaller logo, less space,
+   the address line and "e Felice Anno Nuovo" left out) and the offer card sits right under it. */
+@media (max-width:640px){
+  .hero .wrap{padding-block:18px 58px;gap:2px}
+  .hero .logo{width:min(64vw,250px)}
+  .hero .where,.hero .tag2{display:none}
+  .hero .tag{margin-top:4px}
+  .xmas .hero .tag.xmas-only{font-size:26px;margin-top:6px;gap:12px}
+  .hero .open{margin-top:8px;padding:4px 14px;font-size:14px}
+  .hero .branch{width:96px}
+  .ocard{margin-top:-40px;padding:20px 22px 18px}
+  .ocard .big{font-size:48px}
+  .ocard .sm{font-size:21px}
+  .ocard .ob{margin-top:12px}
+  .ocard .santa{width:78px;top:-70px;right:6px}
+}
