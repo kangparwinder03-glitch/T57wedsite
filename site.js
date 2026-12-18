@@ -18,11 +18,12 @@ $("yr").textContent=new Date().getFullYear();if($("maxTxt"))$("maxTxt").textCont
 {const P={"#menu":"menu.html","#book":"book.html","#find":"find-us.html","#about":"about.html"}[location.hash];if(P&&!$(location.hash.slice(1)))location.replace(P)}
 
 // menu (the copy below is shown first; the live menu from the till replaces it as soon as it arrives)
+const dishLines=(en,d)=>{en=String(en||"");d=String(d||"");const w=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim(),a=w(en),b=w(d);if(!a||!b)return[en,d];const A=new Set(a.split(" ").concat(["and","with","in","a","the"]));if(b.split(" ").every(x=>A.has(x)))return[en,""];if(b.startsWith(a+" "))return["",d];return[en,d]};   // no line that only repeats the English name: drop the description when it adds nothing, or the English line when the description starts with it
 let FOOD_NOW=0,FOOD_PICKED=false;
 function showCourse(i){FOOD_NOW=i;
   [...$("tabs").children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
   $("course").innerHTML=FOOD[i][1].map(([sec,items])=>(FOOD[i][1].length>1?`<h3>${esc(sec)}</h3>`:"")+
-    items.map(([it,en,d,p])=>{const v=/\(v\)/i.test(it+" "+d);it=it.replace(/\s*\(v\)/ig,"");d=d.replace(/\s*\(v\)/ig,"");return `<div class="dish"><div class="top"><span class="it">${esc(it)}${v?'<span class="veg" title="Vegetarian" aria-label="vegetarian">V</span>':""}</span><span class="p">${money(p)}</span></div>${en?`<div class="en">${esc(en)}</div>`:""}${d&&d.toLowerCase()!==en.toLowerCase()?`<div class="d">${esc(d)}</div>`:""}</div>`}).join("")).join("");
+    items.map(([it,en,d,p])=>{const v=/\(v\)/i.test(it+" "+d);it=it.replace(/\s*\(v\)/ig,"");d=d.replace(/\s*\(v\)/ig,"");[en,d]=dishLines(en,d);return `<div class="dish"><div class="top"><span class="it">${esc(it)}${v?'<span class="veg" title="Vegetarian" aria-label="vegetarian">V</span>':""}</span><span class="p">${money(p)}</span></div>${en?`<div class="en">${esc(en)}</div>`:""}${d?`<div class="d">${esc(d)}</div>`:""}</div>`}).join("")).join("");
 }
 if($("tabs")){$("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${i}">${esc(c[0])}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){FOOD_PICKED=true;showCourse(+b.dataset.i)}});
