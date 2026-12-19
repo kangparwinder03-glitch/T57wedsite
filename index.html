@@ -21,13 +21,17 @@
 <meta name="description" content="Family-run Italian restaurant and bar in Barnoldswick: pizza, fresh pasta, steaks, seafood and Peroni on draught. Book a table or order takeaway online.">
 <link rel="canonical" href="https://trattoria57.co.uk/">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- ai:place -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Restaurant",
  "@id": "https://trattoria57.co.uk/#restaurant",
  "name": "Trattoria 57",
- "alternateName": "Trattoria 57 Italian Kitchen & Bar",
+ "alternateName": [
+  "Trattoria 57 Italian Kitchen & Bar",
+  "Trattoria 57 Barnoldswick"
+ ],
  "description": "Family-run Italian restaurant and bar in Barnoldswick, Lancashire, serving pizza, fresh pasta, risotto, steaks and seafood, with Peroni on draught, Italian wine and takeaway to collect.",
  "url": "https://trattoria57.co.uk/",
  "image": "https://trattoria57.co.uk/og-image.png",
@@ -58,6 +62,21 @@
  "priceRange": "££",
  "hasMenu": "https://trattoria57.co.uk/menu.html",
  "acceptsReservations": "https://trattoria57.co.uk/book.html",
+ "potentialAction": [
+  {
+   "@type": "ReserveAction",
+   "target": "https://trattoria57.co.uk/book.html",
+   "result": {
+    "@type": "FoodEstablishmentReservation",
+    "name": "Book a table"
+   }
+  },
+  {
+   "@type": "OrderAction",
+   "target": "https://trattoria57.co.uk/takeaway.html",
+   "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp"
+  }
+ ],
  "openingHoursSpecification": [
   {
    "@type": "OpeningHoursSpecification",
@@ -83,13 +102,23 @@
   "https://www.instagram.com/trattoria_57/",
   "https://www.tripadvisor.co.uk/Restaurant_Review-g668053-d2211833-Reviews-Trattoria_57-Barnoldswick_Lancashire_England.html",
   "https://maps.app.goo.gl/sYsLiAabsE6TCct89"
+ ],
+ "specialOpeningHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2026-12-23",
+   "validThrough": "2026-12-23",
+   "opens": "16:30",
+   "closes": "21:00"
+  }
  ]
 }
 </script>
+<!-- /ai:place -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 </head>
 <body>
 <div id="notice" hidden></div>
