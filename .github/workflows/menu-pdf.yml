@@ -1,5 +1,6 @@
 # Keeps menu.pdf (the "Download this menu as a PDF" link on the Menu page) up to date with the till.
 # Every hour it reads the live menu; a new PDF is saved only when dishes, specials or prices have changed.
+# It also rewrites llms.txt, menu.md and the structured data in the pages (tools/ai-pages.mjs), so AI assistants see today's menu and hours.
 name: Menu PDF
 on:
   schedule:
@@ -25,11 +26,13 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund jspdf@2.5.1
           node tools/menu-pdf.mjs
+      - name: Write the menu and opening hours as plain text for AI assistants and search engines
+        run: node tools/ai-pages.mjs
       - name: Save it if the menu changed
         run: |
-          if git diff --quiet -- menu.pdf menu-pdf.json; then echo "No change"; exit 0; fi
+          if git add -N menu.md llms.txt; git diff --quiet -- menu.pdf menu-pdf.json menu.md llms.txt index.html menu.html book.html find-us.html about.html takeaway.html; then echo "No change"; exit 0; fi
           git config user.name "Trattoria 57 menu"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add menu.pdf menu-pdf.json
-          git commit -m "Menu PDF: update from the till"
+          git add menu.pdf menu-pdf.json menu.md llms.txt index.html menu.html book.html find-us.html about.html takeaway.html
+          git commit -m "Menu PDF and AI pages: update from the till"
           git push
