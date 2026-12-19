@@ -191,8 +191,8 @@ $("bk").addEventListener("submit",async e=>{
       <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
       <p class="small">It isn't a booking yet. We'll call you to confirm, usually within a day. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
-      <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
-      <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
+      <p><b>Your booking has been confirmed</b>: <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>. See you then!</p>
+      <p class="small">${r.email?"We've emailed you the details. ":""}If your plans change, please call us on 01282 816554. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
       ${ref?`<div class="preApp"><p class="small" style="margin:14px 0 2px">Your booking reference</p><div class="preRef">${esc(ref)}</div>
       <p><b>Pre-order your food</b> and it'll be ready to go when you arrive. You pay at the table as usual. You can do it now, or any time up to an hour before with this reference.</p>
       <p><a class="btn" href="preorder.html?ref=${encodeURIComponent(ref)}">Pre-order food</a></p></div>`:""}</div>`;   // pre-ordering on the website: preorder.html
