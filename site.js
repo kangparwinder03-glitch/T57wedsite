@@ -7,8 +7,9 @@ const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:0
 let SP=[],onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
 const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
-// Shown before a large party sends an enquiry. Put the restaurant's deposit terms here when they're decided.
-const DEPOSIT_POLICY="";
+// Large parties (Dec 2026): a deposit a head, paid by card from the link in the "Your table is confirmed" email (keep the
+// same as the till's ⭐ Manager → Settings "Online deposit"). 0 = don't mention a deposit.
+const DEPOSIT_PP=10;
 const BOOKING={"url": "https://uzrkewizkqdnqpovwune.supabase.co", "key": "sb_publishable_Hix2EgA_xpjxMYFvmarVIQ_Hj0qx3YM"};   // null in the preview
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -119,14 +120,15 @@ let size=2;
 $("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="${i+1===size}">${i+1}</button>`).join("")
   +`<button type="button" data-n="big" aria-pressed="false" style="width:auto;padding:0 12px">${MAX_PARTY+1}+</button>`;
 $("bBig").innerHTML=Array.from({length:MAX_ENQUIRY-MAX_PARTY},(_,i)=>`<option>${i+MAX_PARTY+1}</option>`).join("");
-$("bigNote").textContent="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet: we'll call you to confirm the table"
-  +(DEPOSIT_POLICY?". Deposit: "+DEPOSIT_POLICY:" and talk you through any deposit before anything is agreed.");
+const bigNote=()=>{const n=+$("bBig").value||MAX_PARTY+1;$("bigNote").innerHTML="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet: we'll call you to confirm the table."
+  +(DEPOSIT_PP?` <b>A deposit of £${DEPOSIT_PP} per person is required</b> (£${DEPOSIT_PP*n} for ${n} guests). Once we confirm, we email you a link to pay it by card. It's taken off your bill at the end of your meal, and refundable if you cancel at least 72 hours before.`:"")};
+bigNote();
 const big=()=>size>MAX_PARTY;
 const setGo=()=>{$("bGo").textContent=big()?"Send enquiry":"Send booking"};
 $("bSize").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   size=b.dataset.n==="big"?+$("bBig").value:+b.dataset.n;$("bigBox").hidden=b.dataset.n!=="big";
   [...$("bSize").children].forEach(x=>x.setAttribute("aria-pressed",x===b));setGo();if(typeof slots==="function"&&BKD.length)slots()});
-$("bBig").addEventListener("change",()=>{size=+$("bBig").value;setGo();if(BKD.length)slots()});
+$("bBig").addEventListener("change",()=>{size=+$("bBig").value;bigNote();setGo();if(BKD.length)slots()});
 // 📅 days the till has switched online booking off for, or whose online bookings are used up (⭐ Manager → Website manager):
 // [{d:"2026-12-24",full:true}] (every party size) or [{d:"2026-12-24",sizes:[1,2,3,4]}] (only those sizes, e.g. the 2- and
 // 4-seaters are gone but 6-seaters are left). They show as "please call us". The booking itself is checked again when it's sent.
@@ -189,7 +191,7 @@ $("bk").addEventListener("submit",async e=>{
     }
     if(big()){$("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
-      <p class="small">It isn't a booking yet. We'll call you to confirm, usually within a day. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
+      <p class="small">It isn't a booking yet. We'll call you to confirm, usually within a day.${DEPOSIT_PP?` When we confirm, we'll email you a link to pay the £${DEPOSIT_PP*r.size} deposit (£${DEPOSIT_PP} per person).`:""} ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
       <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
