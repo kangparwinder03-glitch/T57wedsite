@@ -129,7 +129,7 @@ table.hrs{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
 table.hrs td{padding:5px 0;border-bottom:1px dotted var(--rule)}
 table.hrs td:last-child{text-align:right}
 table.hrs tr.today td{font-weight:600;color:var(--wine)}
-/* Brand icons (Google Maps pin, Instagram glyph, Tripadvisor owl) drawn unaltered in one solid ink colour, as the brands allow, in round cream buttons with a small caption. */
+/* Brand icons (Google Maps pin, Instagram glyph, Tripadvisor owl, Facebook f) drawn unaltered in one solid ink colour, as the brands allow, in round cream buttons with a small caption. */
 .links{display:flex;flex-wrap:wrap;gap:14px 22px}
 .links a[hidden]{display:none}
 .pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(20,28,22,.62);animation:popIn .25s ease-out}
@@ -151,6 +151,9 @@ table.hrs tr.today td{font-weight:600;color:var(--wine)}
 .links a:hover .ic,.links a:focus-visible .ic{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine) inset,0 2px 8px rgba(70,50,20,.15);transform:translateY(-1px)}
 .links a:hover .cap,.links a:focus-visible .cap{color:var(--wine)}
 .links a:focus-visible{outline:none}
+/* Phones: the four captioned buttons (Maps, Instagram, Tripadvisor, Facebook) share one row instead of Facebook dropping to its own line */
+@media (max-width:520px){.links:not(.fl){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px}.links:not(.fl) a{min-width:0;text-align:center;line-height:1.25;font-size:11px;letter-spacing:0}}
+@media (max-width:360px){.links:not(.fl) a{font-size:10px}}
 footer{background:var(--olive-deep);color:var(--on-olive-soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 footer b{font-family:var(--f-caps);letter-spacing:.2em;color:var(--on-olive);font-weight:600}
