@@ -18,7 +18,7 @@ m.cats.forEach(([cat, list]) => { if (!Array.isArray(list)) return;
   const l = list.filter((d) => d && d.n && +d.p > 0 && !/\(Starter\)$/i.test(d.n)).map((d) => [String(d.n), String(d.en || ""), String(d.d || ""), +d.p]);
   if (!l.length) return; const c = COURSE[cat] || cat; let x = out.find((o) => o[0] === c); if (!x) out.push((x = [c, []])); x[1].push([cat, l]); });
 const rank = (c) => { const i = ORDER.indexOf(c); return i < 0 ? ORDER.length : i; }; out.sort((a, b) => rank(a[0]) - rank(b[0]));
-const note = (m.web && m.web.menuNote) || "Gluten-free pizza bases are available. Prices include VAT.";
+const note = (m.web && m.web.menuNote) || "Gluten-free pizza bases are available.";
 const hash = createHash("sha256").update(JSON.stringify([out, note, "logo2"])).digest("hex").slice(0, 12);
 const info = existsSync("menu-pdf.json") ? JSON.parse(readFileSync("menu-pdf.json", "utf8")) : {};
 if (info.hash === hash && existsSync("menu.pdf") && !process.env.FORCE) { console.log("Menu unchanged (" + hash + ")"); process.exit(0); }
@@ -33,7 +33,7 @@ function menuPdf(FOOD,NOTE){const d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=1
     page();
     const LW=62,LH=LW*758/1035;d.addImage(logo,"PNG",(W-LW)/2,y-4,LW,LH,"logo","FAST");y+=LH-4;
     d.setFont("times","italic");d.setFontSize(12);d.setTextColor(...wine);d.text("Barnoldswick",W/2,y+5,{align:"center"});
-    d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);d.text(clean("Menu and prices as of "+today+". Prices include VAT. Please tell us about any allergies."),W/2,y+11,{align:"center"});
+    d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...soft);d.text(clean("Menu and prices as of "+today+". Please tell us about any allergies."),W/2,y+11,{align:"center"});
     d.setDrawColor(...rule);d.line(M,y+15,R,y+15);y+=22;
     FOOD.forEach(([course,secs])=>{need(22);d.setFont("times","bold");d.setFontSize(18);d.setTextColor(...wine);d.text(clean(course).toUpperCase(),M,y);y+=3;d.setDrawColor(...wine);d.line(M,y,M+30,y);y+=6;
       secs.forEach(([sec,items])=>{if(secs.length>1){need(14);d.setFont("times","italic");d.setFontSize(13);d.setTextColor(...ink);d.text(clean(sec),M,y);y+=6}
