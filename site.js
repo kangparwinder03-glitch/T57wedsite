@@ -4,7 +4,10 @@ const FOOD=[["Starters",[["Starters",[["Antipasto Misto","Mixed Antipasti","Mixe
 const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:00"], ["16:00", "21:30"], ["16:00", "21:30"]];
 // 📅 Special open & closed days, set on the till (⭐ Manager → Website manager): [{d:"2026-12-24",open:true,from:"12:00",to:"20:00",why:"Christmas Eve"}].
 // They arrive with the menu and win over HOURS for their date (hours table, "Open today", booking times).
-let SP=[],onSpDays=()=>{};
+// Festive closing days, used unless the till has its own entry for that date.
+const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"}];
+const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
+let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
 const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
 // Shown before a large party sends an enquiry. Put the restaurant's deposit terms here when they're decided.
@@ -68,7 +71,7 @@ function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(type
   txt("wTag",w.tagline);txt("wIntro",w.intro);txt("wOffLine",w.offerLine);txt("wOffFine",w.offerFine);txt("wMenuNote",w.menuNote);
   txt("wAboutT",w.aboutTitle);
   if(typeof w.about==="string"&&w.about.trim()&&$("wAbout")){const el=$("wAbout");el.textContent="";w.about.trim().split(/\n\s*\n|\n/).forEach(t=>{if(!t.trim())return;const p=document.createElement("p");p.textContent=t.trim();el.append(p)})}note("wHoursNote",w.hoursNote);
-  if(Array.isArray(w.days)){SP=w.days.filter(x=>x&&typeof x.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&(!x.open||/^\d\d:\d\d$/.test(x.from)&&/^\d\d:\d\d$/.test(x.to)));try{drawHours()}catch(e){}try{onSpDays()}catch(e){}}note("wBookNote",w.bookNote);
+  if(Array.isArray(w.days)){SP=withFest(w.days.filter(x=>x&&typeof x.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&(!x.open||/^\d\d:\d\d$/.test(x.from)&&/^\d\d:\d\d$/.test(x.to))));try{drawHours()}catch(e){}try{onSpDays()}catch(e){}}note("wBookNote",w.bookNote);
   if(Array.isArray(w.tiles)&&$("wTiles"))[...$("wTiles").children].forEach((li,i)=>{const t=w.tiles[i]||{};
     if(typeof t.t==="string"&&t.t.trim())li.querySelector("h3").textContent=t.t.trim();if(typeof t.p==="string"&&t.p.trim())li.querySelector("p").textContent=t.p.trim()});
   const L=w.links||{},ok=u=>typeof u==="string"&&/^https:\/\//i.test(u);
