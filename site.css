@@ -333,7 +333,7 @@ footer .fnav a{color:inherit}
 .xmas .snow i{top:auto;border-radius:50%;background:#F1DCA6;box-shadow:0 0 6px 1px rgba(241,220,166,.55);opacity:0;animation:glint ease-in-out infinite}
 @keyframes glint{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.75;transform:scale(1)}}
 .xmas .ocard::before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,201,135,.55);border-radius:15px;pointer-events:none}
-.xmas .ocard .caps{color:#F0D9A4;opacity:1}
+.xmas .ocard .caps{color:#FFF3D6;opacity:1}
 @media (max-width:480px){.xmas .hero::after{inset:9px}}
 
 /* Bookings: switch between booking a table and pre-ordering food */
@@ -341,7 +341,7 @@ footer .fnav a{color:inherit}
 .bktabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 8px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;color:var(--ink)}
 .bktabs a:hover{background:rgba(255,255,255,.5)}
 .bktabs a[aria-current]{background:#A8442C;color:#fff;box-shadow:0 2px 6px rgba(120,40,20,.25)}
-.bktabs small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.bktabs small{display:block;font-weight:400;font-size:12px}
 
 /* Home page boxes: gold-and-cream line drawings in a thin gold frame */
 .tiles3 .pic::after{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,98,.55);border-radius:10px;pointer-events:none}
@@ -364,3 +364,11 @@ footer .fnav a{color:inherit}
   .ocard .ob{margin-top:12px}
   .ocard .santa{width:78px;top:-70px;right:6px}
 }
+
+/* the Google map on Find us loads only when it's asked for (Google may set cookies) */
+.maptap{width:100%;aspect-ratio:4/3;border:1px solid var(--rule);border-radius:14px;background:var(--paper2);display:grid;align-content:center;justify-items:center;gap:12px;padding:20px;text-align:center}
+.maptap p{margin:0;font-size:15px}
+.mapbox .maptap .btn{justify-self:center}
+a.notice:hover{background:#8E3A23;color:#FFF8EC}
+.ocard .caps{color:#FFF3D6;opacity:1}
+.links a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
