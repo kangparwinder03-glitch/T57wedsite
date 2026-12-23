@@ -188,6 +188,7 @@ body::before{background:var(--head1)}
 .card h3{color:var(--wine)}
 footer{background:linear-gradient(180deg,var(--head2),var(--head1));color:var(--head-soft);border-top:2px solid var(--wine);box-shadow:0 -3px 0 -1px var(--paper),0 -5px 0 -1px var(--olive-deep)}
 footer b{color:var(--head-ink)}
+footer a{color:inherit}
 @media (max-width:900px){.mbar{background:linear-gradient(180deg,var(--head1),var(--head2));border-top:2px solid var(--wine);box-shadow:0 -6px 18px rgba(60,45,20,.15)}}
 .btn.ghost{background:var(--card)}
 .pills span{background:var(--card)}
@@ -207,7 +208,7 @@ body{font-size:16px;line-height:1.5}
 .status.shut i{background:#F0B45A;box-shadow:0 0 0 4px rgba(240,180,90,.22)}
 @media (max-width:640px){.status{border-radius:18px}}
 .offer{position:relative;margin:-66px auto 0;max-width:820px;background:var(--wine);color:#FFF4EA;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;box-shadow:0 14px 30px rgba(120,40,20,.25)}
-.offer .caps{font-size:12px;opacity:.85}
+.offer .caps{font-size:12px}
 .offer b{font:600 clamp(32px,5vw,40px)/1.05 var(--f-display)}
 .offer p{margin:0;font-size:14px;opacity:.92}
 .offer .how{grid-row:1/4;grid-column:2;display:grid;gap:6px;font-size:14px;margin:0;padding:0;list-style:none}
@@ -299,7 +300,7 @@ body{font-size:16px;line-height:1.5}
   <p id="offSub" hidden>Not sides or sauces. Taken off automatically.</p>
   <ul class="how"><li>✓ Pick a collection time</li><li>✓ Card, Apple Pay, Google Pay</li><li>✓ Or pay cash when you collect</li></ul>
 </div>
-<div class="al"><p><b>Food allergy?</b> Please tell us in the order note, or call <a href="tel:+441282816554">01282 816554</a> before you order. Halal options available. Gluten free options available, including gluten free pizza bases (+£2.00). <span style="white-space:nowrap"><span class="veg" aria-hidden="true" style="margin-left:0">V</span> vegetarian.</span></p></div>
+<div class="al"><p><b>Food allergy?</b> Call <a href="tel:+441282816554">01282 816554</a> <b>before you order</b> and we'll tell you which allergens are in each dish. Please put your allergy in the order note too, and ask again when you collect. Halal options available. Gluten free options available, including gluten free pizza bases (+£2.00). <span style="white-space:nowrap"><span class="veg" aria-hidden="true" style="margin-left:0">V</span> vegetarian.</span></p></div>
 
 <div class="wrap layout" id="layout">
   <div>
@@ -316,7 +317,7 @@ body{font-size:16px;line-height:1.5}
 <div class="mbar" id="mbar" hidden><button class="btn" id="mOpen"><span id="mCount">View order</span><span id="mTot"></span></button></div>
 </main>
 
-<footer><div class="wrap"><b>Trattoria 57</b><span>Italian Kitchen &amp; Bar · 55/57 Gisburn Road, Barnoldswick BB18 5HB · 01282 816554</span></div></footer>
+<footer><div class="wrap"><b>Trattoria 57</b><span>Italian Kitchen &amp; Bar · 55/57 Gisburn Road, Barnoldswick BB18 5HB · <a href="tel:+441282816554">01282 816554</a> · <a href="mailto:trattoria57@outlook.com">trattoria57@outlook.com</a></span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; refunds</a></span></div></footer>
 
 <script>
 (function(){
@@ -523,10 +524,14 @@ function renderBasket(){
     </div>
     <div id="botBox"></div>
     <p class="err" role="alert">${esc(errMsg)}</p>
-    <button class="btn wide" id="dGo"${busy?" disabled":""}>${busy?"Please wait…":"Place order · "+money(T.total)}</button>
+    <button class="btn wide" id="dGo"${busy?" disabled":""}>${busy?"Please wait…":payLabel(payPick,T.total)}</button>
+    <p class="small">Food is made fresh for you, so please check your order first. See our <a href="terms.html" target="_blank">terms &amp; refunds</a> and <a href="privacy.html" target="_blank">privacy</a> pages.</p>
     <button class="linkbtn" id="dBack">‹ Back to my order</button>`;
   if(M.bot)drawBot();
 }
+// the button says plainly that the order has to be paid for, and changes with the way to pay
+const payLabel=(pay,t)=>pay==="cash"?"Order and pay "+money(t)+" at collection":"Pay now · "+money(t);
+$("bView").addEventListener("change",e=>{if(e.target.name==="pay"&&$("dGo")&&!busy)$("dGo").textContent=payLabel(e.target.value,totals().total)});
 $("bView").addEventListener("input",e=>{const i=e.target.dataset.ln;if(i==null||!basket[+i])return;const v=e.target.value.slice(0,80);if(v)basket[+i].note=v;else delete basket[+i].note;save()});
 $("bView").addEventListener("click",e=>{
   const q=e.target.closest("[data-q]");if(q){const [i,d]=q.dataset.q.split(":").map(Number);const b=basket[i];if(!b)return;b.q=Math.max(0,Math.min(20,b.q+d));if(!b.q)noteOpen.clear();save();errMsg="";renderBasket();redraw(b.n?"d:"+b.n:b.half?"h:"+b.cat:"deal:"+b.deal);return}
@@ -587,6 +592,7 @@ function showDone(o){
     <p>Collect at <b>${esc(o.pat||"")}</b> today from 55/57 Gisburn Road, Barnoldswick.</p>
     <p>${o.pay==="card"?`Paid ${money(o.total)} by card. Your receipt is on its way by email if you gave one to Stripe.`:`Please bring <b>${money(o.total)}</b> in cash when you collect.`}</p>
     <p class="small">Need to change something? Call us on <a href="tel:+441282816554">01282 816554</a> and give your number.</p>
+    <p class="small"><b>Food allergy?</b> Please ask us about allergens again when you collect.</p>
     <a class="btn ghost" href="./">Back to the website</a></div></div>`;
   $("mbar").hidden=true;scrollTo(0,0);
 }
@@ -616,7 +622,7 @@ async function load(quiet){
   try{
     const j=await api({a:"menu"},true);if(!j.ok)throw new Error(j.msg);
     // festive closing days, unless the till has its own entry for today (the same dates as site.js)
-    const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),shut={"2026-12-26":"Boxing Day"}[today];
+    const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),shut={"2026-12-26":"Boxing Day","2027-01-01":"New Year's Day"}[today];
     if(shut&&!((j.web||{}).days||[]).some(x=>x.d===today)){j.open=false;j.why=`We're closed today for ${shut}.`}
     M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");

@@ -5,7 +5,9 @@ const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:0
 // 📅 Special open & closed days, set on the till (⭐ Manager → Website manager): [{d:"2026-12-24",open:true,from:"12:00",to:"20:00",why:"Christmas Eve"}].
 // They arrive with the menu and win over HOURS for their date (hours table, "Open today", booking times).
 // Festive closing days, used unless the till has its own entry for that date.
-const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"}];
+const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
+// Christmas Day has set sittings and a deposit, so it's booked by phone, not online.
+const PHONE_DAYS={"2026-12-25":"Christmas Day: please call 01282 816554 to book"};
 const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
 let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
@@ -78,7 +80,7 @@ function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(type
   [["maps","lkMaps"],["ig","lkIg"],["ta","lkTa"],["fb","lkFb"]].forEach(([k,c])=>{if(ok(L[k]))document.querySelectorAll("."+c).forEach(a=>{a.href=L[k];a.hidden=false})})
   try{showPop(w.pop)}catch(e){}
   const N=w.notice;if(N&&N.on&&N.text){const go={book:["book.html","Book a table"],menu:["menu.html","See the menu"],find:["find-us.html","Find us"],about:["about.html","About us"],tel:["tel:+441282816554","Call 01282 816554"]}[N.link];
-    const el=document.createElement(go?"a":"div");el.className="notice";el.id="notice";el.setAttribute("role","status");el.textContent=N.text;
+    const el=document.createElement(go?"a":"div");el.className="notice";el.id="notice";if(!go)el.setAttribute("role","status");el.textContent=N.text;
     if(go){el.href=go[0];const s=document.createElement("span");s.className="go";s.textContent=go[1]+" ›";el.append(" ",s)}
     $("notice").replaceWith(el)}}
 // 🎁 the till's pop-up offer: shown when the page opens (once per visit, once a day or every time, as set on the till)
@@ -114,6 +116,9 @@ function drawHours(){const ukT=new Date().toLocaleDateString("en-CA",{timeZone:"
   document.querySelectorAll(".qOpen").forEach(el=>el.textContent=line)}
 drawHours();
 
+// Find us: the Google map, once it's asked for
+if($("mapShow"))$("mapShow").onclick=()=>{const f=document.createElement("iframe");f.title="Map: Trattoria 57, 55/57 Gisburn Road, Barnoldswick";f.src=$("mapTap").dataset.src;f.referrerPolicy="no-referrer-when-downgrade";$("mapTap").replaceWith(f);f.focus()};
+
 // booking form
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -137,6 +142,7 @@ let BKD=[];
 const bkFull=(v,n)=>{const x=BKD.find(y=>y.d===v);return !!x&&(x.full!==false&&!Array.isArray(x.sizes)||Array.isArray(x.sizes)&&x.sizes.includes(n))};
 function slots(){
   const v=$("bDate").value;if(!v){$("bTime").innerHTML="";return}
+  if(PHONE_DAYS[v]){$("bTime").innerHTML=`<option value="">${esc(PHONE_DAYS[v])}</option>`;return}
   if(bkFull(v,size)){const x=BKD.find(y=>y.d===v),part=Array.isArray(x.sizes)&&!x.full;
     $("bTime").innerHTML=`<option value="">${part?"Full for "+size+" that day online: please call us":"Online booking is full that day: please call us"}</option>`;return}
   const h=hoursOn(v);
@@ -150,7 +156,7 @@ function slots(){
   if(out.includes(keep))$("bTime").value=keep;else if(out.includes("19:00"))$("bTime").value="19:00";
 }
 let datePicked=false;
-const firstOpen=()=>{let d=new Date();for(let i=0;i<21&&(!hoursOn(ymd(d))||bkFull(ymd(d),size));i++)d.setDate(d.getDate()+1);$("bDate").value=ymd(d);slots()};
+const firstOpen=()=>{let d=new Date();for(let i=0;i<21&&(!hoursOn(ymd(d))||PHONE_DAYS[ymd(d)]||bkFull(ymd(d),size));i++)d.setDate(d.getDate()+1);$("bDate").value=ymd(d);slots()};
 {const t=new Date(),mx=new Date();mx.setDate(mx.getDate()+BOOK_DAYS_AHEAD);$("bDate").min=ymd(t);$("bDate").max=ymd(mx);firstOpen()}
 // special days arrived: move the suggested day if nobody has picked one yet, and redo the times
 onSpDays=()=>{if(!datePicked)firstOpen();else slots()};
@@ -162,6 +168,7 @@ $("bk").addEventListener("submit",async e=>{
   e.preventDefault();const err=m=>{$("bErr").textContent=m};err("");
   const r={date:$("bDate").value,time:$("bTime").value,size,name:$("bName").value.trim(),phone:$("bPhone").value.trim(),email:$("bEmail").value.trim(),notes:$("bNotes").value.trim()};
   if(!r.date||r.date<$("bDate").min)return err("Please pick a date from today onwards.");
+  if(PHONE_DAYS[r.date])return err(PHONE_DAYS[r.date]+".");
   if(bkFull(r.date,r.size))return err(`Sorry, online booking is full for ${r.size} that day. Please call us on 01282 816554, or pick another day.`);
   if(!r.time)return err("We're closed then. Please pick another day.");
   if(!r.name)return err("Please add your name."),$("bName").focus();
