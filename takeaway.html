@@ -72,6 +72,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pills span{font-size:13px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:5px 12px;background:var(--field)}
 .notice{background:var(--warn-bg);color:var(--warn-fg);border-radius:12px;padding:14px 16px;font-weight:500;margin-top:12px}
+.rush{max-width:820px;margin:14px auto 0}
+@media (max-width:860px){.rush{margin-inline:14px}}
+.rush>div{background:var(--warn-bg);color:var(--warn-fg);border-left:5px solid var(--wine);border-radius:14px;padding:12px 16px}
+.rush b{display:block;font-size:17px;line-height:1.3}
+.rush p{margin:4px 0 0;font-size:15px;line-height:1.4}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start;padding-block:8px 64px}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding-bottom:110px}}
 .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding-block:12px;border-bottom:1px solid var(--rule);scrollbar-width:none}
@@ -299,6 +304,7 @@ body{font-size:16px;line-height:1.5}
   <p id="offSub" hidden>Not sides or sauces. Taken off automatically.</p>
   <ul class="how"><li>✓ Pick a collection time</li><li>✓ Card, Apple Pay, Google Pay</li><li>✓ Or pay cash when you collect</li></ul>
 </div>
+<div class="rush" id="rush" role="note" hidden><div><b>Extremely busy today: allow at least 1 hour</b><p>We recommend ordering ahead to avoid disappointment. Order now and pick your collection time.</p></div></div>
 <div class="al"><p><b>Food allergy?</b> Please tell us in the order note, or call <a href="tel:+441282816554">01282 816554</a> before you order. Halal options available. Gluten free options available, including gluten free pizza bases (+£2.00). <span style="white-space:nowrap"><span class="veg" aria-hidden="true" style="margin-left:0">V</span> vegetarian.</span></p></div>
 
 <div class="wrap layout" id="layout">
@@ -346,6 +352,15 @@ async function api(body,get){
   if(!j)throw new Error("We couldn't reach the restaurant. Check your connection and try again.");
   return j;
 }
+
+// ---------- extremely busy days ----------
+// On these dates (UK) the page shows the busy notice and only offers collection times at least this many minutes away.
+const BUSY_DAYS={"2026-12-24":60};
+const ukNow=()=>{const d=new Date(),o={timeZone:"Europe/London"};return {day:d.toLocaleDateString("en-CA",o),min:d.toLocaleTimeString("en-GB",{...o,hour:"2-digit",minute:"2-digit"}).split(":").reduce((h,m)=>h*60+ +m,0)}};
+function busyDay(){const n=ukNow(),wait=BUSY_DAYS[n.day]||0;$("rush").hidden=!wait||step==="done";
+  if(!wait||!M||!M.slots)return;
+  const had=M.slots.length;M.slots=M.slots.filter(s=>{const [h,m]=s.t.split(":");return h*60+ +m>=n.min+wait});
+  if(M.open&&had&&!M.slots.some(s=>!s.full)){M.open=false;M.why="There are no online collection times left today. Please call us on 01282 816554."}}
 
 // ---------- the menu ----------
 const halfShort=n=>String(n).replace(/^Pizza all'/i,"").replace(/^(?:Pizza |PZ\. ?)/i,"").replace(/ Pizza$/i,"");
@@ -506,6 +521,7 @@ function renderBasket(){
       <button class="btn wide" id="toDetails"${M&&M.open?"":" disabled"}>${M&&M.open?"Continue":"Not taking orders right now"}</button>`;return;
   }
   // details
+  busyDay();
   const free=M.slots.filter(s=>!s.full);
   const pick=free.some(s=>s.t===me.pat)?me.pat:(free[0]||{}).t;
   const overCap=T.total>M.cap;
@@ -558,6 +574,7 @@ async function placeOrder(){
   const ph=ukPhone(me.phone);if(!ph){errMsg="Please check your phone number. It needs to be a UK number, like 07700 900123.";renderBasket();focusPhone();return}
   me.phone=ph;store.set("me",{name:me.name,phone:me.phone,pay:me.pay});
   if(!me.pat){errMsg="Please pick a collection time.";renderBasket();return}
+  busyDay();if(!M.slots.some(s=>s.t===me.pat)){errMsg=M.open?"That collection time is too soon now. Please check the new time and try again.":M.why;renderBasket();return}
   if(!me.pay){errMsg="Please choose how to pay.";renderBasket();return}
   if(M.bot&&!bot){errMsg="Please tick the box to show you're not a robot.";renderBasket();return}
   busy=true;renderBasket();
@@ -579,7 +596,7 @@ async function resend(){if(!pending)return;try{const j=await api({a:"resend",id:
 
 // ---------- after ordering ----------
 function showDone(o){
-  basket=[];save();step="done";pending=null;closeBasket();
+  basket=[];save();step="done";pending=null;closeBasket();$("rush").hidden=true;
   $("layout").outerHTML=`<div class="wrap"><div class="done" role="status">
     <span class="caps" style="font-size:12px;color:var(--wine)">Grazie${o.name?", "+esc(o.name.split(" ")[0]):""}!</span>
     <h2>Your order is with the kitchen</h2>
@@ -619,6 +636,7 @@ async function load(quiet){
     const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),shut={"2026-12-26":"Boxing Day"}[today];
     if(shut&&!((j.web||{}).days||[]).some(x=>x.d===today)){j.open=false;j.why=`We're closed today for ${shut}.`}
     M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
+    busyDay();
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");
     $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"Please call us on 01282 816554 to order.";
     st.className="status "+(M.open&&free.length?"open":"shut");
