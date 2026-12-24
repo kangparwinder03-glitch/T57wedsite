@@ -304,7 +304,7 @@ body{font-size:16px;line-height:1.5}
   <p id="offSub" hidden>Not sides or sauces. Taken off automatically.</p>
   <ul class="how"><li>✓ Pick a collection time</li><li>✓ Card, Apple Pay, Google Pay</li><li>✓ Or pay cash when you collect</li></ul>
 </div>
-<div class="rush" id="rush" role="note" hidden><div><b>Extremely busy today: allow at least 1 hour</b><p>We recommend ordering ahead to avoid disappointment. Order now and pick your collection time.</p></div></div>
+<div class="rush" id="rush" role="note" hidden><div><b>Extremely busy today: allow at least <span id="rushT">1 hour</span></b><p>We recommend ordering ahead to avoid disappointment. Order now and pick your collection time.</p></div></div>
 <div class="al"><p><b>Food allergy?</b> Please tell us in the order note, or call <a href="tel:+441282816554">01282 816554</a> before you order. Halal options available. Gluten free options available, including gluten free pizza bases (+£2.00). <span style="white-space:nowrap"><span class="veg" aria-hidden="true" style="margin-left:0">V</span> vegetarian.</span></p></div>
 
 <div class="wrap layout" id="layout">
@@ -354,10 +354,11 @@ async function api(body,get){
 }
 
 // ---------- extremely busy days ----------
-// On these dates (UK) the page shows the busy notice and only offers collection times at least this many minutes away.
-const BUSY_DAYS={"2026-12-24":60};
+// Switched on from the till (⭐ Manager → 🌐 Website takeaway orders), with how long to allow. The service sends it as "busy"
+// (minutes, 0 = a normal day). The page shows the notice and only offers collection times at least that far away.
 const ukNow=()=>{const d=new Date(),o={timeZone:"Europe/London"};return {day:d.toLocaleDateString("en-CA",o),min:d.toLocaleTimeString("en-GB",{...o,hour:"2-digit",minute:"2-digit"}).split(":").reduce((h,m)=>h*60+ +m,0)}};
-function busyDay(){const n=ukNow(),wait=BUSY_DAYS[n.day]||0;$("rush").hidden=!wait||step==="done";
+const waitTxt=m=>{const h=Math.floor(m/60),r=m%60;return [h?h+" hour"+(h===1?"":"s"):"",r?r+" minutes":""].filter(Boolean).join(" ")};
+function busyDay(){const n=ukNow(),wait=M&&M.day===n.day?+M.busy||0:0;$("rush").hidden=!wait||step==="done";if(wait)$("rushT").textContent=waitTxt(wait);
   if(!wait||!M||!M.slots)return;
   const had=M.slots.length;M.slots=M.slots.filter(s=>{const [h,m]=s.t.split(":");return h*60+ +m>=n.min+wait});
   if(M.open&&had&&!M.slots.some(s=>!s.full)){M.open=false;M.why="There are no online collection times left today. Please call us on 01282 816554."}}
@@ -580,7 +581,7 @@ async function placeOrder(){
   busy=true;renderBasket();
   try{
     const j=await api({a:"order",lines:basket,name:me.name,phone:me.phone,pat:me.pat,note:me.note,pay:me.pay,web:($("dWeb")||{}).value||"",ms:Date.now()-shownAt,bot});
-    if(!j.ok){errMsg=j.msg||"Something went wrong. Please try again.";if(/menu|refresh|sold out|full/i.test(errMsg))load(true)}
+    if(!j.ok){errMsg=j.msg||"Something went wrong. Please try again.";if(/menu|refresh|sold out|full|collection time/i.test(errMsg))load(true)}
     else if(j.url){store.set("last",j.id);location.href=j.url;return}
     else if(j.code){pending={id:j.id,to:j.to};step="code"}
   }catch(e){errMsg=e.message}
@@ -635,6 +636,7 @@ async function load(quiet){
     // festive closing days, unless the till has its own entry for today (the same dates as site.js)
     const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),shut={"2026-12-26":"Boxing Day"}[today];
     if(shut&&!((j.web||{}).days||[]).some(x=>x.d===today)){j.open=false;j.why=`We're closed today for ${shut}.`}
+    j.day=today;if(j.busy===undefined&&today==="2026-12-24")j.busy=60;   // until the service sends it
     M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
     busyDay();
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");
