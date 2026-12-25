@@ -22,7 +22,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:wght@400;500;600;700&display=swap">
 <style>
 /* Takeaway ordering: same paper-and-olive look as the main page. Menu on the left, basket on the right (a bar at the bottom on phones). */
 :root{
@@ -330,8 +330,9 @@ body{font-size:16px;line-height:1.5}
 .bktabs a[aria-current]{background:var(--wine);color:var(--on-wine);box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .bktabs small{display:block;font-weight:400;font-size:12px;opacity:.8}
 </style>
+<link rel="stylesheet" href="look.css?v=1">
 </head>
-<body>
+<body class="order">
 <div class="bar"><div class="wrap">
   <a class="mark" href="./">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
   <nav aria-label="Pages"><a href="menu.html">Menu</a><a href="book.html" aria-current="page">Book</a><a href="takeaway.html">Takeaway</a><a href="find-us.html">Find us</a></nav>
@@ -339,7 +340,7 @@ body{font-size:16px;line-height:1.5}
 
 <main id="main">
 <section class="hero">
-  <img src="logo-light.svg" alt="Trattoria 57, Italian Kitchen and Bar" width="300" height="220">
+  <img src="logo.svg" alt="Trattoria 57, Italian Kitchen and Bar" width="300" height="220">
   <h1>Pre-order food for your table</h1>
   <p class="where">Choose now, and it's ready to go when you arrive. You pay at the table as usual.</p>
   <nav class="bktabs" aria-label="Bookings"><a href="book.html">Book a table</a><a href="preorder.html" aria-current="page">Pre-order food<small>for a table you've booked</small></a></nav>

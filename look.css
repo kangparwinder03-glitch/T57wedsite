@@ -1,0 +1,133 @@
+/* "Your printed menu" look (25 Dec 2026): cream paper, the menu's red, olive branches and the hills from the posters.
+   Every page loads this last, after site.css or its own styles, so the whole site's look is set here. */
+:root{
+  --paper:#F8EFDD; --paper2:#F8EFDD; --card:#FFFAEE; --field:#FFFDF6; --ink:#2E2B1F; --ink-soft:#5D5640; --rule:#D9C49B;
+  --wine:#A6452B; --wine-hi:#8F3921; --on-wine:#FFF8EC; --price:#A6452B;
+  --olive:#A6452B; --olive-deep:#A6452B; --sel:#A6452B; --on-olive:#FFF8EC; --green:#2E2B1F; --green-ink:#FFF8EC;
+  --head1:#F8EFDD; --head2:#F8EFDD; --shadow:none;
+  --leaf:#7C8A3A; --leaf-dk:#4E5B22; --fruit:#3C4418;
+  --f-body:Lora,Georgia,"Times New Roman",serif;
+}
+body{line-height:1.6}
+.caps{letter-spacing:.14em}
+
+/* top bar */
+.bar,.bar .wrap{background:var(--paper)}
+.bar{color:var(--ink);border-bottom:1px solid var(--rule);box-shadow:none}
+.bar .btn{border-radius:2px}
+.bar nav a{color:var(--ink)}
+.btn{border-radius:2px}
+.hero .btn,.hero .btn:hover{background:var(--wine)}
+.hero .btn:hover{background:var(--wine-hi)}
+.hero .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
+.hero .btn.ghost:hover{background:var(--card);color:var(--wine-hi);box-shadow:inset 0 0 0 1.5px var(--wine-hi)}
+
+/* home page: the menu cover, with the hills running into the red offer band */
+.hero,.xmas .hero{background:radial-gradient(ellipse 60% 70% at 50% 30%,#FFF9EC,#F8EFDD);color:var(--ink)}
+.hero .hills{display:block;width:100%;height:auto;margin-bottom:-1px;position:relative}
+.home .hero .wrap{padding-block:46px 20px;gap:8px}
+.home .hero .logo{width:min(100%,420px)}
+.hero .branch,.xmas .hero .branch{opacity:1;width:min(24vw,330px)}
+.hero .branch.tl{top:-8px;left:-12px}
+.hero .branch.tr{top:-8px;right:-12px;transform:scaleX(-1)}
+.hero .tag,.xmas .hero .tag.xmas-only,.vday .hero .tag.vday-only{color:var(--wine);font-size:30px;font-weight:500}
+.hero .open{margin:0;padding:0;border:0;color:var(--ink);font-size:16px;font-weight:600}
+.hero .lead{color:var(--ink);opacity:1;margin-top:6px}
+.hero .acts{margin-top:14px}
+.band{background:var(--wine);color:var(--on-wine);text-align:center;padding:14px 18px 46px;position:relative}
+.band h2{margin:0;font:600 clamp(44px,5vw,58px)/1.05 var(--f-display);font-variant-numeric:lining-nums}
+.band p{margin:6px 0 18px}
+.band .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px}
+.band .btn{background:var(--on-wine);color:var(--wine)}
+.band .btn:hover{background:#fff}
+.band .santa{position:absolute;right:max(18px,calc(50% - 420px));top:-60px;width:84px;height:auto}
+.home main{padding-block:64px 80px}
+.sheet57{border:2px solid var(--wine);outline:1px solid var(--wine);outline-offset:-9px;background:var(--card);padding:52px 48px}
+.sheet57 h2,.fam h2{margin:0;font:600 clamp(38px,4.6vw,56px)/1.05 var(--f-display);text-wrap:balance}
+.sheet57 h2,.sheet57 .more{text-align:center}
+.sheet57 .more{margin:28px 0 0}
+.sheet57 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0;margin-top:30px}
+.sheet57 .col{padding:0 38px}
+.sheet57 .col:nth-child(even){border-left:1px solid var(--rule)}
+.sheet57 h3{margin:0 0 6px;text-align:center;font:600 19px var(--f-caps);letter-spacing:.12em;color:var(--wine)}
+.sheet57 .dish{border:0;padding-block:9px}
+.fam{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 72px;align-items:center;margin-top:72px}
+.fam p{margin:18px 0 0}
+.fam a.txt{color:var(--wine);font-weight:600}
+
+/* page headings and content on the other pages */
+.phead{background:transparent;color:var(--ink);border-bottom:1px solid var(--rule)}
+.phead .wrap{padding-block:40px 34px;position:relative;z-index:1}
+.phead .caps{color:var(--wine);letter-spacing:.2em;font-weight:600}
+.phead .open{color:var(--ink)}
+.phead .branch{opacity:1;width:min(24vw,270px);top:-8px;left:-12px}
+.phead .branch.tr{left:auto;right:-12px;transform:scaleX(-1)}
+.phead~section{padding-block:48px 72px}
+.dish .d,.dish .en{color:var(--ink-soft)}
+.course h3{color:var(--wine);letter-spacing:.12em;font-size:17px}
+:root:not([data-theme="light"]) .course h3{color:var(--wine)}
+.card,.ofr,.tiles li,.done,.pnote,.mapbox iframe,.pop .box,.pop img{border-radius:3px}
+.ofr,.pnote{border-left:1px solid var(--rule)}
+.card h3{letter-spacing:.12em;font-size:15px}
+.tabs button,.tabs a,.sizes button,input,select,textarea{border-radius:3px}
+.tabs button[aria-selected="true"],.tabs a.on{box-shadow:none}
+.bktabs{border-radius:4px;background:var(--card);border-color:var(--rule)}
+.bktabs a{border-radius:2px}
+.bktabs a[aria-current]{background:var(--wine);box-shadow:none}
+.about .motto{color:var(--wine)}
+footer{background:var(--wine);color:var(--on-wine);border:0;box-shadow:none}
+footer b{color:var(--on-wine);letter-spacing:.12em}
+footer .fnav{opacity:1}
+footer .links .ic{background:transparent;border-color:rgba(255,248,236,.6);box-shadow:none}
+footer .links svg{fill:var(--on-wine)}
+footer .links a:hover .ic,footer .links a:focus-visible .ic{border-color:#fff;box-shadow:0 0 0 2px #fff inset}
+footer :focus-visible,.band :focus-visible{outline-color:#fff}
+
+/* takeaway and pre-order pages */
+.order .hero{padding:32px 18px 92px;color:var(--ink);position:relative;overflow:hidden}
+.order .hero h1{color:var(--wine)}
+.order .hero .where{opacity:1}
+.order .status{border-color:var(--rule);background:var(--card);border-radius:3px;position:relative}
+.order .bktabs{position:relative;background:var(--card);border-color:var(--rule)}
+.order .status i{background:#B9A06C}
+.order .status.open i{background:#5F8A36;box-shadow:0 0 0 4px rgba(95,138,54,.2)}
+.order .status.shut i{background:#C98A1E;box-shadow:0 0 0 4px rgba(201,138,30,.2)}
+.order .offer,.order .pcard{border-radius:4px;box-shadow:none}
+.order .offer b{font-variant-numeric:lining-nums}
+.order .pcard{border:1px solid var(--rule)}
+.order .dish,.order .special,.order .whoBox{border-radius:4px;border:1px solid var(--rule);box-shadow:none}
+.order .dish.in{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.order .basket{border:1px solid var(--rule);box-shadow:none;border-radius:4px}
+.order .picker #jumpBtn,.order .picker .srch input,.order .opt,.order .choose,.order .diet,.order .pay label,.order .rush>div,.order .note2{border-radius:4px}
+.order .rush>div{border-left:1px solid var(--rule)}
+.order .seg,.order .seg button,.box{border-radius:4px}
+.order .special{border-left:3px solid var(--wine)}
+.order .add.plus{box-shadow:none}
+
+@media (max-width:760px){
+  .sheet57{padding:34px 22px}
+  .sheet57 .cols{grid-template-columns:minmax(0,1fr)}
+  .sheet57 .col{padding:0}
+  .sheet57 .col:nth-child(even){border:0}
+  .fam{grid-template-columns:minmax(0,1fr);margin-top:48px}
+  .home main{padding-block:36px 48px}
+}
+@media (max-width:640px){
+  .home .hero .wrap{padding-block:22px 10px;gap:6px}
+  .home .hero .logo{width:236px}
+  .home .hero .acts{display:flex;flex-wrap:nowrap;gap:10px;margin-top:8px}
+  .hero .branch,.xmas .hero .branch{width:112px}
+  .phead .branch{width:104px}
+  .phead .wrap{padding-block:30px 26px}
+  .hero .tag,.xmas .hero .tag.xmas-only,.vday .hero .tag.vday-only{font-size:25px;margin-top:2px}
+  .hero .hills{height:165px;object-fit:cover;object-position:50% 100%}
+  .band{padding:6px 18px 30px}
+  .band p{margin:4px 0 12px;font-size:15px}
+  .order .hero{padding:16px 18px 72px}
+}
+@media (max-width:900px){.order .basket{border-radius:12px 12px 0 0}}
+.sheet57 [hidden]{display:none}
+/* Christmas, when it's picked on the till: "Buon Natale", red berries, a few gold glints and Santa on the red band */
+.xmas .hero::after{display:none}
+.xmas .hero .tag.xmas-only::before,.xmas .hero .tag.xmas-only::after{background:var(--gold)}
+@media (max-width:640px){.band .santa{width:58px;top:-54px;right:14px}}

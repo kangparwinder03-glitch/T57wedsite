@@ -89,10 +89,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="look.css?v=1">
 </head>
-<body>
+<body class="home">
 <div id="notice" hidden></div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="box">
   <button class="x" type="button" id="popX" aria-label="Close">✕</button>
@@ -122,38 +123,60 @@
 <header class="hero" id="top">
   <div class="snow" aria-hidden="true" id="snow"></div>
   <svg class="branch tl" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
-  <svg class="branch br" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
+  <svg class="branch tr" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <div class="wrap">
-  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo-light.svg" width="690" height="505" fetchpriority="high" alt="Trattoria 57, Italian restaurant, kitchen and bar in Barnoldswick"></h1>
+  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo.svg" width="690" height="505" fetchpriority="high" alt="Trattoria 57, Italian restaurant, kitchen and bar in Barnoldswick"></h1>
   <div class="tag not-xmas" id="wTag">Authentic Italian Cuisine</div>
   <div class="tag xmas-only">Buon Natale</div>
   <div class="tag2 xmas-only">e Felice Anno Nuovo</div>
   <div class="tag vday-only">Buon San Valentino</div>
-  <div class="where">Gisburn Road · Barnoldswick</div>
   <div class="open qOpen" id="qOpen">Open today</div>
   <p class="lead" id="wIntro">An independent, family-run Italian restaurant in the heart of Barnoldswick, serving delicious pizzas, fresh pasta and traditional Italian favourites. Join us for dinner or book your table online.</p>
   <div class="acts"><a class="btn" href="book.html">Book a table</a><a class="btn ghost" href="menu.html">See the menu</a></div>
-</div></header>
+</div><img class="hills" src="hills.svg" width="1440" height="340" alt=""></header>
 
-<section class="offer" aria-label="Takeaway offer"><div class="wrap">
-  <div class="ocard">
-    <img class="santa xmas-only" src="festive-santa.svg" alt="" width="104" height="114" loading="lazy">
-    <span class="caps">Takeaway offer</span>
-    <span class="big"><span id="tkoPct">15</span>% off</span>
-    <span class="sm" id="wOffLine">every collection order</span>
-    <span class="fine" id="wOffFine">Excludes sides and sauces.</span>
-    <div class="ob">
-      <a class="call" href="takeaway.html">Order online <span aria-hidden="true">→</span></a>
-      <a class="online" href="tel:+441282816554">Or call 01282 816554</a>
+<section class="band" aria-label="Takeaway offer">
+  <img class="santa xmas-only" src="festive-santa.svg" alt="" width="84" height="92" loading="lazy">
+  <h2><span id="tkoPct">15</span>% off takeaway</h2>
+  <p><span id="wOffLine">Every collection order.</span> <span id="wOffFine">Excludes sides and sauces.</span></p>
+  <div class="acts"><a class="btn" href="takeaway.html">Order online</a></div>
+</section>
+
+<main class="wrap">
+<!-- A few dishes from the menu. site.js brings in the till's live prices, and hides a dish the till has taken off. -->
+<section class="sheet57" id="homeMenu" aria-labelledby="hmT">
+  <h2 id="hmT">The menu</h2>
+  <div class="cols">
+    <div class="col"><h3>Antipasti</h3>
+      <div class="dish" data-n="Bruschetta Classica"><div class="top"><span class="it">Bruschetta Classica</span><span class="p">£6.50</span></div><div class="en">Tomato, basil &amp; mozzarella</div></div>
+      <div class="dish" data-n="Calamari Fritti"><div class="top"><span class="it">Calamari Fritti</span><span class="p">£9.50</span></div><div class="en">Deep fried calamari, tartar sauce</div></div>
+      <div class="dish" data-n="Polpette della Casa"><div class="top"><span class="it">Polpette della Casa</span><span class="p">£9.00</span></div><div class="en">Homemade meatballs, tomato, garlic, white sauce &amp; mozzarella</div></div>
+    </div>
+    <div class="col"><h3>Pizza</h3>
+      <div class="dish" data-n="Pizza Margherita"><div class="top"><span class="it">Pizza Margherita</span><span class="p">£11.50</span></div><div class="en">Mozzarella &amp; tomato</div></div>
+      <div class="dish" data-n="Pizza Diavola"><div class="top"><span class="it">Pizza Diavola</span><span class="p">£12.90</span></div><div class="en">Mozzarella, tomato &amp; hot salami</div></div>
+      <div class="dish" data-n="Pizza 4 Formaggi"><div class="top"><span class="it">Pizza 4 Formaggi</span><span class="p">£13.90</span></div><div class="en">Mozzarella, parmesan, dolce latte, stilton</div></div>
+    </div>
+    <div class="col"><h3>Pasta</h3>
+      <div class="dish" data-n="Spaghetti Carbonara"><div class="top"><span class="it">Spaghetti Carbonara</span><span class="p">£12.90</span></div><div class="en">Bacon, egg, cream &amp; black pepper</div></div>
+      <div class="dish" data-n="Linguine Marinara"><div class="top"><span class="it">Linguine Marinara</span><span class="p">£14.90</span></div><div class="en">Seafood, white wine, tomato &amp; garlic</div></div>
+      <div class="dish" data-n="Cannelloni Contadina"><div class="top"><span class="it">Cannelloni Contadina</span><span class="p">£13.50</span></div><div class="en">Ricotta &amp; spinach</div></div>
+    </div>
+    <div class="col"><h3>Dolci</h3>
+      <div class="dish" data-n="Tiramisù"><div class="top"><span class="it">Tiramisù</span><span class="p">£7.50</span></div><div class="en">Coffee &amp; Mascarpone Dessert</div></div>
+      <div class="dish" data-n="Affogato"><div class="top"><span class="it">Affogato</span><span class="p">£4.50</span></div><div class="en">Vanilla ice cream served with a shot of espresso</div></div>
+      <div class="dish" data-n="Coppa"><div class="top"><span class="it">Coppa</span><span class="p">£6.90</span></div><div class="en">Ice Cream Sundae</div></div>
     </div>
   </div>
-</div></section>
-
-<section class="go3" aria-label="Explore"><div class="wrap"><ul class="tiles3">
-  <li><a href="menu.html"><span class="pic p-menu" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 200 140" class="ill" fill="none" stroke="#EFE3C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M52 30 Q100 10 148 30 L104 128 Q100 134 96 128 Z"/><path d="M52 30 Q100 10 148 30 L144 40 Q100 22 56 40 Z" stroke="#EFE3C6"/><path d="M56 40 Q100 22 144 40" stroke="#D4AF62" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M118 90 q-2 10 3 16 q4 -5 1 -12" stroke="#EFE3C6"/><g fill="#D4AF62" stroke="none"><circle cx="84" cy="56" r="8"/><circle cx="116" cy="60" r="7"/><circle cx="99" cy="88" r="6.5"/><circle cx="92" cy="110" r="4"/></g><g stroke="#EFE3C6" stroke-width="1.6"><path d="M108 74 q8 -9 15 -2 q-8 8 -15 2z"/><path d="M80 78 q7 -8 13 -1 q-7 7 -13 1z"/></g></svg></span><span class="tx"><span class="caps">Il menù</span><b>Our menu</b><em>Pizza, pasta, specials and prices ›</em></span></a></li>
-  <li><a href="about.html"><span class="pic p-about" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 200 140" class="ill" fill="none" stroke="#EFE3C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 14 h16 v24 c0 8 14 14 14 32 v56 h-44 v-56 c0 -18 14 -24 14 -32z"/><path d="M58 82 h40 v30 h-40z" stroke="#D4AF62" stroke-width="1.8"/><path d="M66 92 h24 M66 100 h16" stroke="#D4AF62" stroke-width="1.6"/><path d="M120 44 h44 c0 26 -8 38 -22 38 c-14 0 -22 -12 -22 -38z"/><path d="M123 60 h38" stroke="#D4AF62" stroke-width="1.8"/><path d="M125 62 c3 14 9 18 17 18 c8 0 14 -4 17 -18z" fill="#D4AF62" fill-opacity=".35" stroke="none"/><path d="M142 82 v32 M126 118 h32"/></svg></span><span class="tx"><span class="caps">Benvenuti</span><b>About us</b><em>Our family, our story ›</em></span></a></li>
-  <li><a href="find-us.html"><span class="pic p-find" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 200 140" class="ill" fill="none" stroke="#EFE3C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128 V56 M160 128 V56 M30 128 h140"/><path d="M34 34 h132 l8 20 H26z"/><path d="M48 34 l-6 20 M66 34 l-4 20 M84 34 l-2 20 M100 34 v20 M116 34 l2 20 M134 34 l4 20 M152 34 l6 20" stroke="#D4AF62" stroke-width="2"/><path d="M26 54 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0"/><path d="M54 128 V82 h30 v46 M116 80 h32 v28 h-32z"/><path d="M132 80 v28 M116 94 h32" stroke="#D4AF62" stroke-width="1.6"/><circle cx="78" cy="106" r="2" fill="#EFE3C6"/><text x="100" y="24" text-anchor="middle" fill="#D4AF62" stroke="none" font-family="Cinzel,serif" font-size="14" letter-spacing="3">TRATTORIA 57</text></svg></span><span class="tx"><span class="caps">Dove siamo</span><b>Find us</b><em>Gisburn Road, hours and directions ›</em></span></a></li>
-</ul></div></section>
+  <p class="more"><a class="btn" href="menu.html">See the full menu</a></p>
+</section>
+<section class="fam" aria-label="About us and opening hours">
+  <div><h2>From our family to yours</h2>
+  <p>As a family, we believe that a great restaurant is about more than just good food. It’s about making people feel welcome, creating memories and bringing friends and families together around the table.</p>
+  <p><a class="txt" href="about.html">About us</a></p></div>
+  <table class="hrs" id="hrs" aria-label="Opening hours"></table>
+</section>
+</main>
 
 <footer class="sfoot"><div class="wrap">
   <div><b>Trattoria 57</b><span>55/57 Gisburn Road, Barnoldswick BB18 5HB</span><span><a href="tel:+441282816554">01282 816554</a></span></div>
@@ -166,7 +189,7 @@
     </div>
   <nav class="fnav" aria-label="All pages"><a href="./">Home</a><a href="menu.html">Menu</a><a href="book.html">Book a table</a><a href="preorder.html">Pre-order food</a><a href="find-us.html">Find us</a><a href="about.html">About us</a><a href="privacy.html">Privacy</a><span>© <span id="yr"></span> Trattoria 57</span></nav>
 </div></footer>
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 <script src="visit.js?v=2" defer></script>
 </body>
 </html>

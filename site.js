@@ -32,19 +32,24 @@ if($("tabs")){$("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="butt
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){FOOD_PICKED=true;showCourse(+b.dataset.i)}});
 showCourse(0)}
 
-// seasonal look: Christmas (gold frame, candlelight glints, Santa on the offer card, Buon Natale) 1 Dec to 3 Jan, Valentine's (falling hearts) 7 to 14 Feb, by the UK date.
+// seasonal look: Valentine's (falling hearts) 7 to 14 Feb, by the UK date. Christmas (Buon Natale, Santa on the offer) shows only when it's picked on the till.
 // The till's App manager can pick another: its choice (app.theme) arrives with the menu and replaces this.
 function setTheme(t){const r=document.documentElement;r.classList.toggle("xmas",t==="christmas");r.classList.toggle("vday",t==="valentine");if(!$("snow"))return;
   $("snow").innerHTML=t==="christmas"?Array.from({length:18},(_,i)=>{const z=2+(i*7)%3;return `<i style="left:${(i*37+11)%96+2}%;top:${(i*53+7)%88+4}%;width:${z}px;height:${z}px;animation-duration:${5+(i*911)%5}s;animation-delay:-${(i*530)%7}s"></i>`}).join("")
     :t==="valentine"?Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${11+(i*7)%9}px;animation-duration:${9+(i*911)%7}s;animation-delay:-${(i*530)%9}s">❤</i>`).join(""):""}
 {const md=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}).slice(5);
- setTheme(md>="12-01"||md<="01-03"?"christmas":md>="02-07"&&md<="02-14"?"valentine":"")}
+ setTheme(md>="02-07"&&md<="02-14"?"valentine":"")}
 
 // The till is the hub: dishes, prices, specials, the takeaway discount and Deals & offers all come live from it.
 // A dish or price changed on the till shows here on the next page load. If the till can't be reached, the copy above stays.
 const COURSE={"Specials":"Specials","Starters":"Starters","Garlic Pizzas":"Pizza","Pizza":"Pizza","Pasta":"Pasta & Risotto","Risotto":"Pasta & Risotto",
   "Poultry":"Mains","Meat":"Mains","Fish":"Mains","Sides":"Sides & Sauces","Sauces & Extras":"Sides & Sauces","Children":"Children","Desserts":"Desserts"};
-function liveMenu(m){if(!$("tabs"))return;
+// home page: the few dishes shown there follow the till's names, prices and descriptions; one that's off the menu is hidden
+function homeMenu(){const all=FOOD.flatMap(c=>c[1].flatMap(s=>s[1]));
+  document.querySelectorAll("#homeMenu .dish").forEach(el=>{const x=all.find(d=>d[0].toLowerCase()===el.dataset.n.toLowerCase());el.hidden=!x;if(!x)return;
+    el.querySelector(".p").textContent=money(x[3]);const t=x[2]||x[1];if(t)el.querySelector(".en").textContent=t});
+  document.querySelectorAll("#homeMenu .col").forEach(c=>c.hidden=!c.querySelector(".dish:not([hidden])"))}
+function liveMenu(m){if(!$("tabs")&&!$("homeMenu"))return;
   if(!Array.isArray(m.cats)||!m.cats.length)return;
   const out=[],order=["Specials",...FOOD.map(c=>c[0])],starter=[];
   m.cats.forEach(([cat,list])=>{if(!Array.isArray(list))return;
@@ -53,6 +58,7 @@ function liveMenu(m){if(!$("tabs"))return;
   if(!out.length)return;
   const rank=c=>{const i=order.indexOf(c);return i<0?order.length:i};out.sort((a,b)=>rank(a[0])-rank(b[0]));
   const was=FOOD[FOOD_NOW]&&FOOD[FOOD_NOW][0];FOOD.length=0;out.forEach(c=>FOOD.push(c));
+  if($("homeMenu"))return homeMenu();
   $("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${i}">${esc(c[0])}</button>`).join("");
   showCourse(FOOD_PICKED?Math.max(0,FOOD.findIndex(c=>c[0]===was)):0);   // today's specials first, unless a tab was already picked
   if(starter.length)$("pastaStarter").textContent=money(Math.min(...starter));
