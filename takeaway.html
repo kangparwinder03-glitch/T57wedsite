@@ -362,7 +362,7 @@ const waitTxt=m=>{const h=Math.floor(m/60),r=m%60;return [h?h+" hour"+(h===1?"":
 function busyDay(){const n=ukNow(),wait=M&&M.day===n.day?+M.busy||0:0;$("rush").hidden=!wait||step==="done";if(wait)$("rushT").textContent=waitTxt(wait);
   if(!wait||!M||!M.slots)return;
   const had=M.slots.length;M.slots=M.slots.filter(s=>{const [h,m]=s.t.split(":");return h*60+ +m>=n.min+wait});
-  if(M.open&&had&&!M.slots.some(s=>!s.full)){M.open=false;M.why="There are no online collection times left today. Please call us on 01282 816554."}}
+  if(M.open&&had&&!M.slots.some(s=>!s.full)){M.open=false;M.why="There are no online collection times left today."}}
 
 // ---------- the menu ----------
 const halfShort=n=>String(n).replace(/^Pizza all'/i,"").replace(/^(?:Pizza |PZ\. ?)/i,"").replace(/ Pizza$/i,"");
@@ -641,7 +641,7 @@ async function load(quiet){
     M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
     busyDay();
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");
-    $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"Please call us on 01282 816554 to order.";
+    $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"We're not taking online orders right now.";
     st.className="status "+(M.open&&free.length?"open":"shut");
     if(M.tko){$("offTop").textContent=`${M.tko}% off every order`;$("offSub").hidden=false}else{$("offTop").textContent="Order online, collect from us";$("offSub").hidden=true}
     renderMenu();renderBasket();
