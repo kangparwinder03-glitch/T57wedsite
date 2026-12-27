@@ -679,7 +679,9 @@ async function load(){
     if(preOff()&&!bk)drawFind();
   }catch(e){$("menu").innerHTML=`<div class="notice">We couldn't load the menu. Please refresh, or call us on ${TEL} to pre-order.</div>`}
 }
-const r0=cleanRef(new URLSearchParams(location.search).get("ref"));
+const qs0=new URLSearchParams(location.search),r0=cleanRef(qs0.get("ref"));
+// a large party's confirmation email links here with ?name=…&date=…&ph=… (they have no reference until they're given a table)
+if(r0.length!==4&&qs0.get("name")&&/^\d{4}-\d\d-\d\d$/.test(qs0.get("date")||"")&&/^\d{4}$/.test(qs0.get("ph")||"")){me.name=qs0.get("name").slice(0,60);me.date=qs0.get("date");me.ph=qs0.get("ph");how="name";store.set("me",me)}
 drawFind();load();
 if(r0.length===4){me.ref=r0;how="ref";drawFind();find({ref:r0})}
 })();
