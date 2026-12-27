@@ -4,8 +4,8 @@ const FOOD=[["Starters",[["Starters",[["Antipasto Misto","Mixed Antipasti","Mixe
 const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:00"], ["16:00", "21:30"], ["16:00", "21:30"]];
 // 📅 Special open & closed days, set on the till (⭐ Manager → Website manager): [{d:"2026-12-24",open:true,from:"12:00",to:"20:00",why:"Christmas Eve"}].
 // They arrive with the menu and win over HOURS for their date (hours table, "Open today", booking times).
-// Festive days, used unless the till has its own entry for that date. late:true shows "till late"; online booking times still follow from/to.
-const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,why:"New Year's Eve"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
+// Festive days, used unless the till has its own entry for that date. late:true shows "till late"; last = the last online booking time that day (else LAST_BOOK minutes before "to").
+const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,last:"22:00",why:"New Year's Eve"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
 const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
 let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
@@ -147,7 +147,7 @@ function slots(){
     $("bTime").innerHTML=`<option value="">${part?"Full for "+size+" that day online: please call us":"Online booking is full that day: please call us"}</option>`;return}
   const h=hoursOn(v);
   if(!h){const x=SP.find(y=>y.d===v);$("bTime").innerHTML=`<option value="">Closed that day${x&&x.why?" ("+esc(x.why)+")":""}</option>`;return}
-  const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),e=toM(h[1])-LAST_BOOK;if(e<s)e=s;
+  const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),last=(SP.find(y=>y.d===v)||{}).last,e=last?toM(last):toM(h[1])-LAST_BOOK;if(e<s)e=s;
   const now=new Date(),isToday=v===ymd(now),nowM=now.getHours()*60+now.getMinutes()+60;
   const shut=(BKD.find(y=>y.d===v)||{}).times,no=Array.isArray(shut)?shut:[];   // times the till closed online that day
   const out=[];for(let m=s;m<=e;m+=30){if(isToday&&m<nowM)continue;const t=pad(Math.floor(m/60))+":"+pad(m%60);if(!no.includes(t))out.push(t)}
