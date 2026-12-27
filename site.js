@@ -120,8 +120,8 @@ let size=2;
 $("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="${i+1===size}">${i+1}</button>`).join("")
   +`<button type="button" data-n="big" aria-pressed="false" style="width:auto;padding:0 12px">${MAX_PARTY+1}+</button>`;
 $("bBig").innerHTML=Array.from({length:MAX_ENQUIRY-MAX_PARTY},(_,i)=>`<option>${i+MAX_PARTY+1}</option>`).join("");
-const bigNote=()=>{const n=+$("bBig").value||MAX_PARTY+1;$("bigNote").innerHTML="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet: we'll call you to confirm the table."
-  +(DEPOSIT_PP?` <b>A deposit of £${DEPOSIT_PP} per person is required</b> (£${DEPOSIT_PP*n} for ${n} guests). Once we confirm, we email you a link to pay it by card. It's taken off your bill at the end of your meal, and refundable if you cancel at least 72 hours before.`:"")};
+const bigNote=()=>{const n=+$("bBig").value||MAX_PARTY+1;$("bigNote").innerHTML="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet."
+  +(DEPOSIT_PP?` <b>A deposit of £${DEPOSIT_PP} per person is required</b> (£${DEPOSIT_PP*n} for ${n} guests). It's taken off your bill at the end of your meal, and refundable if you cancel at least 72 hours before.`:"")+" We'll get in contact with you."};
 bigNote();
 const big=()=>size>MAX_PARTY;
 const setGo=()=>{$("bGo").textContent=big()?"Send enquiry":"Send booking"};
@@ -191,7 +191,7 @@ $("bk").addEventListener("submit",async e=>{
     }
     if(big()){$("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
-      <p class="small">It isn't a booking yet. We'll call you to confirm, usually within a day.${DEPOSIT_PP?` When we confirm, we'll email you a link to pay the £${DEPOSIT_PP*r.size} deposit (£${DEPOSIT_PP} per person).`:""} ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
+      <p class="small">It isn't a booking yet.${DEPOSIT_PP?` A £${DEPOSIT_PP*r.size} deposit is required (£${DEPOSIT_PP} per person).`:""} We'll get in contact with you. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
       <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
