@@ -82,16 +82,18 @@
  "sameAs": [
   "https://www.instagram.com/trattoria_57/",
   "https://www.tripadvisor.co.uk/Restaurant_Review-g668053-d2211833-Reviews-Trattoria_57-Barnoldswick_Lancashire_England.html",
-  "https://maps.app.goo.gl/sYsLiAabsE6TCct89"
+  "https://maps.app.goo.gl/sYsLiAabsE6TCct89",
+  "https://www.facebook.com/p/Trattoria-57-61594344770261/"
  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="look.css?v=1">
 </head>
-<body>
+<body class="home">
 <div id="notice" hidden></div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="box">
   <button class="x" type="button" id="popX" aria-label="Close">✕</button>
@@ -121,38 +123,60 @@
 <header class="hero" id="top">
   <div class="snow" aria-hidden="true" id="snow"></div>
   <svg class="branch tl" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
-  <svg class="branch br" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
+  <svg class="branch tr" viewBox="0 0 280 170" aria-hidden="true"><use href="#olive"/></svg>
   <div class="wrap">
-  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo-light.svg" width="690" height="505" fetchpriority="high" alt="Trattoria 57, Italian restaurant, kitchen and bar in Barnoldswick"></h1>
+  <h1 style="margin:0;width:100%;display:grid;justify-items:center"><img class="logo" src="logo.svg" width="690" height="505" fetchpriority="high" alt="Trattoria 57, Italian restaurant, kitchen and bar in Barnoldswick"></h1>
   <div class="tag not-xmas" id="wTag">Authentic Italian Cuisine</div>
   <div class="tag xmas-only">Buon Natale</div>
   <div class="tag2 xmas-only">e Felice Anno Nuovo</div>
   <div class="tag vday-only">Buon San Valentino</div>
-  <div class="where">Gisburn Road · Barnoldswick</div>
   <div class="open qOpen" id="qOpen">Open today</div>
   <p class="lead" id="wIntro">An independent, family-run Italian restaurant in the heart of Barnoldswick, serving delicious pizzas, fresh pasta and traditional Italian favourites. Join us for dinner or book your table online.</p>
   <div class="acts"><a class="btn" href="book.html">Book a table</a><a class="btn ghost" href="menu.html">See the menu</a></div>
-</div></header>
+</div><img class="hills" src="hills.svg" width="1440" height="340" alt=""></header>
 
-<section class="offer" aria-label="Takeaway offer"><div class="wrap">
-  <div class="ocard">
-    <img class="santa xmas-only" src="festive-santa.svg" alt="" width="104" height="114" loading="lazy">
-    <span class="caps">Takeaway offer</span>
-    <span class="big"><span id="tkoPct">15</span>% off</span>
-    <span class="sm" id="wOffLine">every collection order</span>
-    <span class="fine" id="wOffFine">Excludes sides and sauces.</span>
-    <div class="ob">
-      <a class="call" href="takeaway.html">Order online <span aria-hidden="true">→</span></a>
-      <a class="online" href="tel:+441282816554">Or call 01282 816554</a>
+<section class="band" aria-label="Takeaway offer">
+  <img class="santa xmas-only" src="festive-santa.svg" alt="" width="84" height="92" loading="lazy">
+  <h2><span id="tkoPct">15</span>% off takeaway</h2>
+  <p><span id="wOffLine">Every collection order.</span> <span id="wOffFine">Excludes sides and sauces.</span></p>
+  <div class="acts"><a class="btn" href="takeaway.html">Order online</a></div>
+</section>
+
+<main class="wrap">
+<!-- A few dishes from the menu. site.js brings in the till's live prices, and hides a dish the till has taken off. -->
+<section class="sheet57" id="homeMenu" aria-labelledby="hmT">
+  <h2 id="hmT">The menu</h2>
+  <div class="cols">
+    <div class="col"><h3>Antipasti</h3>
+      <div class="dish" data-n="Bruschetta Classica"><div class="top"><span class="it">Bruschetta Classica</span><span class="p">£6.50</span></div><div class="en">Tomato, basil &amp; mozzarella</div></div>
+      <div class="dish" data-n="Calamari Fritti"><div class="top"><span class="it">Calamari Fritti</span><span class="p">£9.50</span></div><div class="en">Deep fried calamari, tartar sauce</div></div>
+      <div class="dish" data-n="Polpette della Casa"><div class="top"><span class="it">Polpette della Casa</span><span class="p">£9.00</span></div><div class="en">Homemade meatballs, tomato, garlic, white sauce &amp; mozzarella</div></div>
+    </div>
+    <div class="col"><h3>Pizza</h3>
+      <div class="dish" data-n="Pizza Margherita"><div class="top"><span class="it">Pizza Margherita</span><span class="p">£11.50</span></div><div class="en">Mozzarella &amp; tomato</div></div>
+      <div class="dish" data-n="Pizza Diavola"><div class="top"><span class="it">Pizza Diavola</span><span class="p">£12.90</span></div><div class="en">Mozzarella, tomato &amp; hot salami</div></div>
+      <div class="dish" data-n="Pizza 4 Formaggi"><div class="top"><span class="it">Pizza 4 Formaggi</span><span class="p">£13.90</span></div><div class="en">Mozzarella, parmesan, dolce latte, stilton</div></div>
+    </div>
+    <div class="col"><h3>Pasta</h3>
+      <div class="dish" data-n="Spaghetti Carbonara"><div class="top"><span class="it">Spaghetti Carbonara</span><span class="p">£12.90</span></div><div class="en">Bacon, egg, cream &amp; black pepper</div></div>
+      <div class="dish" data-n="Linguine Marinara"><div class="top"><span class="it">Linguine Marinara</span><span class="p">£14.90</span></div><div class="en">Seafood, white wine, tomato &amp; garlic</div></div>
+      <div class="dish" data-n="Cannelloni Contadina"><div class="top"><span class="it">Cannelloni Contadina</span><span class="p">£13.50</span></div><div class="en">Ricotta &amp; spinach</div></div>
+    </div>
+    <div class="col"><h3>Dolci</h3>
+      <div class="dish" data-n="Tiramisù"><div class="top"><span class="it">Tiramisù</span><span class="p">£7.50</span></div><div class="en">Coffee &amp; Mascarpone Dessert</div></div>
+      <div class="dish" data-n="Affogato"><div class="top"><span class="it">Affogato</span><span class="p">£4.50</span></div><div class="en">Vanilla ice cream served with a shot of espresso</div></div>
+      <div class="dish" data-n="Coppa"><div class="top"><span class="it">Coppa</span><span class="p">£6.90</span></div><div class="en">Ice Cream Sundae</div></div>
     </div>
   </div>
-</div></section>
-
-<section class="go3" aria-label="Explore"><div class="wrap"><ul class="tiles3">
-  <li><a href="menu.html"><span class="pic p-menu" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 200 140" class="ill" fill="none" stroke="#EFE3C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M52 30 Q100 10 148 30 L104 128 Q100 134 96 128 Z"/><path d="M52 30 Q100 10 148 30 L144 40 Q100 22 56 40 Z" stroke="#EFE3C6"/><path d="M56 40 Q100 22 144 40" stroke="#D4AF62" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M118 90 q-2 10 3 16 q4 -5 1 -12" stroke="#EFE3C6"/><g fill="#D4AF62" stroke="none"><circle cx="84" cy="56" r="8"/><circle cx="116" cy="60" r="7"/><circle cx="99" cy="88" r="6.5"/><circle cx="92" cy="110" r="4"/></g><g stroke="#EFE3C6" stroke-width="1.6"><path d="M108 74 q8 -9 15 -2 q-8 8 -15 2z"/><path d="M80 78 q7 -8 13 -1 q-7 7 -13 1z"/></g></svg></span><span class="tx"><span class="caps">Il menù</span><b>Our menu</b><em>Pizza, pasta, specials and prices ›</em></span></a></li>
-  <li><a href="about.html"><span class="pic p-about" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 200 140" class="ill" fill="none" stroke="#EFE3C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 14 h16 v24 c0 8 14 14 14 32 v56 h-44 v-56 c0 -18 14 -24 14 -32z"/><path d="M58 82 h40 v30 h-40z" stroke="#D4AF62" stroke-width="1.8"/><path d="M66 92 h24 M66 100 h16" stroke="#D4AF62" stroke-width="1.6"/><path d="M120 44 h44 c0 26 -8 38 -22 38 c-14 0 -22 -12 -22 -38z"/><path d="M123 60 h38" stroke="#D4AF62" stroke-width="1.8"/><path d="M125 62 c3 14 9 18 17 18 c8 0 14 -4 17 -18z" fill="#D4AF62" fill-opacity=".35" stroke="none"/><path d="M142 82 v32 M126 118 h32"/></svg></span><span class="tx"><span class="caps">Benvenuti</span><b>About us</b><em>Our family, our story ›</em></span></a></li>
-  <li><a href="find-us.html"><span class="pic p-find" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 200 140" class="ill" fill="none" stroke="#EFE3C6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128 V56 M160 128 V56 M30 128 h140"/><path d="M34 34 h132 l8 20 H26z"/><path d="M48 34 l-6 20 M66 34 l-4 20 M84 34 l-2 20 M100 34 v20 M116 34 l2 20 M134 34 l4 20 M152 34 l6 20" stroke="#D4AF62" stroke-width="2"/><path d="M26 54 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0"/><path d="M54 128 V82 h30 v46 M116 80 h32 v28 h-32z"/><path d="M132 80 v28 M116 94 h32" stroke="#D4AF62" stroke-width="1.6"/><circle cx="78" cy="106" r="2" fill="#EFE3C6"/><text x="100" y="24" text-anchor="middle" fill="#D4AF62" stroke="none" font-family="Cinzel,serif" font-size="14" letter-spacing="3">TRATTORIA 57</text></svg></span><span class="tx"><span class="caps">Dove siamo</span><b>Find us</b><em>Gisburn Road, hours and directions ›</em></span></a></li>
-</ul></div></section>
+  <p class="more"><a class="btn" href="menu.html">See the full menu</a></p>
+</section>
+<section class="fam" aria-label="About us and opening hours">
+  <div><h2>From our family to yours</h2>
+  <p>As a family, we believe that a great restaurant is about more than just good food. It’s about making people feel welcome, creating memories and bringing friends and families together around the table.</p>
+  <p><a class="txt" href="about.html">About us</a></p></div>
+  <table class="hrs" id="hrs" aria-label="Opening hours"></table>
+</section>
+</main>
 
 <footer class="sfoot"><div class="wrap">
   <div><b>Trattoria 57</b><span>55/57 Gisburn Road, Barnoldswick BB18 5HB</span><span><a href="tel:+441282816554">01282 816554</a></span></div>
@@ -161,11 +185,11 @@
       <a class="lkMaps" href="https://maps.app.goo.gl/sYsLiAabsE6TCct89" target="_blank" rel="noopener" aria-label="Directions on Google Maps (opens in a new tab)" title="Directions on Google Maps"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg></span><span class="cap">Google Maps</span></a>
       <a class="lkIg" href="https://www.instagram.com/trattoria_57/" target="_blank" rel="noopener" aria-label="Follow us on Instagram (opens in a new tab)" title="Follow us on Instagram"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="cap">Instagram</span></a>
       <a class="lkTa" href="https://www.tripadvisor.co.uk/Restaurant_Review-g668053-d2211833-Reviews-Trattoria_57-Barnoldswick_Lancashire_England.html" target="_blank" rel="noopener" aria-label="Read our reviews on Tripadvisor (opens in a new tab)" title="Read our reviews on Tripadvisor"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span><span class="cap">Tripadvisor</span></a>
-    <a class="lkFb" hidden href="#" target="_blank" rel="noopener" aria-label="Find us on Facebook (opens in a new tab)" title="Find us on Facebook"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span class="cap">Facebook</span></a>
+    <a class="lkFb" href="https://www.facebook.com/p/Trattoria-57-61594344770261/" target="_blank" rel="noopener" aria-label="Find us on Facebook (opens in a new tab)" title="Find us on Facebook"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span class="cap">Facebook</span></a>
     </div>
   <nav class="fnav" aria-label="All pages"><a href="./">Home</a><a href="menu.html">Menu</a><a href="book.html">Book a table</a><a href="preorder.html">Pre-order food</a><a href="find-us.html">Find us</a><a href="about.html">About us</a><a href="privacy.html">Privacy</a><span>© <span id="yr"></span> Trattoria 57</span></nav>
 </div></footer>
-<script src="site.js?v=13"></script>
+<script src="site.js?v=18"></script>
 <script src="visit.js?v=2" defer></script>
 </body>
 </html>

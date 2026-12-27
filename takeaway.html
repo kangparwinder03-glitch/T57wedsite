@@ -21,7 +21,7 @@
 <meta name="description" content="Order Trattoria 57 takeaway online for collection. Pay by card, Apple Pay or Google Pay, or cash when you collect.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:wght@400;500;600;700&display=swap">
 <style>
 /* Takeaway ordering: same paper-and-olive look as the main page. Menu on the left, basket on the right (a bar at the bottom on phones). */
 :root{
@@ -72,6 +72,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pills span{font-size:13px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:5px 12px;background:var(--field)}
 .notice{background:var(--warn-bg);color:var(--warn-fg);border-radius:12px;padding:14px 16px;font-weight:500;margin-top:12px}
+.rush{max-width:820px;margin:14px auto 0}
+@media (max-width:860px){.rush{margin-inline:14px}}
+.rush>div{background:var(--warn-bg);color:var(--warn-fg);border-left:5px solid var(--wine);border-radius:14px;padding:12px 16px}
+.rush b{display:block;font-size:17px;line-height:1.3}
+.rush p{margin:4px 0 0;font-size:15px;line-height:1.4}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start;padding-block:8px 64px}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding-bottom:110px}}
 .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding-block:12px;border-bottom:1px solid var(--rule);scrollbar-width:none}
@@ -279,8 +284,9 @@ body{font-size:16px;line-height:1.5}
 /* Phone: smaller header so dishes show sooner */
 @media (max-width:640px){.hero{padding:14px 18px 70px}.hero img{display:none}.hero h1{margin-top:4px;font-size:26px}.offer{padding:14px 18px;margin-top:-56px}.offer b{font-size:26px}.offer .how{display:none}}
 </style>
+<link rel="stylesheet" href="look.css?v=1">
 </head>
-<body>
+<body class="order">
 <div class="bar"><div class="wrap">
   <a class="mark" href="./">Trattoria<img class="n57" src="57.svg" width="24" height="18" alt="57"></a>
   <nav aria-label="Pages"><a href="menu.html">Menu</a><a href="book.html">Book</a><a href="takeaway.html" aria-current="page">Takeaway</a><a href="find-us.html">Find us</a></nav>
@@ -288,7 +294,7 @@ body{font-size:16px;line-height:1.5}
 
 <main id="main">
 <section class="hero">
-  <img src="logo-light.svg" alt="Trattoria 57, Italian Kitchen and Bar" width="300" height="220">
+  <img src="logo.svg" alt="Trattoria 57, Italian Kitchen and Bar" width="300" height="220">
   <h1>Order takeaway, ready to collect</h1>
   <p class="where">Collect from 55/57 Gisburn Road, Barnoldswick</p>
   <div class="status" id="status" role="status"><i></i><span id="stTxt">Loading today's times…</span></div>
@@ -299,6 +305,7 @@ body{font-size:16px;line-height:1.5}
   <p id="offSub" hidden>Not sides or sauces. Taken off automatically.</p>
   <ul class="how"><li>✓ Pick a collection time</li><li>✓ Card, Apple Pay, Google Pay</li><li>✓ Or pay cash when you collect</li></ul>
 </div>
+<div class="rush" id="rush" role="note" hidden><div><b>Extremely busy today: allow at least <span id="rushT">1 hour</span></b><p>We recommend ordering ahead to avoid disappointment. Order now and pick your collection time.</p></div></div>
 <div class="al"><p><b>Food allergy?</b> Please tell us in the order note, or call <a href="tel:+441282816554">01282 816554</a> before you order. Halal options available. Gluten free options available, including gluten free pizza bases (+£2.00). <span style="white-space:nowrap"><span class="veg" aria-hidden="true" style="margin-left:0">V</span> vegetarian.</span></p></div>
 
 <div class="wrap layout" id="layout">
@@ -346,6 +353,16 @@ async function api(body,get){
   if(!j)throw new Error("We couldn't reach the restaurant. Check your connection and try again.");
   return j;
 }
+
+// ---------- extremely busy days ----------
+// Switched on from the till (⭐ Manager → 🌐 Website takeaway orders), with how long to allow. The service sends it as "busy"
+// (minutes, 0 = a normal day). The page shows the notice and only offers collection times at least that far away.
+const ukNow=()=>{const d=new Date(),o={timeZone:"Europe/London"};return {day:d.toLocaleDateString("en-CA",o),min:d.toLocaleTimeString("en-GB",{...o,hour:"2-digit",minute:"2-digit"}).split(":").reduce((h,m)=>h*60+ +m,0)}};
+const waitTxt=m=>{const h=Math.floor(m/60),r=m%60;return [h?h+" hour"+(h===1?"":"s"):"",r?r+" minutes":""].filter(Boolean).join(" ")};
+function busyDay(){const n=ukNow(),wait=M&&M.day===n.day?+M.busy||0:0;$("rush").hidden=!wait||step==="done";if(wait)$("rushT").textContent=waitTxt(wait);
+  if(!wait||!M||!M.slots)return;
+  const had=M.slots.length;M.slots=M.slots.filter(s=>{const [h,m]=s.t.split(":");return h*60+ +m>=n.min+wait});
+  if(M.open&&had&&!M.slots.some(s=>!s.full)){M.open=false;M.why="There are no online collection times left today."}}
 
 // ---------- the menu ----------
 const halfShort=n=>String(n).replace(/^Pizza all'/i,"").replace(/^(?:Pizza |PZ\. ?)/i,"").replace(/ Pizza$/i,"");
@@ -506,6 +523,7 @@ function renderBasket(){
       <button class="btn wide" id="toDetails"${M&&M.open?"":" disabled"}>${M&&M.open?"Continue":"Not taking orders right now"}</button>`;return;
   }
   // details
+  busyDay();
   const free=M.slots.filter(s=>!s.full);
   const pick=free.some(s=>s.t===me.pat)?me.pat:(free[0]||{}).t;
   const overCap=T.total>M.cap;
@@ -558,12 +576,13 @@ async function placeOrder(){
   const ph=ukPhone(me.phone);if(!ph){errMsg="Please check your phone number. It needs to be a UK number, like 07700 900123.";renderBasket();focusPhone();return}
   me.phone=ph;store.set("me",{name:me.name,phone:me.phone,pay:me.pay});
   if(!me.pat){errMsg="Please pick a collection time.";renderBasket();return}
+  busyDay();if(!M.slots.some(s=>s.t===me.pat)){errMsg=M.open?"That collection time is too soon now. Please check the new time and try again.":M.why;renderBasket();return}
   if(!me.pay){errMsg="Please choose how to pay.";renderBasket();return}
   if(M.bot&&!bot){errMsg="Please tick the box to show you're not a robot.";renderBasket();return}
   busy=true;renderBasket();
   try{
     const j=await api({a:"order",lines:basket,name:me.name,phone:me.phone,pat:me.pat,note:me.note,pay:me.pay,web:($("dWeb")||{}).value||"",ms:Date.now()-shownAt,bot});
-    if(!j.ok){errMsg=j.msg||"Something went wrong. Please try again.";if(/menu|refresh|sold out|full/i.test(errMsg))load(true)}
+    if(!j.ok){errMsg=j.msg||"Something went wrong. Please try again.";if(/menu|refresh|sold out|full|collection time/i.test(errMsg))load(true)}
     else if(j.url){store.set("last",j.id);location.href=j.url;return}
     else if(j.code){pending={id:j.id,to:j.to};step="code"}
   }catch(e){errMsg=e.message}
@@ -579,7 +598,7 @@ async function resend(){if(!pending)return;try{const j=await api({a:"resend",id:
 
 // ---------- after ordering ----------
 function showDone(o){
-  basket=[];save();step="done";pending=null;closeBasket();
+  basket=[];save();step="done";pending=null;closeBasket();$("rush").hidden=true;
   $("layout").outerHTML=`<div class="wrap"><div class="done" role="status">
     <span class="caps" style="font-size:12px;color:var(--wine)">Grazie${o.name?", "+esc(o.name.split(" ")[0]):""}!</span>
     <h2>Your order is with the kitchen</h2>
@@ -615,9 +634,14 @@ $("mOpen").onclick=openBasket;$("bClose").onclick=closeBasket;$("shade").onclick
 async function load(quiet){
   try{
     const j=await api({a:"menu"},true);if(!j.ok)throw new Error(j.msg);
+    // festive closing days, unless the till has its own entry for today (the same dates as site.js)
+    const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),shut={"2026-12-26":"Boxing Day","2027-01-01":"New Year's Day"}[today];
+    if(shut&&!((j.web||{}).days||[]).some(x=>x.d===today)){j.open=false;j.why=`We're closed today for ${shut}.`}
+    j.day=today;if(j.busy===undefined&&today==="2026-12-24")j.busy=60;   // until the service sends it
     M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
+    busyDay();
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");
-    $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"Please call us on 01282 816554 to order.";
+    $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"We're not taking online orders right now.";
     st.className="status "+(M.open&&free.length?"open":"shut");
     if(M.tko){$("offTop").textContent=`${M.tko}% off every order`;$("offSub").hidden=false}else{$("offTop").textContent="Order online, collect from us";$("offSub").hidden=true}
     renderMenu();renderBasket();

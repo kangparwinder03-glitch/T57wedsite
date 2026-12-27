@@ -4,7 +4,10 @@ const FOOD=[["Starters",[["Starters",[["Antipasto Misto","Mixed Antipasti","Mixe
 const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:00"], ["16:00", "21:30"], ["16:00", "21:30"]];
 // 📅 Special open & closed days, set on the till (⭐ Manager → Website manager): [{d:"2026-12-24",open:true,from:"12:00",to:"20:00",why:"Christmas Eve"}].
 // They arrive with the menu and win over HOURS for their date (hours table, "Open today", booking times).
-let SP=[],onSpDays=()=>{};
+// Festive days, used unless the till has its own entry for that date. late:true shows "till late"; last = the last online booking time that day (else LAST_BOOK minutes before "to").
+const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,last:"22:00",why:"New Year's Eve"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
+const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
+let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
 const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
 // Large parties (Dec 2026): a deposit a head, paid by card from the link in the "Your table is confirmed" email (keep the
@@ -30,19 +33,24 @@ if($("tabs")){$("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="butt
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){FOOD_PICKED=true;showCourse(+b.dataset.i)}});
 showCourse(0)}
 
-// seasonal look: Christmas (gold frame, candlelight glints, Santa on the offer card, Buon Natale) 1 Dec to 3 Jan, Valentine's (falling hearts) 7 to 14 Feb, by the UK date.
+// seasonal look: Valentine's (falling hearts) 7 to 14 Feb, by the UK date. Christmas (Buon Natale, Santa on the offer) shows only when it's picked on the till.
 // The till's App manager can pick another: its choice (app.theme) arrives with the menu and replaces this.
 function setTheme(t){const r=document.documentElement;r.classList.toggle("xmas",t==="christmas");r.classList.toggle("vday",t==="valentine");if(!$("snow"))return;
   $("snow").innerHTML=t==="christmas"?Array.from({length:18},(_,i)=>{const z=2+(i*7)%3;return `<i style="left:${(i*37+11)%96+2}%;top:${(i*53+7)%88+4}%;width:${z}px;height:${z}px;animation-duration:${5+(i*911)%5}s;animation-delay:-${(i*530)%7}s"></i>`}).join("")
     :t==="valentine"?Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${11+(i*7)%9}px;animation-duration:${9+(i*911)%7}s;animation-delay:-${(i*530)%9}s">❤</i>`).join(""):""}
 {const md=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}).slice(5);
- setTheme(md>="12-01"||md<="01-03"?"christmas":md>="02-07"&&md<="02-14"?"valentine":"")}
+ setTheme(md>="02-07"&&md<="02-14"?"valentine":"")}
 
 // The till is the hub: dishes, prices, specials, the takeaway discount and Deals & offers all come live from it.
 // A dish or price changed on the till shows here on the next page load. If the till can't be reached, the copy above stays.
 const COURSE={"Specials":"Specials","Starters":"Starters","Garlic Pizzas":"Pizza","Pizza":"Pizza","Pasta":"Pasta & Risotto","Risotto":"Pasta & Risotto",
   "Poultry":"Mains","Meat":"Mains","Fish":"Mains","Sides":"Sides & Sauces","Sauces & Extras":"Sides & Sauces","Children":"Children","Desserts":"Desserts"};
-function liveMenu(m){if(!$("tabs"))return;
+// home page: the few dishes shown there follow the till's names, prices and descriptions; one that's off the menu is hidden
+function homeMenu(){const all=FOOD.flatMap(c=>c[1].flatMap(s=>s[1]));
+  document.querySelectorAll("#homeMenu .dish").forEach(el=>{const x=all.find(d=>d[0].toLowerCase()===el.dataset.n.toLowerCase());el.hidden=!x;if(!x)return;
+    el.querySelector(".p").textContent=money(x[3]);const t=x[2]||x[1];if(t)el.querySelector(".en").textContent=t});
+  document.querySelectorAll("#homeMenu .col").forEach(c=>c.hidden=!c.querySelector(".dish:not([hidden])"))}
+function liveMenu(m){if(!$("tabs")&&!$("homeMenu"))return;
   if(!Array.isArray(m.cats)||!m.cats.length)return;
   const out=[],order=["Specials",...FOOD.map(c=>c[0])],starter=[];
   m.cats.forEach(([cat,list])=>{if(!Array.isArray(list))return;
@@ -51,6 +59,7 @@ function liveMenu(m){if(!$("tabs"))return;
   if(!out.length)return;
   const rank=c=>{const i=order.indexOf(c);return i<0?order.length:i};out.sort((a,b)=>rank(a[0])-rank(b[0]));
   const was=FOOD[FOOD_NOW]&&FOOD[FOOD_NOW][0];FOOD.length=0;out.forEach(c=>FOOD.push(c));
+  if($("homeMenu"))return homeMenu();
   $("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${i}">${esc(c[0])}</button>`).join("");
   showCourse(FOOD_PICKED?Math.max(0,FOOD.findIndex(c=>c[0]===was)):0);   // today's specials first, unless a tab was already picked
   if(starter.length)$("pastaStarter").textContent=money(Math.min(...starter));
@@ -69,7 +78,7 @@ function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(type
   txt("wTag",w.tagline);txt("wIntro",w.intro);txt("wOffLine",w.offerLine);txt("wOffFine",w.offerFine);txt("wMenuNote",w.menuNote);
   txt("wAboutT",w.aboutTitle);
   if(typeof w.about==="string"&&w.about.trim()&&$("wAbout")){const el=$("wAbout");el.textContent="";w.about.trim().split(/\n\s*\n|\n/).forEach(t=>{if(!t.trim())return;const p=document.createElement("p");p.textContent=t.trim();el.append(p)})}note("wHoursNote",w.hoursNote);
-  if(Array.isArray(w.days)){SP=w.days.filter(x=>x&&typeof x.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&(!x.open||/^\d\d:\d\d$/.test(x.from)&&/^\d\d:\d\d$/.test(x.to)));try{drawHours()}catch(e){}try{onSpDays()}catch(e){}}note("wBookNote",w.bookNote);
+  if(Array.isArray(w.days)){SP=withFest(w.days.filter(x=>x&&typeof x.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&(!x.open||/^\d\d:\d\d$/.test(x.from)&&/^\d\d:\d\d$/.test(x.to))));try{drawHours()}catch(e){}try{onSpDays()}catch(e){}}note("wBookNote",w.bookNote);
   if(Array.isArray(w.tiles)&&$("wTiles"))[...$("wTiles").children].forEach((li,i)=>{const t=w.tiles[i]||{};
     if(typeof t.t==="string"&&t.t.trim())li.querySelector("h3").textContent=t.t.trim();if(typeof t.p==="string"&&t.p.trim())li.querySelector("p").textContent=t.p.trim()});
   const L=w.links||{},ok=u=>typeof u==="string"&&/^https:\/\//i.test(u);
@@ -102,11 +111,11 @@ const today=new Date().getDay();
 function drawHours(){const ukT=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),soon=new Date(ukT+"T12:00:00");soon.setDate(soon.getDate()+56);
   const end=soon.toLocaleDateString("en-CA"),sp=SP.filter(x=>x.d>=ukT&&x.d<=end).slice(0,8);
   if($("hrs"))$("hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=HOURS[d];return `<tr class="${d===today?"today":""}"><td>${DAYS[d]}</td><td>${h?t12(h[0])+" – "+t12(h[1]):"Closed"}</td></tr>`}).join("")+
-    (sp.length?`<tr><td colspan="2" style="padding-top:12px;text-align:left"><b>Special days</b></td></tr>`+sp.map(x=>`<tr class="${x.d===ukT?"today":""}"><td>${esc(new Date(x.d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}${x.why?`<br><small>${esc(x.why)}</small>`:""}</td><td>${x.open?t12(x.from)+" – "+t12(x.to):"Closed"}</td></tr>`).join(""):"");
+    (sp.length?`<tr><td colspan="2" style="padding-top:12px;text-align:left"><b>Special days</b></td></tr>`+sp.map(x=>`<tr class="${x.d===ukT?"today":""}"><td>${esc(new Date(x.d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}${x.why?`<br><small>${esc(x.why)}</small>`:""}</td><td>${x.open?t12(x.from)+(x.late?" till late":" – "+t12(x.to)):"Closed"}</td></tr>`).join(""):"");
   // the same words as the app: "Open now until 9pm", "Open today from 4:30pm", "Closed today · open Thursday from 4:30pm"
   const uk=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/London"})),mins=uk.getHours()*60+uk.getMinutes();
-  const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b},h=hoursOn(ukT);let line="";
-  if(h&&mins<toMin(h[1]))line=mins>=toMin(h[0])?`Open now until ${t12(h[1])}`:`Open today from ${t12(h[0])}`;
+  const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b},h=hoursOn(ukT),late=!!(SP.find(x=>x.d===ukT)||{}).late;let line="";
+  if(h&&(late||mins<toMin(h[1])))line=mins>=toMin(h[0])?(late?"Open now till late":`Open now until ${t12(h[1])}`):`Open today from ${t12(h[0])}${late?" till late":""}`;
   else for(let i=1;i<=14;i++){const n=new Date(ukT+"T12:00:00");n.setDate(n.getDate()+i);const k=n.toLocaleDateString("en-CA"),o=hoursOn(k);
     if(o){line=`${h?"Closed now":"Closed today"} · open ${i===1?"tomorrow":i<7?DAYS[n.getDay()]:n.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})} from ${t12(o[0])}`;break}}
   document.querySelectorAll(".qOpen").forEach(el=>el.textContent=line)}
@@ -140,7 +149,7 @@ function slots(){
     $("bTime").innerHTML=`<option value="">${part?"Full for "+size+" that day online: please call us":"Online booking is full that day: please call us"}</option>`;return}
   const h=hoursOn(v);
   if(!h){const x=SP.find(y=>y.d===v);$("bTime").innerHTML=`<option value="">Closed that day${x&&x.why?" ("+esc(x.why)+")":""}</option>`;return}
-  const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),e=toM(h[1])-LAST_BOOK;if(e<s)e=s;
+  const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),last=(SP.find(y=>y.d===v)||{}).last,e=last?toM(last):toM(h[1])-LAST_BOOK;if(e<s)e=s;
   const now=new Date(),isToday=v===ymd(now),nowM=now.getHours()*60+now.getMinutes()+60;
   const shut=(BKD.find(y=>y.d===v)||{}).times,no=Array.isArray(shut)?shut:[];   // times the till closed online that day
   const out=[];for(let m=s;m<=e;m+=30){if(isToday&&m<nowM)continue;const t=pad(Math.floor(m/60))+":"+pad(m%60);if(!no.includes(t))out.push(t)}
@@ -193,8 +202,8 @@ $("bk").addEventListener("submit",async e=>{
       <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
       <p class="small">It isn't a booking yet.${DEPOSIT_PP?` A £${DEPOSIT_PP*r.size} deposit is required (£${DEPOSIT_PP} per person).`:""} We'll get in contact with you. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
-      <p>We've received your booking for <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
-      <p class="small">It isn't confirmed until we get back to you, usually within a few hours. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
+      <p><b>Your booking has been confirmed</b>: <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>. See you then!</p>
+      <p class="small">${r.email?"We've emailed you the details. ":""}If your plans change, please call us on 01282 816554. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
       ${ref?`<div class="preApp"><p class="small" style="margin:14px 0 2px">Your booking reference</p><div class="preRef">${esc(ref)}</div>
       <p><b>Pre-order your food</b> and it'll be ready to go when you arrive. You pay at the table as usual. You can do it now, or any time up to an hour before with this reference.</p>
       <p><a class="btn" href="preorder.html?ref=${encodeURIComponent(ref)}">Pre-order food</a></p></div>`:""}</div>`;   // pre-ordering on the website: preorder.html
