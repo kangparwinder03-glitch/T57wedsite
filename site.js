@@ -131,7 +131,7 @@ $("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button"
   +`<button type="button" data-n="big" aria-pressed="false" style="width:auto;padding:0 12px">${MAX_PARTY+1}+</button>`;
 $("bBig").innerHTML=Array.from({length:MAX_ENQUIRY-MAX_PARTY},(_,i)=>`<option>${i+MAX_PARTY+1}</option>`).join("");
 const bigNote=()=>{const n=+$("bBig").value||MAX_PARTY+1;$("bigNote").innerHTML="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet."
-  +(depFor(n)?` <b>A deposit of £${DEPOSIT_PP} per person is required for ${DEPOSIT_FROM} or more</b> (£${DEPOSIT_PP*n} for ${n} guests). It's taken off your bill at the end of your meal, and refundable if you cancel at least 72 hours before.`:"")+" We'll get in contact with you."};
+  +(depFor(n)?` <b>A deposit of £${DEPOSIT_PP} per person is required for ${DEPOSIT_FROM} or more</b> (£${DEPOSIT_PP*n} for ${n} guests). It's taken off your bill at the end of your meal, and refundable if you cancel at least 48 hours before.`:"")+" We'll get in contact with you."};
 bigNote();
 const big=()=>size>MAX_PARTY;
 const setGo=()=>{$("bGo").textContent=big()?"Send enquiry":"Send booking"};
