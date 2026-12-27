@@ -12,7 +12,7 @@ const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:nul
 const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
 // Large parties (Dec 2026): a deposit a head for parties of DEPOSIT_FROM or more (none for smaller), paid by card from the
 // link in the "Your table is confirmed" email. Keep the same as the till's ⭐ Manager → Settings "Online deposit". 0 = no deposit.
-const DEPOSIT_PP=20, DEPOSIT_FROM=10;   // groups this big also pre-order their food
+const DEPOSIT_PP=10, DEPOSIT_FROM=10;   // groups this big also pre-order their food
 const depFor=n=>n>=DEPOSIT_FROM?DEPOSIT_PP:0;
 const BOOKING={"url": "https://uzrkewizkqdnqpovwune.supabase.co", "key": "sb_publishable_Hix2EgA_xpjxMYFvmarVIQ_Hj0qx3YM"};   // null in the preview
 const $=id=>document.getElementById(id);
