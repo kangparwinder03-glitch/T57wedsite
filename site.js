@@ -12,7 +12,7 @@ const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:nul
 const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
 // Large parties (Dec 2026): a deposit a head for parties of DEPOSIT_FROM or more (none for smaller), paid by card from the
 // link in the "Your table is confirmed" email. Keep the same as the till's ⭐ Manager → Settings "Online deposit". 0 = no deposit.
-const DEPOSIT_PP=20, DEPOSIT_FROM=11;
+const DEPOSIT_PP=20, DEPOSIT_FROM=10;   // groups this big also pre-order their food
 const depFor=n=>n>=DEPOSIT_FROM?DEPOSIT_PP:0;
 const BOOKING={"url": "https://uzrkewizkqdnqpovwune.supabase.co", "key": "sb_publishable_Hix2EgA_xpjxMYFvmarVIQ_Hj0qx3YM"};   // null in the preview
 const $=id=>document.getElementById(id);
@@ -131,7 +131,7 @@ $("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button"
   +`<button type="button" data-n="big" aria-pressed="false" style="width:auto;padding:0 12px">${MAX_PARTY+1}+</button>`;
 $("bBig").innerHTML=Array.from({length:MAX_ENQUIRY-MAX_PARTY},(_,i)=>`<option>${i+MAX_PARTY+1}</option>`).join("");
 const bigNote=()=>{const n=+$("bBig").value||MAX_PARTY+1;$("bigNote").innerHTML="For "+(MAX_PARTY+1)+" or more this is an enquiry, not a booking yet."
-  +(depFor(n)?` <b>A deposit of £${DEPOSIT_PP} per person is required for ${DEPOSIT_FROM} or more</b> (£${DEPOSIT_PP*n} for ${n} guests). It's taken off your bill at the end of your meal, and refundable if you cancel at least 48 hours before.`:"")+" We'll get in contact with you."};
+  +(depFor(n)?` <b>A deposit of £${DEPOSIT_PP} per person is required for ${DEPOSIT_FROM} or more</b> (£${DEPOSIT_PP*n} for ${n} guests). It's taken off your bill at the end of your meal, and refundable if you cancel at least 48 hours before. <b>A pre-order of your food is also required.</b>`:"")+" We'll get in contact with you."};
 bigNote();
 const big=()=>size>MAX_PARTY;
 const setGo=()=>{$("bGo").textContent=big()?"Send enquiry":"Send booking"};
@@ -201,7 +201,7 @@ $("bk").addEventListener("submit",async e=>{
     }
     if(big()){$("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
-      <p class="small">It isn't a booking yet.${depFor(r.size)?` A £${DEPOSIT_PP*r.size} deposit is required (£${DEPOSIT_PP} per person).`:""} We'll get in contact with you. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
+      <p class="small">It isn't a booking yet.${depFor(r.size)?` A £${DEPOSIT_PP*r.size} deposit and a pre-order of your food are required (£${DEPOSIT_PP} per person).`:""} We'll get in contact with you. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p></div>`;return}
     $("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p><b>Your booking has been confirmed</b>: <b>${r.size} ${r.size===1?"guest":"guests"}</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>. See you then!</p>
       <p class="small">${r.email?"We've emailed you the details. ":""}If your plans change, please call us on 01282 816554. ${BOOKING?"":'<span class="flag">preview: nothing was sent</span>'}</p>
