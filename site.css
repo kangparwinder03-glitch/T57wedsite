@@ -274,6 +274,9 @@ a.notice:hover{background:var(--wine-hi)}
 /* ---- separate pages (Menu, Book a table, Find us, About us) ---- */
 .bar nav a[aria-current="page"]{color:var(--wine);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 @media (max-width:640px){.bar .wrap{flex-wrap:wrap;row-gap:6px}.bar nav{display:flex;order:3;width:100%;justify-content:space-around;gap:8px;font-size:15px;padding:2px 0 4px}.bar nav a{padding:6px 4px}}
+/* "À la carte" stays on one line on the smallest phones */
+.bar nav a{white-space:nowrap}
+@media (max-width:360px){.bar nav{gap:4px;font-size:14px}.bar nav a{padding:6px 2px}}
 .phead{position:relative;overflow:hidden;background:#1A3327;color:#F3EAD8;text-align:center}
 .phead .wrap{display:grid;justify-items:center;gap:6px;padding-block:34px 30px}
 .phead .caps{color:#D9E2CC;letter-spacing:.3em}
