@@ -449,7 +449,7 @@ function go(){keepFind();
     find({name:me.name,date:me.date,ph:me.ph})}}
 async function find(q){
   if(busy)return;ferr="";busy=true;if(!bk)drawFind();
-  try{const j=await api({a:"bkfind",...q});gotBooking(j.bk)}
+  try{const j=await api({a:"bkfind",...q});busy=false;gotBooking(j.bk)}   // not busy any more before drawing, or Save says "Saving…" and Remove is greyed out
   catch(e){ferr=e.message;busy=false;bk=null;drawFind();return}
   busy=false;
 }
