@@ -127,6 +127,17 @@ drawHours();
 // booking form
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+// A phone can hand back a saved older copy of this page (GitHub lets browsers keep one for 10 minutes, and a tab left open keeps
+// it for longer). When the page opens, or is come back to, ask for the real one; if its site.js is newer, open that instead.
+// Never while someone has started typing, and only once per version, so it can't go round in circles.
+if($("bk")&&/^https?:$/.test(location.protocol)){
+  const ver=t=>+((/site\.js\?v=(\d+)/.exec(t)||[])[1]||0),tag=document.querySelector('script[src*="site.js"]'),mineV=tag?ver(tag.getAttribute("src")):0;let last=0;
+  const typed=()=>["bName","bPhone","bEmail","bNotes"].some(i=>$(i)&&$(i).value)||!$("bk");
+  const check=async()=>{if(!mineV||Date.now()-last<60000||typed())return;last=Date.now();
+    try{const r=await fetch(location.pathname,{cache:"no-store"});if(!r.ok)return;const n=ver(await r.text()),u=new URL(location.href);
+      if(n>mineV&&u.searchParams.get("v")!==String(n)&&!typed()){u.searchParams.set("v",n);location.replace(u)}}catch(e){}};
+  check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
+}
 if($("bk")){
 let size=2;
 $("bSize").innerHTML=Array.from({length:MAX_PARTY},(_,i)=>`<button type="button" data-n="${i+1}" aria-pressed="${i+1===size}">${i+1}</button>`).join("")
