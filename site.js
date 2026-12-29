@@ -9,7 +9,7 @@ const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:tr
 const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
 let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
-const LAST_BOOK=90, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
+const LAST_BOOK=30, MAX_PARTY=6, BOOK_DAYS_AHEAD=90, MAX_ENQUIRY=20;
 // Large parties (Dec 2026): a deposit a head for parties of DEPOSIT_FROM or more (none for smaller), paid by card from the
 // link in the "Your table is confirmed" email. Keep the same as the till's ⭐ Manager → Settings "Online deposit". 0 = no deposit.
 const DEPOSIT_PP=10, DEPOSIT_FROM=10;   // groups this big also pre-order their food
