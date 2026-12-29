@@ -5,7 +5,7 @@ const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:0
 // 📅 Special open & closed days, set on the till (⭐ Manager → Website manager): [{d:"2026-12-24",open:true,from:"12:00",to:"20:00",why:"Christmas Eve"}].
 // They arrive with the menu and win over HOURS for their date (hours table, "Open today", booking times).
 // Festive days, used unless the till has its own entry for that date. late:true shows "till late"; last = the last online booking time that day (else LAST_BOOK minutes before "to").
-const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,last:"22:00",why:"New Year's Eve"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
+const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,last:"21:00",why:"New Year's Eve"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
 const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
 let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
