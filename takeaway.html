@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trattoria57.co.uk/og-image.png?v=2">
 <title>Order takeaway · Trattoria 57, Barnoldswick</title>
-<meta name="description" content="Order Trattoria 57 takeaway online for collection. Pay by card, Apple Pay or Google Pay, or cash when you collect.">
+<meta name="description" content="Order Trattoria 57 takeaway online for collection. Pay by card, Apple Pay or Google Pay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:wght@400;500;600;700&display=swap">
@@ -304,7 +304,7 @@ body{font-size:16px;line-height:1.5}
   <span class="caps">Collection offer</span>
   <b id="offTop">Order online, collect from us</b>
   <p id="offSub" hidden>Not sides or sauces. Taken off automatically.</p>
-  <ul class="how"><li>✓ Pick a collection time</li><li>✓ Card, Apple Pay, Google Pay</li><li>✓ Or pay cash when you collect</li></ul>
+  <ul class="how"><li>✓ Pick a collection time</li><li>✓ Card, Apple Pay, Google Pay</li><li id="offCash" hidden>✓ Or pay cash when you collect</li></ul>
 </div>
 <div class="rush" id="rush" role="note" hidden><div><b>Extremely busy today: allow at least <span id="rushT">1 hour</span></b><p>We recommend ordering ahead to avoid disappointment. Order now and pick your collection time.</p></div></div>
 <div class="al"><p><b>Food allergy?</b> Please tell us in the order note, or call <a href="tel:+441282816554">01282 816554</a> before you order. Halal options available. Gluten free options available, including gluten free pizza bases (+£2.00). <span style="white-space:nowrap"><span class="veg" aria-hidden="true" style="margin-left:0">V</span> vegetarian.</span></p></div>
@@ -644,6 +644,7 @@ async function load(quiet){
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");
     $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"We're not taking online orders right now.";
     st.className="status "+(M.open&&free.length?"open":"shut");
+    $("offCash").hidden=!M.cash;   // only when the till is taking cash orders online
     if(M.tko){$("offTop").textContent=`${M.tko}% off every order`;$("offSub").hidden=false}else{$("offTop").textContent="Order online, collect from us";$("offSub").hidden=true}
     renderMenu();renderBasket();
   }catch(e){if(quiet)return;$("stTxt").textContent="Please call us on 01282 816554 to order.";$("menu").innerHTML=`<div class="notice">We couldn't load the menu. Please refresh, or call us on <a href="tel:+441282816554">01282 816554</a> to order.</div>`}
