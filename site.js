@@ -159,6 +159,8 @@ async function askFree(v,n,ts){
 }
 const mins=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
 const near=(list,t,k)=>list.slice().sort((a,b)=>Math.abs(mins(a)-mins(t))-Math.abs(mins(b)-mins(t))||mins(a)-mins(b)).slice(0,k).sort();
+// the nearest free time before and the nearest after (just one when only one side has any)
+const sides=(list,t)=>[list.filter(x=>x<t).sort().pop(),list.filter(x=>x>t).sort()[0]].filter(Boolean);
 const orList=a=>a.map(t12).join(" or ");
 const tNote=m=>{$("bTimeNote").textContent=m||"";$("bTimeNote").hidden=!m};
 let wanted="";   // the time they picked (or the usual 7pm), kept while the list is checked again
@@ -182,8 +184,8 @@ function slots(){
   $("bTime").innerHTML=list.map(t=>`<option value="${t}">${t12(t)}</option>`).join("");
   const w=out.includes(wanted)?wanted:out.includes("19:00")?"19:00":out[0];
   if(list.includes(w))$("bTime").value=w;
-  else{const n2=near(list,w,2);$("bTime").value=near(list,w,1)[0];
-    if(w===wanted)tNote(`${t12(w)} is full for ${size} that day. The nearest free ${n2.length>1?"times are":"time is"} ${n2.map(t12).join(" and ")}.`)}
+  else{const n2=sides(list,w);$("bTime").value=near(list,w,1)[0];
+    tNote(`${t12(w)} is full for ${size} that day. The nearest free ${n2.length>1?"times are":"time is"} ${n2.map(t12).join(" and ")}.`)}
   if(list.length<out.length&&$("bTimeNote").hidden)tNote(`Only times with a free table for ${size} are shown.`);
 }
 $("bTime").addEventListener("change",()=>{wanted=$("bTime").value;tNote("")});
@@ -227,7 +229,7 @@ $("bk").addEventListener("submit",async e=>{
       if(ans===null){   // someone took the last table while they were typing: check the times again and suggest the nearest
         wanted=r.time;delete FREE[fKey(r.date,r.size)];slots();for(let i=0;i<55&&!FREE[fKey(r.date,r.size)];i++)await new Promise(z=>setTimeout(z,100));
         $("bGo").disabled=false;setGo();tNote("");
-        const F=FREE[fKey(r.date,r.size)],left=F&&F.free?near(F.free.filter(t=>t!==r.time),r.time,2):[];
+        const F=FREE[fKey(r.date,r.size)],left=F&&F.free?sides(F.free,r.time):[];
         return err(left.length?`Sorry, ${t12(r.time)} has just been taken for ${r.size}. We still have ${orList(left)} that day. We've changed the time to ${t12($("bTime").value)}: press Send booking again, or pick another.`
           :`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another ${F&&F.free?"day":"time"}, or call us on 01282 816554.`)}
       if(ans!==true)throw new Error("refused");
