@@ -139,14 +139,31 @@ const big=()=>size>MAX_PARTY;
 const setGo=()=>{$("bGo").textContent=big()?"Send enquiry":"Send booking"};
 $("bSize").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   size=b.dataset.n==="big"?+$("bBig").value:+b.dataset.n;$("bigBox").hidden=b.dataset.n!=="big";
-  [...$("bSize").children].forEach(x=>x.setAttribute("aria-pressed",x===b));setGo();if(typeof slots==="function"&&BKD.length)slots()});
-$("bBig").addEventListener("change",()=>{size=+$("bBig").value;bigNote();setGo();if(BKD.length)slots()});
+  [...$("bSize").children].forEach(x=>x.setAttribute("aria-pressed",x===b));setGo();slots()});
+$("bBig").addEventListener("change",()=>{size=+$("bBig").value;bigNote();setGo();slots()});
 // 📅 days the till has switched online booking off for, or whose online bookings are used up (⭐ Manager → Website manager):
 // [{d:"2026-12-24",full:true}] (every party size) or [{d:"2026-12-24",sizes:[1,2,3,4]}] (only those sizes, e.g. the 2- and
 // 4-seaters are gone but 6-seaters are left). They show as "please call us". The booking itself is checked again when it's sent.
 let BKD=[];
 const bkFull=(v,n)=>{const x=BKD.find(y=>y.d===v);return !!x&&(x.full!==false&&!Array.isArray(x.sizes)||Array.isArray(x.sizes)&&x.sizes.includes(n))};
+// ⏱ only the times that still have a table for this date and party size (the database's t57_free_times, the same rules as the
+// booking itself). While it's asking, the times say "Checking…"; no answer in 5 seconds (or an error) = every time shows, as
+// before, and the booking is still checked when it's sent.
+let FREE={},freeAt=0;const fKey=(v,n)=>v+"|"+n;
+async function askFree(v,n,ts){
+  const k=fKey(v,n),mine=++freeAt,stop=new AbortController(),tm=setTimeout(()=>stop.abort(),5000);let a=null;
+  try{const x=await fetch(BOOKING.url+"/rest/v1/rpc/t57_free_times",{method:"POST",signal:stop.signal,headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},body:JSON.stringify({d:v,n,ts})});
+    if(x.ok)a=await x.json()}catch(e){}
+  clearTimeout(tm);FREE[k]={at:Date.now(),free:Array.isArray(a)?a:null};
+  if(mine===freeAt&&$("bDate")&&$("bDate").value===v&&size===n)slots();
+}
+const mins=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
+const near=(list,t,k)=>list.slice().sort((a,b)=>Math.abs(mins(a)-mins(t))-Math.abs(mins(b)-mins(t))||mins(a)-mins(b)).slice(0,k).sort();
+const orList=a=>a.map(t12).join(" or ");
+const tNote=m=>{$("bTimeNote").textContent=m||"";$("bTimeNote").hidden=!m};
+let wanted="";   // the time they picked (or the usual 7pm), kept while the list is checked again
 function slots(){
+  tNote("");
   const v=$("bDate").value;if(!v){$("bTime").innerHTML="";return}
   if(bkFull(v,size)){const x=BKD.find(y=>y.d===v),part=Array.isArray(x.sizes)&&!x.full;
     $("bTime").innerHTML=`<option value="">${part?"Full for "+size+" that day online: please call us":"Online booking is full that day: please call us"}</option>`;return}
@@ -156,10 +173,20 @@ function slots(){
   const now=new Date(),isToday=v===ymd(now),nowM=now.getHours()*60+now.getMinutes()+60;
   const shut=(BKD.find(y=>y.d===v)||{}).times,no=Array.isArray(shut)?shut:[];   // times the till closed online that day
   const out=[];for(let m=s;m<=e;m+=30){if(isToday&&m<nowM)continue;const t=pad(Math.floor(m/60))+":"+pad(m%60);if(!no.includes(t))out.push(t)}
-  const keep=$("bTime").value;
-  $("bTime").innerHTML=out.length?out.map(t=>`<option value="${t}">${t12(t)}</option>`).join(""):`<option value="">${no.length?"No online times left that day: please call us":"No times left today"}</option>`;
-  if(out.includes(keep))$("bTime").value=keep;else if(out.includes("19:00"))$("bTime").value="19:00";
+  if(!out.length){$("bTime").innerHTML=`<option value="">${no.length?"No online times left that day: please call us":"No times left today"}</option>`;return}
+  let list=out;
+  if(BOOKING&&!big()){const F=FREE[fKey(v,size)];
+    if(!F||Date.now()-F.at>60000){$("bTime").innerHTML=`<option value="">Checking which times are free…</option>`;askFree(v,size,out);return}
+    if(F.free)list=out.filter(t=>F.free.includes(t));
+    if(!list.length){$("bTime").innerHTML=`<option value="">Fully booked online for ${size} that day</option>`;tNote(`Sorry, we're fully booked online for ${size} that day. Please pick another day, or call us on 01282 816554.`);return}}
+  $("bTime").innerHTML=list.map(t=>`<option value="${t}">${t12(t)}</option>`).join("");
+  const w=out.includes(wanted)?wanted:out.includes("19:00")?"19:00":out[0];
+  if(list.includes(w))$("bTime").value=w;
+  else{const n2=near(list,w,2);$("bTime").value=near(list,w,1)[0];
+    if(w===wanted)tNote(`${t12(w)} is full for ${size} that day. The nearest free ${n2.length>1?"times are":"time is"} ${n2.map(t12).join(" and ")}.`)}
+  if(list.length<out.length&&$("bTimeNote").hidden)tNote(`Only times with a free table for ${size} are shown.`);
 }
+$("bTime").addEventListener("change",()=>{wanted=$("bTime").value;tNote("")});
 let datePicked=false;
 const firstOpen=()=>{let d=new Date();for(let i=0;i<21&&(!hoursOn(ymd(d))||bkFull(ymd(d),size));i++)d.setDate(d.getDate()+1);$("bDate").value=ymd(d);slots()};
 {const t=new Date(),mx=new Date();mx.setDate(mx.getDate()+BOOK_DAYS_AHEAD);$("bDate").min=ymd(t);$("bDate").max=ymd(mx);firstOpen()}
@@ -174,7 +201,7 @@ $("bk").addEventListener("submit",async e=>{
   const r={date:$("bDate").value,time:$("bTime").value,size,name:$("bName").value.trim(),phone:$("bPhone").value.trim(),email:$("bEmail").value.trim(),notes:$("bNotes").value.trim()};
   if(!r.date||r.date<$("bDate").min)return err("Please pick a date from today onwards.");
   if(bkFull(r.date,r.size))return err(`Sorry, online booking is full for ${r.size} that day. Please call us on 01282 816554, or pick another day.`);
-  if(!r.time)return err("We're closed then. Please pick another day.");
+  if(!r.time)return err(/Checking/.test($("bTime").textContent)?"One moment, we're checking which times are free.":/booked|call us|full/i.test($("bTime").textContent)?`Sorry, there are no online times left for ${r.size} that day. Please pick another day, or call us on 01282 816554.`:"We're closed then. Please pick another day.");
   if(!r.name)return err("Please add your name."),$("bName").focus();
   if(r.phone.replace(/\D/g,"").length<10)return err("Please add a phone number we can reach you on."),$("bPhone").focus();
   if(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))return err("That email doesn't look right."),$("bEmail").focus();
@@ -197,8 +224,12 @@ $("bk").addEventListener("submit",async e=>{
           slots();$("bGo").disabled=false;setGo();
           return err(`Sorry, online booking is now full for ${r.size} that day. Please call us on 01282 816554, or pick another day.`)}
         ref=ans.r==="ok"?String(ans.ref||""):"";ans=ans.r==="ok"?true:ans.r==="full"?null:false}
-      if(ans===null){$("bGo").disabled=false;setGo();
-        return err(`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another time, or call us on 01282 816554.`)}
+      if(ans===null){   // someone took the last table while they were typing: check the times again and suggest the nearest
+        wanted=r.time;delete FREE[fKey(r.date,r.size)];slots();for(let i=0;i<55&&!FREE[fKey(r.date,r.size)];i++)await new Promise(z=>setTimeout(z,100));
+        $("bGo").disabled=false;setGo();tNote("");
+        const F=FREE[fKey(r.date,r.size)],left=F&&F.free?near(F.free.filter(t=>t!==r.time),r.time,2):[];
+        return err(left.length?`Sorry, ${t12(r.time)} has just been taken for ${r.size}. We still have ${orList(left)} that day. We've changed the time to ${t12($("bTime").value)}: press Send booking again, or pick another.`
+          :`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another ${F&&F.free?"day":"time"}, or call us on 01282 816554.`)}
       if(ans!==true)throw new Error("refused");
     }
     if(big()){$("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
