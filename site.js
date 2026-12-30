@@ -5,7 +5,9 @@ const HOURS=[["16:00", "21:30"], ["16:30", "21:00"], null, null, ["16:30", "21:0
 // 📅 Special open & closed days, set on the till (⭐ Manager → Website manager): [{d:"2026-12-24",open:true,from:"12:00",to:"20:00",why:"Christmas Eve"}].
 // They arrive with the menu and win over HOURS for their date (hours table, "Open today", booking times).
 // Festive days, used unless the till has its own entry for that date. late:true shows "till late"; last = the last online booking time that day (else LAST_BOOK minutes before "to").
-const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,last:"21:00",why:"New Year's Eve"},{d:"2027-01-01",open:false,why:"New Year's Day"}];
+const FEST=[{d:"2026-12-26",open:false,why:"Boxing Day"},{d:"2026-12-31",open:true,from:"16:30",to:"21:00",late:true,last:"21:00",why:"New Year's Eve"},
+  // closed 1 to 7 January 2027 (the New Year poster), open again Friday 8th. takeaway.html has the same dates.
+  ...["01","02","03","04","05","06","07"].map(d=>({d:"2027-01-"+d,open:false,why:"New Year break"}))];
 const withFest=a=>a.concat(FEST.filter(f=>!a.some(x=>x.d===f.d))).sort((x,y)=>x.d<y.d?-1:1);
 let SP=withFest([]),onSpDays=()=>{};
 const hoursOn=k=>{const x=SP.find(y=>y.d===k);return x?(x.open?[x.from,x.to]:null):HOURS[new Date(k+"T12:00:00").getDay()]};
@@ -112,9 +114,13 @@ const t12=t=>{let[h,m]=t.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12|
 const today=new Date().getDay();
 // the normal week, then any special days in the next 8 weeks (closed on a normally open day, or open on a closed one)
 function drawHours(){const ukT=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),soon=new Date(ukT+"T12:00:00");soon.setDate(soon.getDate()+56);
-  const end=soon.toLocaleDateString("en-CA"),sp=SP.filter(x=>x.d>=ukT&&x.d<=end).slice(0,8);
+  const end=soon.toLocaleDateString("en-CA"),sp=[];
+  // closed days in a row for the same reason are one line: "Fri 1 Jan – Thu 7 Jan"
+  SP.filter(x=>x.d>=ukT&&x.d<=end).forEach(x=>{const l=sp[sp.length-1],n=new Date((l?l.to2||l.d:x.d)+"T12:00:00");n.setDate(n.getDate()+1);
+    if(l&&!l.open&&!x.open&&l.why&&l.why===x.why&&n.toLocaleDateString("en-CA")===x.d)l.to2=x.d;else sp.push({...x})});sp.splice(8);
+  const dShort=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
   if($("hrs"))$("hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=HOURS[d];return `<tr class="${d===today?"today":""}"><td>${DAYS[d]}</td><td>${h?t12(h[0])+" – "+t12(h[1]):"Closed"}</td></tr>`}).join("")+
-    (sp.length?`<tr><td colspan="2" style="padding-top:12px;text-align:left"><b>Special days</b></td></tr>`+sp.map(x=>`<tr class="${x.d===ukT?"today":""}"><td>${esc(new Date(x.d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}${x.why?`<br><small>${esc(x.why)}</small>`:""}</td><td>${x.open?t12(x.from)+(x.late?" till late":" – "+t12(x.to)):"Closed"}</td></tr>`).join(""):"");
+    (sp.length?`<tr><td colspan="2" style="padding-top:12px;text-align:left"><b>Special days</b></td></tr>`+sp.map(x=>`<tr class="${x.d===ukT?"today":""}"><td>${esc(dShort(x.d)+(x.to2?" – "+dShort(x.to2):""))}${x.why?`<br><small>${esc(x.why)}</small>`:""}</td><td>${x.open?t12(x.from)+(x.late?" till late":" – "+t12(x.to)):"Closed"}</td></tr>`).join(""):"");
   // the same words as the app: "Open now until 9pm", "Open today from 4:30pm", "Closed today · open Thursday from 4:30pm"
   const uk=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/London"})),mins=uk.getHours()*60+uk.getMinutes();
   const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b},h=hoursOn(ukT),late=!!(SP.find(x=>x.d===ukT)||{}).late;let line="";
