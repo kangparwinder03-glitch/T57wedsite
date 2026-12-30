@@ -61,6 +61,12 @@ function liveMenu(m){if(!$("tabs")&&!$("homeMenu"))return;
     if(!l.length)return;const c=COURSE[cat]||cat;let x=out.find(o=>o[0]===c);if(!x)out.push(x=[c,[]]);x[1].push([cat,l])});
   if(!out.length)return;
   const rank=c=>{const i=order.indexOf(c);return i<0?order.length:i};out.sort((a,b)=>rank(a[0])-rank(b[0]));
+  // the limited menu (8 to 11 January 2027; the service sends its dates and dishes): its own tab, first on those days, gone afterwards
+  const L=m.lim,ukD=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
+  if($("tabs")&&L&&Array.isArray(L.names)&&ukD<=L.to){
+    const x=["8–11 Jan",m.cats.map(([cat,list])=>[cat,list.filter(d=>L.names.includes(d.n)&&+d.p>0&&!/\(Starter\)$/i.test(d.n)).map(d=>[String(d.n),String(d.en||""),String(d.d||""),+d.p])]).filter(s=>s[1].length)],on=ukD>=L.from;
+    if(x[1].length){on?out.unshift(x):out.push(x);$("limNote").hidden=false;
+      $("limNote").textContent=(on?"Until Monday 11 January":"From Friday 8 to Monday 11 January")+" we're serving a shorter menu: all our starters, pizzas, sides and children's meals, and a selection of pasta. It's under “8–11 Jan” below. The full menu is back on Thursday 14 January."}}
   const was=FOOD[FOOD_NOW]&&FOOD[FOOD_NOW][0];FOOD.length=0;out.forEach(c=>FOOD.push(c));
   if($("homeMenu"))return homeMenu();
   $("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${i}">${esc(c[0])}</button>`).join("");

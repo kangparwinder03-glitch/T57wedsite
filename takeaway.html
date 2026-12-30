@@ -339,6 +339,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem("t57ta-"+k)||"nul
 const shownAt=Date.now();
 
 let M=null;                    // menu from the server
+let limDay=false;              // today has the limited menu
 let byN={};                    // dish name → dish
 let basket=(store.get("basket")||[]).filter(x=>x&&x.q>0&&(x.n||x.half||x.deal));   // dishes {n,ch,xl,ex}, half & half {half,cat,ex}, deals {deal,picks,ad}
 let noteOpen=new Set();      // basket lines with their note box open
@@ -383,7 +384,7 @@ function renderMenu(){
   if((M.deals||[]).length)sec.push(["Deals",M.deals.map(dealHtml).join(""),M.deals.length]);
   M.cats.forEach(([c,list])=>sec.push([c,(M.halves&&M.halves[c]?halfHtml(c):"")+list.map(dishHtml).join(""),list.length]));
   $("tabs").innerHTML=sec.map(([c,,k],i)=>`<a href="#c${i}">${esc(c)}<span>${k} ${k===1?"choice":"choices"}</span></a>`).join("");
-  $("menu").innerHTML=sec.map(([c,h],i)=>`<section class="cat" id="c${i}"><h2>${esc(c)}</h2>${CAT_NOTE[c]?`<p class="cn">${esc(CAT_NOTE[c])}</p>`:""}${h}</section>`).join("");
+  $("menu").innerHTML=(limDay?`<div class="notice">Until Monday 11 January we're serving a shorter menu: all our starters, pizzas, sides and children's meals, and a selection of pasta. The full menu is back on Thursday 14 January.</div>`:"")+sec.map(([c,h],i)=>`<section class="cat" id="c${i}"><h2>${esc(c)}</h2>${CAT_NOTE[c]?`<p class="cn">${esc(CAT_NOTE[c])}</p>`:""}${h}</section>`).join("");
   spy();filter();
 }
 const inBasket=f=>basket.filter(f).reduce((a,b)=>a+b.q,0);
@@ -639,7 +640,11 @@ async function load(quiet){
     const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),shut=today>="2027-01-01"&&today<="2027-01-07"?"our New Year break, back on Friday 8 January":{"2026-12-26":"Boxing Day"}[today];
     if(shut&&!((j.web||{}).days||[]).some(x=>x.d===today)){j.open=false;j.why=`We're closed today for ${shut}.`}
     j.day=today;if(j.busy===undefined&&today==="2026-12-24")j.busy=60;   // until the service sends it
-    M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
+    M=j;M.addons=M.addons||{};M.halves=M.halves||{};M.deals=M.deals||[];
+    // the limited menu (8 to 11 January 2027): the service sends its dates and dishes, and refuses anything else on those days
+    limDay=!!(M.lim&&today>=M.lim.from&&today<=M.lim.to);
+    if(limDay)M.cats=M.cats.map(([c,l])=>[c,l.filter(x=>M.lim.names.includes(x.n))]).filter(x=>x[1].length);
+    byN={};M.cats.forEach(([,l])=>l.forEach(x=>byN[x.n]=x));(M.extra||[]).forEach(x=>byN[x.n]=x);
     busyDay();
     const free=(M.slots||[]).filter(s=>!s.full),st=$("status");
     $("stTxt").textContent=M.why?M.why:free.length?`Ordering open · collect today ${ampm(free[0].t)} to ${ampm(free[free.length-1].t)}`:"We're not taking online orders right now.";
