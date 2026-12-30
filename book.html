@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <link rel="stylesheet" href="look.css?v=1">
 <link rel="stylesheet" href="glass.css?v=1">
 </head>
@@ -73,6 +73,7 @@
       <div class="f"><label for="bName">Your name</label><input id="bName" autocomplete="name" maxlength="60" required></div>
       <div class="f"><label for="bPhone">Phone</label><input id="bPhone" type="tel" autocomplete="tel" maxlength="30" required></div>
       <div class="f w"><label for="bEmail">Email <span class="small">(optional, for your confirmation)</span></label><input id="bEmail" type="email" autocomplete="email" maxlength="80"></div>
+      <div class="f w"><label class="mailme" for="bOffers"><input type="checkbox" id="bOffers"><span><b>Yes please, email me discount codes and special offers</b> from Trattoria 57. You can unsubscribe at any time. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></label></div>
       <div class="f w"><label for="bNotes">Anything we should know? <span class="small">(allergies, birthday, high chair)</span></label><textarea id="bNotes" maxlength="200"></textarea></div>
       <input id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="f w"><div class="err" id="bErr" role="alert"></div><button class="btn" type="submit" id="bGo">Send booking</button></div>
@@ -98,7 +99,7 @@
     </div>
   <nav class="fnav" aria-label="All pages"><a href="./">Home</a><a href="menu.html">À la carte</a><a href="book.html">Book a table</a><a href="preorder.html">Pre-order food</a><a href="find-us.html">Find us</a><a href="about.html">About us</a><a href="privacy.html">Privacy</a><span>© <span id="yr"></span> Trattoria 57</span></nav>
 </div></footer>
-<script src="site.js?v=32"></script>
+<script src="site.js?v=33"></script>
 <script src="visit.js?v=2" defer></script>
 </body>
 </html>

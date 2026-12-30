@@ -118,6 +118,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--olive);outline-o
 .sizes button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--on-olive)}
 .small{font-size:13px;color:var(--ink-soft)}
 .err{color:var(--wine);font-size:14px;min-height:1.2em}
+/* "email me offers" tick box (booking form; the takeaway page has the same in its own styles) */
+.mailme{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.45;color:var(--ink);cursor:pointer;padding:4px 0}
+.mailme input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--wine);cursor:pointer}
 .done{border:1px solid var(--rule);background:var(--field);border-radius:14px;padding:28px}
 .done h3{margin:0 0 6px;font-family:var(--f-display);font-size:30px;font-weight:600}
 .done .preRef{font-family:var(--f-display);font-weight:600;font-size:44px;letter-spacing:.18em;line-height:1.1}

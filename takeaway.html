@@ -151,6 +151,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--olive);outline-o
 .pay label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);font-weight:500;font-size:14px;background:var(--paper)}
 .pay label:has(input:checked){border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive)}
 .pay input{width:auto;margin-top:3px;accent-color:var(--olive)}
+.mailme{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.45;color:var(--ink);cursor:pointer;padding:4px 0}
+.mailme input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--wine);cursor:pointer}
 .pay small{display:block;color:var(--ink-soft);font-weight:400}
 .err{color:var(--wine);font-size:14px;font-weight:500;min-height:1.2em;margin:0}
 .small{font-size:13px;color:var(--ink-soft);margin:0}
@@ -536,6 +538,8 @@ function renderBasket(){
     <div class="f"><label for="dPhone">Phone number <span style="font-weight:400">(so we can call you about your order)</span></label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="07700 900123" value="${esc(me.phone||"")}"></div>
     <div class="f"><label for="dTime">Collection time today</label><select id="dTime">${M.slots.map(s=>`<option value="${s.t}"${s.full?" disabled":""}${s.t===pick?" selected":""}>${s.t}${s.full?" (full)":""}</option>`).join("")}</select></div>
     <div class="f"><label for="dNote">Note for the whole order <span style="font-weight:400">(optional: allergies, requests)</span></label><textarea id="dNote" maxlength="160">${esc(me.note||"")}</textarea></div>
+    <label class="mailme" for="dOffers"><input type="checkbox" id="dOffers"${me.offers?" checked":""}><span><b>Yes please, email me discount codes and special offers</b> from Trattoria 57. You can unsubscribe at any time. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
+    <div class="f" id="dMailBox"${me.offers?"":" hidden"}><label for="dMail">Your email <span style="font-weight:400">(for offers)</span></label><input id="dMail" type="email" inputmode="email" autocomplete="email" maxlength="80" value="${esc(me.email||"")}"></div>
     <div class="hp" aria-hidden="true"><label>Website<input id="dWeb" tabindex="-1" autocomplete="off"></label></div>
     <div class="pay" role="radiogroup" aria-label="How to pay">
       ${card?`<label><input type="radio" name="pay" value="card"${payPick==="card"?" checked":""}${overCap?" disabled":""}><span>Pay now by card<small>${overCap?`Card orders online can be up to £${M.cap}. Please call us for bigger orders.`:"Card, Apple Pay or Google Pay, on a secure Stripe page"}</small></span></label>`:""}
@@ -559,9 +563,15 @@ $("bView").addEventListener("click",e=>{
   if(t.id==="vResend"){resend();return}
   if(t.id==="vBack"){pending=null;step="details";errMsg="";renderBasket();return}
 });
+// 💌 "email me offers": the email box only shows when it's ticked. Neither is remembered on the device, so it's never pre-ticked.
+$("bView").addEventListener("change",e=>{if(e.target.id!=="dOffers")return;$("dMailBox").hidden=!e.target.checked;if(e.target.checked)$("dMail").focus()});
+const DB={url:"https://uzrkewizkqdnqpovwune.supabase.co",key:"sb_publishable_Hix2EgA_xpjxMYFvmarVIQ_Hj0qx3YM"};   // the same public key as BOOKING in site.js
+// sent once the order is accepted. keepalive = it still arrives while the page moves on to Stripe; it can never hold up an order.
+function joinOffers(){if(!me.offers||!me.email)return;try{fetch(DB.url+"/rest/v1/rpc/t57_offers_join",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:DB.key,Authorization:"Bearer "+DB.key},
+  body:JSON.stringify({r:{email:me.email,name:me.name,src:"takeaway"}})}).catch(()=>{})}catch(e){}}
 $("bView").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="code"){e.preventDefault();checkCode()}});
 function keepMe(){const g=id=>($(id)||{}).value;if(!$("dName"))return;const r=document.querySelector('input[name="pay"]:checked');
-  me={name:(g("dName")||"").trim(),phone:(g("dPhone")||"").trim(),pat:g("dTime")||"",note:(g("dNote")||"").trim(),pay:r?r.value:me.pay};store.set("me",{name:me.name,phone:me.phone,pay:me.pay})}
+  me={name:(g("dName")||"").trim(),phone:(g("dPhone")||"").trim(),pat:g("dTime")||"",note:(g("dNote")||"").trim(),pay:r?r.value:me.pay,offers:!!($("dOffers")||{}).checked,email:(g("dMail")||"").trim()};store.set("me",{name:me.name,phone:me.phone,pay:me.pay})}
 
 // A UK phone number (mobile or landline, +44 or 0…), tidied to "07700 900123" / "01282 816554"; "" if it isn't one.
 // The order service checks it the same way.
@@ -579,14 +589,15 @@ async function placeOrder(){
   me.phone=ph;store.set("me",{name:me.name,phone:me.phone,pay:me.pay});
   if(!me.pat){errMsg="Please pick a collection time.";renderBasket();return}
   busyDay();if(!M.slots.some(s=>s.t===me.pat)){errMsg=M.open?"That collection time is too soon now. Please check the new time and try again.":M.why;renderBasket();return}
+  if(me.offers&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(me.email)){errMsg=me.email?"That email doesn't look right.":"Please add your email so we can send you offers, or untick the offers box.";renderBasket();$("dMail").focus();return}
   if(!me.pay){errMsg="Please choose how to pay.";renderBasket();return}
   if(M.bot&&!bot){errMsg="Please tick the box to show you're not a robot.";renderBasket();return}
   busy=true;renderBasket();
   try{
     const j=await api({a:"order",lines:basket,name:me.name,phone:me.phone,pat:me.pat,note:me.note,pay:me.pay,web:($("dWeb")||{}).value||"",ms:Date.now()-shownAt,bot});
     if(!j.ok){errMsg=j.msg||"Something went wrong. Please try again.";if(/menu|refresh|sold out|full|collection time/i.test(errMsg))load(true)}
-    else if(j.url){store.set("last",j.id);location.href=j.url;return}
-    else if(j.code){pending={id:j.id,to:j.to};step="code"}
+    else if(j.url){joinOffers();store.set("last",j.id);location.href=j.url;return}
+    else if(j.code){joinOffers();pending={id:j.id,to:j.to};step="code"}
   }catch(e){errMsg=e.message}
   busy=false;bot="";renderBasket();
 }
