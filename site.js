@@ -240,6 +240,8 @@ $("bk").addEventListener("submit",async e=>{
   if(!r.name)return err("Please add your name."),$("bName").focus();
   if(r.phone.replace(/\D/g,"").length<10)return err("Please add a phone number we can reach you on."),$("bPhone").focus();
   if(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))return err("That email doesn't look right."),$("bEmail").focus();
+  const offers=$("bOffers").checked;   // optional, never ticked for them
+  if(offers&&!r.email)return err("Please add your email so we can send you offers, or untick the offers box."),$("bEmail").focus();
   if($("bHp").value)return;
   $("bGo").disabled=true;$("bGo").textContent="Sending…";
   let ref="";
@@ -266,6 +268,9 @@ $("bk").addEventListener("submit",async e=>{
         return err(left.length?`Sorry, ${t12(r.time)} has just been taken for ${r.size}. We still have ${orList(left)} that day. We've changed the time to ${t12($("bTime").value)}: press Send booking again, or pick another.`
           :`Sorry, we're fully booked for ${r.size} at ${t12(r.time)} that day. Please try another ${F&&F.free?"day":"time"}, or call us on 01282 816554.`)}
       if(ans!==true)throw new Error("refused");
+      // 💌 the booking is safely in: now add them to the offers list. Not waited for, so it can never hold up or break a booking.
+      if(offers)fetch(BOOKING.url+"/rest/v1/rpc/t57_offers_join",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:BOOKING.key,Authorization:"Bearer "+BOOKING.key},
+        body:JSON.stringify({r:{email:r.email,name:r.name,src:big()?"enquiry":"booking"}})}).catch(()=>{});
     }
     if(big()){$("bookArea").innerHTML=`<div class="done" role="status"><h3>Grazie, ${esc(r.name.split(" ")[0])}!</h3>
       <p>We've received your enquiry for <b>${r.size} guests</b> on <b>${esc(longDate(r.date))} at ${esc(t12(r.time))}</b>.</p>
