@@ -61,16 +61,18 @@ function liveMenu(m){if(!$("tabs")&&!$("homeMenu"))return;
     if(!l.length)return;const c=COURSE[cat]||cat;let x=out.find(o=>o[0]===c);if(!x)out.push(x=[c,[]]);x[1].push([cat,l])});
   if(!out.length)return;
   const rank=c=>{const i=order.indexOf(c);return i<0?order.length:i};out.sort((a,b)=>rank(a[0])-rank(b[0]));
-  // the limited menu (8 to 11 January 2027; the service sends its dates and dishes): its own tab, first on those days, gone afterwards
+  // the limited menu (8 to 11 January 2027; the service sends its dates and dishes): its own tab, next to Specials, first on those days, gone afterwards
   const L=m.lim,ukD=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
   if($("tabs")&&L&&Array.isArray(L.names)&&ukD<=L.to){
-    const x=["8–11 Jan",m.cats.map(([cat,list])=>[cat,list.filter(d=>L.names.includes(d.n)&&+d.p>0&&!/\(Starter\)$/i.test(d.n)).map(d=>[String(d.n),String(d.en||""),String(d.d||""),+d.p])]).filter(s=>s[1].length)],on=ukD>=L.from;
-    if(x[1].length){on?out.unshift(x):out.push(x);$("limNote").hidden=false;
-      $("limNote").textContent=(on?"Until Monday 11 January":"From Friday 8 to Monday 11 January")+" we're serving a shorter menu: all our starters, pizzas, sides and children's meals, and a selection of pasta. It's under “8–11 Jan” below. The full menu is back on Thursday 14 January."}}
+    const x=["8–11 Jan menu",m.cats.map(([cat,list])=>[cat,list.filter(d=>L.names.includes(d.n)&&+d.p>0&&!/\(Starter\)$/i.test(d.n)).map(d=>[String(d.n),String(d.en||""),String(d.d||""),+d.p])]).filter(s=>s[1].length)],on=ukD>=L.from;
+    if(x[1].length){out.splice(on?0:out.findIndex(c=>c[0]==="Specials")+1,0,x);$("limNote").hidden=false;
+      $("limNote").textContent=(on?"Until Monday 11 January":"From Friday 8 to Monday 11 January")+" we're serving a reduced menu: all our starters, pizzas, sides and children's meals, and a selection of pasta. It's under “8–11 Jan menu” below. The full menu is back on Thursday 14 January."}}
   const was=FOOD[FOOD_NOW]&&FOOD[FOOD_NOW][0];FOOD.length=0;out.forEach(c=>FOOD.push(c));
   if($("homeMenu"))return homeMenu();
   $("tabs").innerHTML=FOOD.map((c,i)=>`<button role="tab" type="button" data-i="${i}">${esc(c[0])}</button>`).join("");
-  showCourse(FOOD_PICKED?Math.max(0,FOOD.findIndex(c=>c[0]===was)):0);   // today's specials first, unless a tab was already picked
+  const jan=()=>{const i=FOOD.findIndex(c=>/^8–11 Jan/.test(c[0]));if(location.hash!=="#january"||i<0)return false;FOOD_PICKED=true;showCourse(i);$("tabs").scrollIntoView({block:"center"});return true};   // the pop-up's button
+  addEventListener("hashchange",jan);
+  if(!jan())showCourse(FOOD_PICKED?Math.max(0,FOOD.findIndex(c=>c[0]===was)):0);   // today's specials first, unless a tab was already picked
   if(starter.length)$("pastaStarter").textContent=money(Math.min(...starter));
 }
 function liveOffers(m){
@@ -99,12 +101,19 @@ function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(type
     const el=document.createElement(go?"a":"div");el.className="notice";el.id="notice";el.setAttribute("role","status");el.textContent=N.text;
     if(go){el.href=go[0];const s=document.createElement("span");s.className="go";s.textContent=go[1]+" ›";el.append(" ",s)}
     $("notice").replaceWith(el)}}
+// the reduced menu (8 to 11 January 2027) in a pop-up, once per visit until it ends. A pop-up switched on at the till shows instead.
+function limPop(m){const L=m.lim,t=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),P=(m.web||{}).pop;if(!L||!Array.isArray(L.names)||t>L.to||P&&P.on&&P.title)return;
+  const pasta=(m.cats.find(c=>c[0]==="Pasta")||[0,[]])[1].filter(d=>L.names.includes(d.n));
+  showPop({on:true,v:0,freq:"visit",tag:"8 to 11 January",title:"Our reduced menu",link:"jan",
+    text:`${t<L.from?"From 8 to 11 January":"Until Monday 11 January"} we're serving all our starters, pizzas, sides and children's meals${pasta.length?", plus these pastas:\n\n"+pasta.map(d=>d.n).join(", "):""}.\n\n${t<L.from?"We're closed from 1 to 7 January. ":""}The full menu is back on Thursday 14 January.`})}
 // 🎁 the till's pop-up offer: shown when the page opens (once per visit, once a day or every time, as set on the till)
 function showPop(P){if(!P||!P.on||!P.title)return;const key="t57pop:"+P.v+":"+P.title,day=new Date().toLocaleDateString("en-CA");
   try{if(P.freq==="visit"&&sessionStorage.getItem(key))return;if(P.freq==="day"&&localStorage.getItem(key)===day)return}catch(e){}
+  if(P.tag)document.querySelector("#pop .caps").textContent=P.tag;
   $("popT").textContent=P.title;$("popP").textContent=P.price||"";$("popP").hidden=!P.price;$("popD").textContent=P.text||"";$("popD").hidden=!P.text;
-  if(P.v>0){$("popImg").src="https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=pic&v="+encodeURIComponent(P.v);$("popImg").alt=P.title;$("popImg").hidden=false;$("popImg").onerror=()=>{$("popImg").hidden=true}}
-  const go={book:["book.html","Book a table"],menu:["menu.html","See the à la carte menu"],find:["find-us.html","Find us"],about:["about.html","About us"],tel:["tel:+441282816554","Call 01282 816554"]}[P.link];
+  $("popImg").style.display=P.v>0?"":"none";   // no picture: no empty box (the stylesheet shows it even when hidden)
+  if(P.v>0){$("popImg").src="https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=pic&v="+encodeURIComponent(P.v);$("popImg").alt=P.title;$("popImg").hidden=false;$("popImg").onerror=()=>{$("popImg").style.display="none"}}
+  const go={book:["book.html","Book a table"],menu:["menu.html","See the à la carte menu"],find:["find-us.html","Find us"],about:["about.html","About us"],tel:["tel:+441282816554","Call 01282 816554"],jan:["menu.html#january","See the reduced menu"]}[P.link];
   if(go){$("popGo").href=go[0];$("popGo").textContent=P.btn||go[1];$("popGo").hidden=false}
   const last=document.activeElement,close=()=>{$("pop").hidden=true;document.removeEventListener("keydown",esc_);try{last&&last.focus&&last.focus()}catch(e){}};
   const esc_=e=>{if(e.key==="Escape")close()};
@@ -112,7 +121,7 @@ function showPop(P){if(!P||!P.on||!P.title)return;const key="t57pop:"+P.v+":"+P.
   setTimeout(()=>{$("pop").hidden=false;$("popX").focus();try{if(P.freq==="visit")sessionStorage.setItem(key,"1");if(P.freq==="day")localStorage.setItem(key,day)}catch(e){}},700)}
 fetch("https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=menu").then(r=>r.json()).then(m=>{if(!m||!m.ok)return;
   if(m.tko>0&&$("tkoPct"))$("tkoPct").textContent=m.tko;   // the offer card says 15% until this answers
-  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}try{liveWeb(m.web)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}).catch(()=>{});
+  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}try{liveWeb(m.web)}catch(e){}try{limPop(m)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}).catch(()=>{});
 
 // hours
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -139,12 +148,13 @@ drawHours();
 // booking form
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-// A phone can hand back a saved older copy of this page (GitHub lets browsers keep one for 10 minutes, and a tab left open keeps
+// A phone can hand back a saved older copy of a page (GitHub lets browsers keep one for 10 minutes, and a tab left open keeps
 // it for longer). When the page opens, or is come back to, ask for the real one; if its site.js is newer, open that instead.
 // Never while someone has started typing, and only once per version, so it can't go round in circles.
-if($("bk")&&/^https?:$/.test(location.protocol)){
+if(/^https?:$/.test(location.protocol)){
+  const form=!!$("bk");
   const ver=t=>+((/site\.js\?v=(\d+)/.exec(t)||[])[1]||0),tag=document.querySelector('script[src*="site.js"]'),mineV=tag?ver(tag.getAttribute("src")):0;let last=0;
-  const typed=()=>["bName","bPhone","bEmail","bNotes"].some(i=>$(i)&&$(i).value)||!$("bk");
+  const typed=()=>form&&(["bName","bPhone","bEmail","bNotes"].some(i=>$(i)&&$(i).value)||!$("bk"));
   const check=async()=>{if(!mineV||Date.now()-last<60000||typed())return;last=Date.now();
     try{const r=await fetch(location.pathname,{cache:"no-store"});if(!r.ok)return;const n=ver(await r.text()),u=new URL(location.href);
       if(n>mineV&&u.searchParams.get("v")!==String(n)&&!typed()){u.searchParams.set("v",n);location.replace(u)}}catch(e){}};
