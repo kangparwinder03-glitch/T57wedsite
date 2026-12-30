@@ -528,11 +528,13 @@ const dishLines=(en,d)=>{en=String(en||"");d=String(d||"");const w=s=>s.toLowerC
 const fitBar=()=>{const b=document.querySelector(".bar");if(b)document.documentElement.style.setProperty("--barH",b.offsetHeight+"px")};fitBar();addEventListener("resize",fitBar);addEventListener("load",fitBar);   // the Jump to bar sits right under the top bar, so nothing peeks through the gap
 const isVeg=n=>/^(Pizza Vegetariana|Lasagna Vegetariana)( \(Starter\))?$/.test(n);
 const addFor=()=>guests.includes(who)?"Add for "+who:guests.length?"Add for the table":"Add to pre-order";
+// the limited menu (8 to 11 January 2027), by the day of the booking: the service sends its dates and dishes, and refuses anything else
+const limDay=()=>!!(M&&M.lim&&bk&&bk.date>=M.lim.from&&bk.date<=M.lim.to),onMenu=n=>!limDay()||M.lim.names.includes(n);
 function renderMenu(){
   const sec=[];
-  M.cats.forEach(([c,list])=>sec.push([c,(M.halves&&M.halves[c]?halfHtml(c):"")+list.map(dishHtml).join(""),list.length]));
+  M.cats.map(([c,l])=>[c,l.filter(x=>onMenu(x.n))]).filter(x=>x[1].length).forEach(([c,list])=>sec.push([c,(M.halves&&M.halves[c]?halfHtml(c):"")+list.map(dishHtml).join(""),list.length]));
   $("tabs").innerHTML=sec.map(([c,,k],i)=>`<a href="#c${i}">${esc(c)}<span>${k} ${k===1?"choice":"choices"}</span></a>`).join("");
-  $("menu").innerHTML=sec.map(([c,h],i)=>`<section class="cat" id="c${i}"><h2>${esc(c)}</h2>${CAT_NOTE[c]?`<p class="cn">${esc(CAT_NOTE[c])}</p>`:""}${h}</section>`).join("");
+  $("menu").innerHTML=(limDay()?`<div class="notice">Your booking is between 8 and 11 January, when we're serving a shorter menu: all our starters, pizzas, sides and children's meals, and a selection of pasta.</div>`:"")+sec.map(([c,h],i)=>`<section class="cat" id="c${i}"><h2>${esc(c)}</h2>${CAT_NOTE[c]?`<p class="cn">${esc(CAT_NOTE[c])}</p>`:""}${h}</section>`).join("");
   spy();filter();
 }
 const inPre=f=>lines.filter(f).reduce((a,b)=>a+b.q,0);
@@ -613,7 +615,7 @@ $("q").addEventListener("input",()=>{$("q").parentNode.classList.toggle("on",!!$
 
 // ---------- prices: a guide only (full menu prices, no takeaway discount); the restaurant's till does the bill ----------
 function billLines(L){const ad=ks=>Object.keys(ks||{}).filter(k=>M.addons[k]).map(k=>M.addons[k].p);
-  if(L.n){const x=byN[L.n];if(!x)return null;return [L.xl?x.xl:x.p,...ad(L.ex)]}
+  if(L.n){const x=byN[L.n];if(!x||!onMenu(L.n))return null;return [L.xl?x.xl:x.p,...ad(L.ex)]}
   if(L.half){const A=byN[L.half[0]],B=byN[L.half[1]];if(!A||!B)return null;return [Math.max(A.p,B.p),...ad(L.ex)]}return null}
 const unitOf=L=>{const b=billLines(L);return b?Math.round(b.reduce((s,x)=>s+x,0)*100)/100:0};
 const sumOf=ls=>Math.round(ls.reduce((a,l)=>a+unitOf(l)*l.q,0)*100)/100;
