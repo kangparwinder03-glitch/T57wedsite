@@ -53,6 +53,7 @@ function homeMenu(){const all=FOOD.flatMap(c=>c[1].flatMap(s=>s[1]));
   document.querySelectorAll("#homeMenu .dish").forEach(el=>{const x=all.find(d=>d[0].toLowerCase()===el.dataset.n.toLowerCase());el.hidden=!x;if(!x)return;
     el.querySelector(".p").textContent=money(x[3]);const t=x[2]||x[1];if(t)el.querySelector(".en").textContent=t});
   document.querySelectorAll("#homeMenu .col").forEach(c=>c.hidden=!c.querySelector(".dish:not([hidden])"))}
+let LIVE_KEY="";
 function liveMenu(m){if(!$("tabs")&&!$("homeMenu"))return;
   if(!Array.isArray(m.cats)||!m.cats.length)return;
   const out=[],order=["Specials",...FOOD.map(c=>c[0])],starter=[];
@@ -60,9 +61,10 @@ function liveMenu(m){if(!$("tabs")&&!$("homeMenu"))return;
     const l=list.filter(d=>d&&d.n&&+d.p>0&&!(/\(Starter\)$/i.test(d.n)&&starter.push(+d.p))).map(d=>[String(d.n),String(d.en||""),String(d.d||""),+d.p]);   // starter-size pastas: one line in the intro
     if(!l.length)return;const c=COURSE[cat]||cat;let x=out.find(o=>o[0]===c);if(!x)out.push(x=[c,[]]);x[1].push([cat,l])});
   if(!out.length)return;
+  const was0=JSON.stringify([out,starter,m.lim]);if(was0===LIVE_KEY)return;LIVE_KEY=was0;   // the same menu as the saved copy: nothing to redraw
   const rank=c=>{const i=order.indexOf(c);return i<0?order.length:i};out.sort((a,b)=>rank(a[0])-rank(b[0]));
   // the limited menu (8 to 11 January 2027; the service sends its dates and dishes): its own tab, next to Specials, first on those days, gone afterwards
-  const L=m.lim,ukD=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
+  const L=m.lim,ukD=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});if($("limNote"))$("limNote").hidden=true;
   if($("tabs")&&L&&Array.isArray(L.names)&&ukD<=L.to){
     const x=["8–11 Jan menu",m.cats.map(([cat,list])=>[cat,list.filter(d=>L.names.includes(d.n)&&+d.p>0&&!/\(Starter\)$/i.test(d.n)).map(d=>[String(d.n),String(d.en||""),String(d.d||""),+d.p])]).filter(s=>s[1].length)],on=ukD>=L.from;
     if(x[1].length){out.splice(on?0:out.findIndex(c=>c[0]==="Specials")+1,0,x);$("limNote").hidden=false;
@@ -100,7 +102,8 @@ function liveWeb(w){if(!w||typeof w!=="object")return;const txt=(id,v)=>{if(type
   const N=w.notice;if(N&&N.on&&N.text){const go={book:["book.html","Book a table"],menu:["menu.html","See the à la carte menu"],find:["find-us.html","Find us"],about:["about.html","About us"],tel:["tel:+441282816554","Call 01282 816554"]}[N.link];
     const el=document.createElement(go?"a":"div");el.className="notice";el.id="notice";el.setAttribute("role","status");el.textContent=N.text;
     if(go){el.href=go[0];const s=document.createElement("span");s.className="go";s.textContent=go[1]+" ›";el.append(" ",s)}
-    $("notice").replaceWith(el)}}
+    $("notice").replaceWith(el)}
+  else if($("notice"))$("notice").hidden=true}
 // the reduced menu (8 to 11 January 2027) in a pop-up, once per visit until it ends. A pop-up switched on at the till shows instead.
 function limPop(m){const L=m.lim,t=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),P=(m.web||{}).pop;if(!L||!Array.isArray(L.names)||t>L.to||P&&P.on&&P.title)return;
   const pasta=(m.cats.find(c=>c[0]==="Pasta")||[0,[]])[1].filter(d=>L.names.includes(d.n));
@@ -119,9 +122,12 @@ function showPop(P){if(!P||!P.on||!P.title)return;const key="t57pop:"+P.v+":"+P.
   const esc_=e=>{if(e.key==="Escape")close()};
   $("popX").onclick=close;$("pop").onclick=e=>{if(e.target.id==="pop")close()};$("popGo").onclick=close;document.addEventListener("keydown",esc_);
   setTimeout(()=>{$("pop").hidden=false;$("popX").focus();try{if(P.freq==="visit")sessionStorage.setItem(key,"1");if(P.freq==="day")localStorage.setItem(key,day)}catch(e){}},700)}
-fetch("https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=menu").then(r=>r.json()).then(m=>{if(!m||!m.ok)return;
+function fromTill(m){
   if(m.tko>0&&$("tkoPct"))$("tkoPct").textContent=m.tko;   // the offer card says 15% until this answers
-  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}try{liveWeb(m.web)}catch(e){}try{limPop(m)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}).catch(()=>{});
+  try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}try{liveWeb(m.web)}catch(e){}if(!m.snap)try{limPop(m)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}
+// till.js is the till's menu, offers and notice from the last hour (tools/ai-pages.mjs). They go in first, so the page doesn't jump when the live copy lands.
+if(window.T57_TILL)fromTill(window.T57_TILL);
+fetch("https://uzrkewizkqdnqpovwune.supabase.co/functions/v1/t57-takeway?a=menu").then(r=>r.json()).then(m=>{if(m&&m.ok)fromTill(m)}).catch(()=>{});
 
 // hours
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
