@@ -30,12 +30,12 @@ body{line-height:1.6}
 .hero .branch,.xmas .hero .branch{opacity:1;width:min(24vw,330px)}
 .hero .branch.tl{top:-8px;left:-12px}
 .hero .branch.tr{top:-8px;right:-12px;transform:scaleX(-1)}
-.hero .tag,.xmas .hero .tag.xmas-only,.vday .hero .tag.vday-only{color:var(--wine);font-size:30px;font-weight:500}
-.hero .open{margin:0;padding:0;border:0;color:var(--ink);font-size:16px;font-weight:600}
+.hero .tag,.xmas .hero .tag.xmas-only,.vday .hero .tag.vday-only{color:var(--wine);font-size:var(--t3);font-weight:500}
+.hero .open{margin:0;padding:0;border:0;color:var(--ink);font-size:var(--t2);font-weight:600}
 .hero .lead{color:var(--ink);opacity:1;margin-top:6px}
 .hero .acts{margin-top:14px}
 .band{background:var(--wine);color:var(--on-wine);text-align:center;padding:14px 18px 46px;position:relative}
-.band h2{margin:0;font:600 clamp(44px,5vw,58px)/1.05 var(--f-display);font-variant-numeric:lining-nums}
+.band h2{margin:0;font:600 var(--t4)/1.05 var(--f-display);font-variant-numeric:lining-nums}
 .band p{margin:6px 0 18px}
 .band .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px}
 .band .btn{background:var(--on-wine);color:var(--wine)}
@@ -43,13 +43,13 @@ body{line-height:1.6}
 .band .santa{position:absolute;right:max(18px,calc(50% - 420px));top:-60px;width:84px;height:auto}
 .home main{padding-block:64px 80px}
 .sheet57{border:2px solid var(--wine);outline:1px solid var(--wine);outline-offset:-9px;background:var(--card);padding:52px 48px}
-.sheet57 h2,.fam h2{margin:0;font:600 clamp(38px,4.6vw,56px)/1.05 var(--f-display);text-wrap:balance}
+.sheet57 h2,.fam h2{margin:0;font:600 var(--t4)/1.05 var(--f-display);text-wrap:balance}
 .sheet57 h2,.sheet57 .more{text-align:center}
 .sheet57 .more{margin:28px 0 0}
 .sheet57 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0;margin-top:30px}
 .sheet57 .col{padding:0 38px}
 .sheet57 .col:nth-child(even){border-left:1px solid var(--rule)}
-.sheet57 h3{margin:0 0 6px;text-align:center;font:600 19px var(--f-caps);letter-spacing:.12em;color:var(--wine)}
+.sheet57 h3{margin:0 0 6px;text-align:center;font:600 var(--t3) var(--f-caps);letter-spacing:.12em;color:var(--wine)}
 .sheet57 .dish{border:0;padding-block:9px}
 .fam{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 72px;align-items:center;margin-top:72px}
 .fam p{margin:18px 0 0}
@@ -64,11 +64,11 @@ body{line-height:1.6}
 .phead .branch.tr{left:auto;right:-12px;transform:scaleX(-1)}
 .phead~section{padding-block:48px 72px}
 .dish .d,.dish .en{color:var(--ink-soft)}
-.course h3{color:var(--wine);letter-spacing:.12em;font-size:17px}
+.course h3{color:var(--wine);letter-spacing:.12em;font-size:var(--t2)}
 :root:not([data-theme="light"]) .course h3{color:var(--wine)}
 .card,.ofr,.tiles li,.done,.pnote,.mapbox iframe,.pop .box,.pop img{border-radius:3px}
 .ofr,.pnote{border-left:1px solid var(--rule)}
-.card h3{letter-spacing:.12em;font-size:15px}
+.card h3{letter-spacing:.12em;font-size:var(--t2)}
 .tabs button,.tabs a,.sizes button,input,select,textarea{border-radius:3px}
 .tabs button[aria-selected="true"],.tabs a.on{box-shadow:none}
 .bktabs{border-radius:4px;background:var(--card);border-color:var(--rule)}
@@ -119,10 +119,10 @@ footer :focus-visible,.band :focus-visible{outline-color:#fff}
   .hero .branch,.xmas .hero .branch{width:112px}
   .phead .branch{width:104px}
   .phead .wrap{padding-block:30px 26px}
-  .hero .tag,.xmas .hero .tag.xmas-only,.vday .hero .tag.vday-only{font-size:25px;margin-top:2px}
+  .hero .tag,.xmas .hero .tag.xmas-only,.vday .hero .tag.vday-only{font-size:var(--t3);margin-top:2px}
   .hero .hills{height:165px;object-fit:cover;object-position:50% 100%}
   .band{padding:6px 18px 30px}
-  .band p{margin:4px 0 12px;font-size:15px}
+  .band p{margin:4px 0 12px;font-size:var(--t2)}
   .order .hero{padding:16px 18px 72px}
 }
 @media (max-width:900px){.order .basket{border-radius:12px 12px 0 0}}

@@ -67,7 +67,7 @@ footer{background:rgba(140,52,31,.92)}
 
 /* takeaway and pre-order */
 .order .hero{width:min(820px,100% - 32px);margin:26px auto 0;padding:26px 18px 86px}
-.order .status{width:fit-content;margin:12px auto 0;border-radius:999px;font-size:14px;padding:8px 14px}
+.order .status{width:fit-content;margin:12px auto 0;border-radius:999px;font-size:var(--t1);padding:8px 14px}
 .order .offer{width:min(780px,100% - 52px);margin-inline:auto;border-radius:20px;background:#A6452B;border:1px solid rgba(255,220,200,.5)}
 .order .offer .caps{color:inherit}
 .order .rush>div{border-radius:18px}
@@ -82,17 +82,17 @@ footer{background:rgba(140,52,31,.92)}
 .order .cat{scroll-margin-top:calc(var(--barH,56px) + 24px)}
 .order .basket{border-radius:var(--r)}
 
-@media (min-width:901px){.order .basket{top:calc(var(--safe) + var(--gap) + 76px);max-height:calc(100vh - 110px)}}
+@media (min-width:901px){.order .basket{top:calc(var(--safe) + var(--gap) + 76px);max-height:calc(100svh - 110px)}}
 @media (max-width:900px){.order .basket{border-radius:22px 22px 0 0;background:rgba(255,249,238,.94)}}
 @media (max-width:640px){
   :root{--r:22px;--gap:8px}
   .bar{border-radius:24px;margin-top:8px;width:calc(100% - 16px)}
   .home .hero{padding:18px 12px 0}
   .home .hero .wrap{padding:18px 12px 22px}
-  .hero .acts .btn{padding:13px 15px;font-size:14px;white-space:nowrap}
+  .hero .acts .btn{padding:13px 15px;font-size:var(--t1);white-space:nowrap}
   .band,.phead,#menu>.wrap,.order .hero{width:calc(100% - 24px)}
   .band{margin-top:14px;padding:18px 16px 20px}
-  .home .band p{font-size:14px}
+  .home .band p{font-size:var(--t1)}
   .home main{padding:14px 12px 24px}
   .sheet57{padding:28px 20px}
   .fam{margin-top:14px;padding:26px 20px}
@@ -115,3 +115,39 @@ footer{background:rgba(140,52,31,.92)}
 }
 @media (max-width:350px){.home .hero .acts{flex-wrap:wrap}}
 @media print{html::before{display:none}}
+
+/* ---- Polish (31 Dec 2026) ----
+   Four sizes of writing on the whole site: small print, normal, dish names, headings. Use these, not px. */
+:root{--t1:14px;--t2:16px;--t3:23px;--t4:44px}
+@media (max-width:640px){:root{--t3:22px;--t4:34px}}
+small,h3,h4{font-size:var(--t1)}
+:root{--w:min(1080px,100% - 32px);--pad:40px;--ink:#2E211B;--ink-soft:#55443A;--green:#A6452B;--green-ink:#FFF8EC;--rule:rgba(130,70,45,.26);
+--gs:0 14px 40px rgba(74,28,12,.2),inset 0 1px 0 rgba(255,255,255,.8)}
+/* one left and right edge for everything */
+.bar,.home .hero .wrap,.band,.phead,#menu>.wrap,.order .hero,.order .offer,.order>main>.al,.order .pcard,.order .rush{width:var(--w);max-width:1080px;margin-inline:auto}
+.home .hero{padding-inline:0}.home main.wrap,#book>.wrap,#find>.wrap,#about>.wrap,.order .layout{width:var(--w);max-width:1080px;padding-inline:0;margin-inline:auto}
+.bar .wrap{padding-inline:var(--pad) 14px}.phead .wrap{padding-inline:var(--pad)}footer .wrap{width:var(--w);padding-inline:var(--pad);max-width:1080px}
+#menu>.wrap{padding-inline:var(--pad)}#book .split>div,.card,.fam,.h.about{padding-inline:var(--pad)}.sheet57{padding-inline:var(--pad)}
+.sheet57 .col{padding:0}.sheet57 .col:nth-child(even){border:0}.sheet57 .cols{gap:34px 64px}.sheet57 h3{text-align:left}.sheet57 h2{text-align:left}.sheet57 .more{text-align:left}
+.phead .wrap{justify-items:start;text-align:left}
+#book .split,#find .split{gap:24px}
+.order .offer{padding-inline:var(--pad)}.order .layout{gap:24px}.order .layout>div:first-child{padding-inline:20px}.order .picker{margin-inline:-8px}
+/* highlights reach past the words, so the words stay in line */
+table.hrs tr.today td{color:#8A2F1B;position:relative;border-color:transparent}
+table.hrs tr.today td:first-child::before{content:"";position:absolute;inset:0 0 0 -14px;background:rgba(166,69,43,.13);border-radius:12px 0 0 12px;z-index:-1}
+table.hrs tr.today td:last-child::before{content:"";position:absolute;inset:0 -14px 0 0;background:rgba(166,69,43,.13);border-radius:0 12px 12px 0;z-index:-1}
+table.hrs{position:relative;z-index:0}
+/* no thin small writing */
+.dish .en,.dish .d.en,.sheet57 .en{font-family:var(--f-body);font-style:normal;font-weight:500}.dish .d,.bktabs small,.order .al,.order p,small{font-weight:500}.hero .tag{font-weight:500!important}
+.caps{font-weight:600}
+/* buttons never break onto two lines */
+.btn,.order .offer .btn{white-space:nowrap}
+/* warm shadows, clear focus ring */
+.btn{box-shadow:0 5px 14px rgba(120,40,18,.24)}.hero .btn.ghost{box-shadow:inset 0 0 0 1.5px var(--wine)}
+.pop{background:rgba(52,22,12,.6)}.pop .box{box-shadow:0 18px 50px rgba(74,28,12,.4)}.sheet,.scrim{background:rgba(52,22,12,.5)}
+:focus-visible,.links a:focus-visible{outline:3px solid #8A2F1B!important;outline-offset:3px!important;box-shadow:0 0 0 3px #fff!important}
+/* the photo eases into the footer instead of stopping */
+html::after{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(58,24,12,.34),rgba(58,24,12,.24) 12%,rgba(58,24,12,.1) 26%,rgba(58,24,12,.02) 40%,transparent 50%,rgba(58,24,12,.03) 62%,rgba(58,24,12,.12) 78%,rgba(58,24,12,.27) 92%,rgba(58,24,12,.36))}
+@media(max-width:640px){:root{--w:calc(100% - 24px);--pad:18px}.bar .wrap{padding-inline:18px 12px}.sheet57 .cols{gap:26px}.home .hero .open,.phead .open{font-size:var(--t1)}.order .layout>div:first-child{padding-inline:12px}.bktabs small{white-space:nowrap}.bktabs{grid-template-columns:1fr 1.35fr}.bktabs a{padding-inline:4px}.bktabs small{letter-spacing:-.01em}}
+.order .dish .en{font-size:var(--t1)}
+@media(max-width:640px){.order .hero h1{font-size:var(--t3)}}

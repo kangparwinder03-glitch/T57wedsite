@@ -134,8 +134,8 @@ function drawHours(){const ukT=new Date().toLocaleDateString("en-CA",{timeZone:"
   SP.filter(x=>x.d>=ukT&&x.d<=end).forEach(x=>{const l=sp[sp.length-1],n=new Date((l?l.to2||l.d:x.d)+"T12:00:00");n.setDate(n.getDate()+1);
     if(l&&!l.open&&!x.open&&l.why&&l.why===x.why&&n.toLocaleDateString("en-CA")===x.d)l.to2=x.d;else sp.push({...x})});sp.splice(8);
   const dShort=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
-  if($("hrs"))$("hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=HOURS[d];return `<tr class="${d===today?"today":""}"><td>${DAYS[d]}</td><td>${h?t12(h[0])+" – "+t12(h[1]):"Closed"}</td></tr>`}).join("")+
-    (sp.length?`<tr><td colspan="2" style="padding-top:12px;text-align:left"><b>Special days</b></td></tr>`+sp.map(x=>`<tr class="${x.d===ukT?"today":""}"><td>${esc(dShort(x.d)+(x.to2?" – "+dShort(x.to2):""))}${x.why?`<br><small>${esc(x.why)}</small>`:""}</td><td>${x.open?t12(x.from)+(x.late?" till late":" – "+t12(x.to)):"Closed"}</td></tr>`).join(""):"");
+  if($("hrs"))$("hrs").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=HOURS[d];return `<tr class="${d===today&&!sp.some(x=>x.d<=ukT&&(x.to2||x.d)>=ukT)?"today":""}"><td>${DAYS[d]}</td><td>${h?t12(h[0])+" – "+t12(h[1]):"Closed"}</td></tr>`}).join("")+
+    (sp.length?`<tr><td colspan="2" style="padding-top:12px;text-align:left"><b>Special days</b></td></tr>`+sp.map(x=>`<tr class="${x.d<=ukT&&(x.to2||x.d)>=ukT?"today":""}"><td>${esc(dShort(x.d)+(x.to2?" – "+dShort(x.to2):""))}${x.why?`<br><small>${esc(x.why)}</small>`:""}</td><td>${x.open?t12(x.from)+(x.late?" till late":" – "+t12(x.to)):"Closed"}</td></tr>`).join(""):"");
   // the same words as the app: "Open now until 9pm", "Open today from 4:30pm", "Closed today · open Thursday from 4:30pm"
   const uk=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/London"})),mins=uk.getHours()*60+uk.getMinutes();
   const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b},h=hoursOn(ukT),late=!!(SP.find(x=>x.d===ukT)||{}).late;let line="";
