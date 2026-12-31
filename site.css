@@ -268,6 +268,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .tiles h3{margin:0 0 6px;font-family:var(--f-display);font-weight:600;font-size:var(--t3);line-height:1.1}
 .tiles p{margin:0;color:var(--ink-soft);font-size:var(--t2)}
 .notice{display:block;background:var(--wine);color:var(--on-wine);text-align:center;font-size:var(--t2);font-weight:600;line-height:1.35;padding:10px 18px;text-decoration:none}
+.notice[hidden]{display:none}
 a.notice:hover{background:var(--wine-hi)}
 .notice .go{white-space:nowrap;text-decoration:underline;margin-left:6px}
 .pnote{background:var(--card,var(--field));border:1px solid var(--rule);border-left:4px solid var(--wine);border-radius:10px;padding:10px 14px;font-size:var(--t2);margin:10px 0 0}
@@ -370,3 +371,17 @@ footer .fnav a{color:inherit}
   .ocard .ob{margin-top:12px}
   .ocard .santa{width:78px;top:-70px;right:6px}
 }
+/* the whole menu as text (Menu page) and "Good to know" (About page): also what Google and AI assistants read */
+.allmenu{margin-top:22px;border-top:1px solid var(--rule);padding-top:16px}
+.allmenu summary,.faq summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:var(--t2)}
+.allmenu h3{font-family:var(--f-caps);font-size:var(--t2);letter-spacing:.12em;color:var(--price,var(--wine));margin:22px 0 6px}
+.allmenu ul{list-style:none;margin:0;padding:0}
+.allmenu li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:var(--t1);color:var(--ink-soft)}
+.allmenu li b{color:var(--ink)}
+.allmenu li span{white-space:nowrap;font-weight:600;color:var(--ink)}
+.faq{margin-top:26px;background:var(--g,var(--card));border:var(--gb,1px solid var(--rule));box-shadow:var(--gs,none);border-radius:var(--r,14px);padding:28px var(--pad,28px)}
+.faq h2{font-family:var(--f-display);text-align:center;margin:0 0 10px;font-size:var(--t3)}
+.faq details{border-top:1px solid var(--rule);padding:14px 0}
+.faq p{margin:10px 0 0;color:var(--ink-soft);font-size:var(--t2);line-height:1.6}
+.faq a{color:var(--price,var(--wine))}
+#hrs:empty{display:block;height:330px}   /* room for the opening hours until they are drawn, so the map does not jump */

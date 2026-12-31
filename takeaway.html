@@ -285,9 +285,115 @@ body{font-size:var(--t2);line-height:1.5}
 @media (min-width:3000px){html{zoom:1.9}}
 /* Phone: smaller header so dishes show sooner */
 @media (max-width:640px){.hero{padding:14px 18px 70px}.hero img{display:none}.hero h1{margin-top:4px;font-size:var(--t3)}.offer{padding:14px 18px;margin-top:-56px}.offer b{font-size:var(--t3)}.offer .how{display:none}}
+/* keep room for the menu and a two-line opening message while they load, so nothing jumps */
+#menu{min-height:100vh}
+@media (max-width:640px){.order .status{min-height:63px}}
 </style>
+<link rel="preload" href="till.js" as="script">
 <link rel="stylesheet" href="look.css?v=2">
 <link rel="stylesheet" href="glass.css?v=2">
+<!-- ai:place -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Restaurant",
+ "@id": "https://trattoria57.co.uk/#restaurant",
+ "name": "Trattoria 57",
+ "alternateName": [
+  "Trattoria 57 Italian Kitchen & Bar",
+  "Trattoria 57 Barnoldswick"
+ ],
+ "description": "Family-run Italian restaurant and bar in Barnoldswick, Lancashire, serving pizza, fresh pasta, risotto, steaks and seafood, with Peroni on draught, Italian wine and takeaway to collect.",
+ "url": "https://trattoria57.co.uk/",
+ "image": "https://trattoria57.co.uk/og-image.png",
+ "logo": "https://trattoria57.co.uk/icon-192.png",
+ "telephone": "+44 1282 816554",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "55/57 Gisburn Road",
+  "addressLocality": "Barnoldswick",
+  "addressRegion": "Lancashire",
+  "postalCode": "BB18 5HB",
+  "addressCountry": "GB"
+ },
+ "areaServed": [
+  "Barnoldswick",
+  "Earby",
+  "Salterforth",
+  "Kelbrook",
+  "Foulridge",
+  "Colne",
+  "Skipton"
+ ],
+ "servesCuisine": [
+  "Italian",
+  "Pizza",
+  "Pasta"
+ ],
+ "priceRange": "££",
+ "hasMenu": "https://trattoria57.co.uk/menu.html",
+ "acceptsReservations": "https://trattoria57.co.uk/book.html",
+ "potentialAction": [
+  {
+   "@type": "ReserveAction",
+   "target": "https://trattoria57.co.uk/book.html",
+   "result": {
+    "@type": "FoodEstablishmentReservation",
+    "name": "Book a table"
+   }
+  },
+  {
+   "@type": "OrderAction",
+   "target": "https://trattoria57.co.uk/takeaway.html",
+   "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp"
+  }
+ ],
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Thursday"
+   ],
+   "opens": "16:30",
+   "closes": "21:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "opens": "16:00",
+   "closes": "21:30"
+  }
+ ],
+ "sameAs": [
+  "https://www.instagram.com/trattoria_57/",
+  "https://www.tripadvisor.co.uk/Restaurant_Review-g668053-d2211833-Reviews-Trattoria_57-Barnoldswick_Lancashire_England.html",
+  "https://maps.app.goo.gl/sYsLiAabsE6TCct89",
+  "https://www.facebook.com/p/Trattoria-57-61594344770261/"
+ ],
+ "specialOpeningHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2026-12-31",
+   "validThrough": "2026-12-31",
+   "opens": "16:30",
+   "closes": "23:59"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2027-01-01",
+   "validThrough": "2027-01-07",
+   "opens": "00:00",
+   "closes": "00:00"
+  }
+ ]
+}
+</script>
+<!-- /ai:place -->
 </head>
 <body class="order">
 <div class="bar"><div class="wrap">
@@ -328,6 +434,7 @@ body{font-size:var(--t2);line-height:1.5}
 
 <footer><div class="wrap"><b>Trattoria 57</b><span>Italian Kitchen &amp; Bar · 55/57 Gisburn Road, Barnoldswick BB18 5HB · 01282 816554</span></div></footer>
 
+<script src="till.js"></script>
 <script>
 (function(){
 "use strict";
@@ -644,6 +751,8 @@ function closeBasket(){const b=$("basket");if(b)b.classList.remove("open");$("sh
 $("mOpen").onclick=openBasket;$("bClose").onclick=closeBasket;$("shade").onclick=closeBasket;
 
 // ---------- start ----------
+// the last hour's discount goes in first (till.js), so the page doesn't jump when the till answers
+if(window.T57_TILL&&T57_TILL.tko){$("offTop").textContent=`${T57_TILL.tko}% off every order`;$("offSub").hidden=false;$("offCash").hidden=!T57_TILL.cash}
 async function load(quiet){
   try{
     const j=await api({a:"menu"},true);if(!j.ok)throw new Error(j.msg);
