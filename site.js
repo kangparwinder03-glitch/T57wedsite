@@ -201,13 +201,15 @@ const near=(list,t,k)=>list.slice().sort((a,b)=>Math.abs(mins(a)-mins(t))-Math.a
 // the nearest free time before and the nearest after (just one when only one side has any)
 const sides=(list,t)=>[list.filter(x=>x<t).sort().pop(),list.filter(x=>x>t).sort()[0]].filter(Boolean);
 const orList=a=>a.map(t12).join(" or ");
-const tNote=m=>{$("bTimeNote").textContent=m||"";$("bTimeNote").hidden=!m};
+// today switched off or full: say so while the form is showing the next day instead, so nobody books the wrong day by mistake
+const tNote=m=>{if(!m&&!datePicked&&$("bDate").value>ymd(new Date())&&bkFull(ymd(new Date()),size))m="Sorry, we're fully booked today. The next day you can book is shown.";
+  $("bTimeNote").textContent=m||"";$("bTimeNote").hidden=!m};
 let wanted="";   // the time they picked (or the usual 7pm), kept while the list is checked again
 function slots(){
   tNote("");
   const v=$("bDate").value;if(!v){$("bTime").innerHTML="";return}
   if(bkFull(v,size)){const x=BKD.find(y=>y.d===v),part=Array.isArray(x.sizes)&&!x.full;
-    $("bTime").innerHTML=`<option value="">${part?"Full for "+size+" that day online: please call us":"Online booking is full that day: please call us"}</option>`;return}
+    $("bTime").innerHTML=`<option value="">${part?"Full for "+size+" that day online: please call us":"Fully booked"}</option>`;return}
   const h=hoursOn(v);
   if(!h){const x=SP.find(y=>y.d===v);$("bTime").innerHTML=`<option value="">Closed that day${x&&x.why?" ("+esc(x.why)+")":""}</option>`;return}
   const toM=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};let s=toM(h[0]),last=(SP.find(y=>y.d===v)||{}).last,e=last?toM(last):toM(h[1])-LAST_BOOK;if(e<s)e=s;
@@ -241,7 +243,7 @@ $("bk").addEventListener("submit",async e=>{
   e.preventDefault();const err=m=>{$("bErr").textContent=m};err("");
   const r={date:$("bDate").value,time:$("bTime").value,size,name:$("bName").value.trim(),phone:$("bPhone").value.trim(),email:$("bEmail").value.trim(),notes:$("bNotes").value.trim()};
   if(!r.date||r.date<$("bDate").min)return err("Please pick a date from today onwards.");
-  if(bkFull(r.date,r.size))return err(`Sorry, online booking is full for ${r.size} that day. Please call us on 01282 816554, or pick another day.`);
+  if(bkFull(r.date,r.size))return err((BKD.find(y=>y.d===r.date)||{}).full?"Sorry, we're fully booked that day. Please pick another day.":`Sorry, online booking is full for ${r.size} that day. Please call us on 01282 816554, or pick another day.`);
   if(!r.time)return err(/Checking/.test($("bTime").textContent)?"One moment, we're checking which times are free.":/booked|call us|full/i.test($("bTime").textContent)?`Sorry, there are no online times left for ${r.size} that day. Please pick another day, or call us on 01282 816554.`:"We're closed then. Please pick another day.");
   if(!r.name)return err("Please add your name."),$("bName").focus();
   if(r.phone.replace(/\D/g,"").length<10)return err("Please add a phone number we can reach you on."),$("bPhone").focus();
