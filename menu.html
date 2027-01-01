@@ -115,13 +115,6 @@
  "specialOpeningHoursSpecification": [
   {
    "@type": "OpeningHoursSpecification",
-   "validFrom": "2026-12-31",
-   "validThrough": "2026-12-31",
-   "opens": "16:30",
-   "closes": "23:59"
-  },
-  {
-   "@type": "OpeningHoursSpecification",
    "validFrom": "2027-01-01",
    "validThrough": "2027-01-07",
    "opens": "00:00",
@@ -139,7 +132,7 @@
 </head>
 <body>
 <!-- ai:notice -->
-<a class="notice" id="notice" role="status" href="book.html">Open for NYE bookings <span class="go">Book a table ›</span></a>
+<div id="notice" hidden></div>
 <!-- /ai:notice -->
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="box">
   <button class="x" type="button" id="popX" aria-label="Close">✕</button>
@@ -175,7 +168,7 @@
 <p class="note" id="limNote">From Friday 8 to Monday 11 January we're serving a reduced menu: all our starters, pizzas, sides and children's meals, and a selection of pasta. It's under “8–11 Jan menu” below. The full menu is back on Thursday 14 January.</p>
 <!-- /ai:lim -->
   <!-- ai:offers -->
-<div class="offers" id="offers" aria-label="Dine-in offers"><div class="ofr"><div class="top"><b>Monday offer</b><span class="p">£19.90</span></div><div class="d">Any starter, pizza or pasta and a coffee</div><div class="w">Mondays 16:30–21:00 · Dine in</div></div><div class="ofr"><div class="top"><b>New year eve</b><span class="p">£25.00</span></div><div class="d">Any starter, pasta or pizza and dessert</div><div class="w">31 December · Dine in</div></div></div>
+<div class="offers" id="offers" aria-label="Dine-in offers"><div class="ofr"><div class="top"><b>Monday offer</b><span class="p">£19.90</span></div><div class="d">Any starter, pizza or pasta and a coffee</div><div class="w">Mondays 16:30–21:00 · Dine in</div></div></div>
 <!-- /ai:offers -->
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="course" id="course" role="tabpanel"></div>
