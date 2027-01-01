@@ -124,6 +124,8 @@ function showPop(P){if(!P||!P.on||!P.title)return;const key="t57pop:"+P.v+":"+P.
   setTimeout(()=>{$("pop").hidden=false;$("popX").focus();try{if(P.freq==="visit")sessionStorage.setItem(key,"1");if(P.freq==="day")localStorage.setItem(key,day)}catch(e){}},700)}
 function fromTill(m){
   if(m.tko>0&&$("tkoPct"))$("tkoPct").textContent=m.tko;   // the offer card says 15% until this answers
+  // loyalty card page (card.html): linked only once the card can go in Apple Wallet
+  if(m.wal){if($("homeCard"))$("homeCard").hidden=false;const n=document.querySelector(".fnav");if(n&&!n.querySelector('[href="card.html"]'))n.querySelector('[href="find-us.html"]').insertAdjacentHTML("beforebegin",'<a href="card.html">Loyalty card</a>')}
   try{liveMenu(m)}catch(e){}try{liveOffers(m)}catch(e){}try{liveWeb(m.web)}catch(e){}if(!m.snap)try{limPop(m)}catch(e){}if(m.app&&typeof m.app.theme==="string")try{setTheme(m.app.theme)}catch(e){}}
 // till.js is the till's menu, offers and notice from the last hour (tools/ai-pages.mjs). They go in first, so the page doesn't jump when the live copy lands.
 if(window.T57_TILL)fromTill(window.T57_TILL);
