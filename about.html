@@ -115,13 +115,6 @@
  "specialOpeningHoursSpecification": [
   {
    "@type": "OpeningHoursSpecification",
-   "validFrom": "2026-12-31",
-   "validThrough": "2026-12-31",
-   "opens": "16:30",
-   "closes": "23:59"
-  },
-  {
-   "@type": "OpeningHoursSpecification",
    "validFrom": "2027-01-01",
    "validThrough": "2027-01-07",
    "opens": "00:00",
@@ -150,7 +143,7 @@
    "name": "What are the opening hours?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Monday and Thursday: 4:30pm to 9pm. Tuesday and Wednesday: closed. Friday, Saturday and Sunday: 4pm to 9:30pm. Special days: Thursday, 31 December 2026 (New Year's Eve): open 4:30pm till late; Friday, 1 January 2027 to Thursday, 7 January 2027 (New Year break): closed. Hours for today are on the website."
+    "text": "Monday and Thursday: 4:30pm to 9pm. Tuesday and Wednesday: closed. Friday, Saturday and Sunday: 4pm to 9:30pm. Special days: Friday, 1 January 2027 to Thursday, 7 January 2027 (New Year break): closed. Hours for today are on the website."
    }
   },
   {
@@ -198,7 +191,7 @@
    "name": "Are there any offers?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Monday offer: Any starter, pizza or pasta and a coffee for £19.90 (Mondays 16:30–21:00). New year eve: Any starter, pasta or pizza and dessert for £25.00 (31 December)."
+    "text": "Monday offer: Any starter, pizza or pasta and a coffee for £19.90 (Mondays 16:30–21:00)."
    }
   },
   {
@@ -216,7 +209,7 @@
 </head>
 <body>
 <!-- ai:notice -->
-<a class="notice" id="notice" role="status" href="book.html">Open for NYE bookings <span class="go">Book a table ›</span></a>
+<div id="notice" hidden></div>
 <!-- /ai:notice -->
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="box">
   <button class="x" type="button" id="popX" aria-label="Close">✕</button>
@@ -267,13 +260,13 @@
 <!-- ai:faq -->
 <div class="faq" id="faq"><h2 id="faqT">Good to know</h2>
 <details><summary>Where is Trattoria 57?</summary><p>Trattoria 57 is at 55/57 Gisburn Road, Barnoldswick, Lancashire BB18 5HB, in the middle of the town. It is a short drive from Earby, Salterforth, Kelbrook, Foulridge, Colne and Skipton.</p></details>
-<details><summary>What are the opening hours?</summary><p>Monday and Thursday: 4:30pm to 9pm. Tuesday and Wednesday: closed. Friday, Saturday and Sunday: 4pm to 9:30pm. Special days: Thursday, 31 December 2026 (New Year's Eve): open 4:30pm till late; Friday, 1 January 2027 to Thursday, 7 January 2027 (New Year break): closed. Hours for today are on the website.</p></details>
+<details><summary>What are the opening hours?</summary><p>Monday and Thursday: 4:30pm to 9pm. Tuesday and Wednesday: closed. Friday, Saturday and Sunday: 4pm to 9:30pm. Special days: Friday, 1 January 2027 to Thursday, 7 January 2027 (New Year break): closed. Hours for today are on the website.</p></details>
 <details><summary>What food does Trattoria 57 serve?</summary><p>Italian food: pizza (including garlic pizzas and calzone), fresh pasta, risotto, steaks, chicken, fish and seafood, starters and Italian desserts, plus specials that change. Every dish has its Italian name with the English underneath. The full menu with prices is at <a href="menu.html">trattoria57.co.uk/menu.html</a>.</p></details>
 <details><summary>Can I book a table online?</summary><p>Yes. Tables for up to 6 people can be booked online at <a href="book.html">trattoria57.co.uk/book.html</a>, and the table is confirmed straight away. Groups of 7 to 20 can send an enquiry from the same page, or call 01282 816554. Groups of 11 or more need a £10 per person deposit and a pre-order of their food.</p></details>
 <details><summary>Does Trattoria 57 do takeaway?</summary><p>Yes. Order online at <a href="takeaway.html">trattoria57.co.uk/takeaway.html</a>, pick a collection time and collect from the restaurant. Pay by card, Apple Pay and Google Pay online. There is 15% off collection orders ordered online (not sides or sauces). Takeaway is collection only; there is no delivery.</p></details>
 <details><summary>Are there gluten-free, vegetarian and halal options?</summary><p>Yes. Gluten-free pizza bases are available, vegetarian dishes are marked V on the menu, and halal options are available. Please tell us about any allergy when you book or order, or call 01282 816554.</p></details>
 <details><summary>Is it good for children and families?</summary><p>Yes. Trattoria 57 is family-run and has a children's menu, and any pasta can be ordered as a smaller starter-size portion.</p></details>
-<details><summary>Are there any offers?</summary><p>Monday offer: Any starter, pizza or pasta and a coffee for £19.90 (Mondays 16:30–21:00). New year eve: Any starter, pasta or pizza and dessert for £25.00 (31 December).</p></details>
+<details><summary>Are there any offers?</summary><p>Monday offer: Any starter, pizza or pasta and a coffee for £19.90 (Mondays 16:30–21:00).</p></details>
 <details><summary>Is Trattoria 57 the old Mario's?</summary><p>Yes. The restaurant was Mario's for many years. A local family took it over in September 2026 and reopened it as Trattoria 57, Italian Kitchen &amp; Bar.</p></details>
 </div>
 <!-- /ai:faq -->
